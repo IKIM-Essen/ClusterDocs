@@ -245,29 +245,6 @@ Use **Files: Exclude** only to reduce visual clutter. It hides matching paths
 from the Explorer but does not prevent code, terminals, extensions, or other
 tools from reading them.
 
-### Zed: changes made elsewhere need a window reload
-
-Zed's remote development connects over SSH like VS Code, and the same advice
-applies: open the smallest useful folder. By default Zed polls every directory
-it watches on a network filesystem. On JuiceFS folders with many files this can
-make Zed unresponsive and load the shared storage for everyone, an open
-upstream issue
-([zed-industries/zed#54150](https://github.com/zed-industries/zed/discussions/54150)).
-
-RCC therefore sets `ZED_FILE_WATCHER_MODE=native` in every user session. Zed
-then listens for change notifications instead of polling, which has one
-visible consequence:
-
-- Files added, deleted, or changed on the node Zed is connected to, including
-  by Zed itself and its terminals, appear as usual.
-- Files added, deleted, or changed **anywhere else** — by a Slurm job on
-  another node, a colleague, or a transfer — do not appear in Zed's file tree
-  or open editors on their own.
-- To see them, reload the Zed window: close the remote project and reopen it.
-
-Do not override the setting with `ZED_FILE_WATCHER_MODE=poll` in your shell
-startup files; a value you set yourself takes precedence over the RCC default.
-
 ### Extensions, workspace trust, and settings
 
 - Install only extensions you need, check the publisher, and keep them updated.
