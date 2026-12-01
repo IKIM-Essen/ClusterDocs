@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse, html, os, re, shutil, tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 import yaml, mistune
 from jinja2 import Template
 ROOT=Path(__file__).resolve().parents[1]
@@ -569,8 +570,12 @@ def main():
     for item in a.legal_link:
         label,sep,url=item.partition('=')
         label=label.strip(); url=url.strip()
-        if not sep or not label or not re.fullmatch(r'https://[^\s<>"]+',url):
-            raise SystemExit(f'--legal-link needs LABEL=https://URL, got {item!r}')
+        try:
+            host = urlsplit(url).hostname
+        except ValueError:
+            host = None
+        if not sep or not label or not host or not re.fullmatch(r'https://[^\s<>"]+',url):
+            raise SystemExit('--legal-link requires a label and an absolute HTTPS URL with a host')
         legal_links.append((label,url))
     global DOCS
     nav=NAV
