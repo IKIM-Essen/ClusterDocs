@@ -38,17 +38,39 @@ class RCCVisualShellTests(unittest.TestCase):
         self.assertIn("ap.add_argument('--legal-link',action='append',default=[]", BUILDER)
         self.assertIn('<a href="{{ url|e }}">{{ label|e }}</a>', BUILDER)
 
-    def test_build_refuses_a_legal_link_without_an_https_host(self):
+    def test_build_refuses_a_legal_link_with_a_missing_host_or_invalid_port(self):
+        invalid_urls = (
+            "https:///privacy",
+            "https://support.example:invalid/privacy",
+            "https://support.example:70000/privacy",
+            "https://support.example:0/privacy",
+        )
+        for url in invalid_urls:
+            with self.subTest(url=url), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "site"
+                completed = subprocess.run(
+                    [sys.executable, str(ROOT / "tools/build_site.py"),
+                     "--output", str(output), "--legal-link", f"Privacy={url}"],
+                    text=True, capture_output=True, check=False,
+                )
+                self.assertNotEqual(completed.returncode, 0)
+                self.assertIn("--legal-link", completed.stderr)
+                self.assertFalse(output.exists())
+
+    def test_build_renders_legal_links_with_default_and_explicit_https_ports(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "site"
             completed = subprocess.run(
                 [sys.executable, str(ROOT / "tools/build_site.py"),
-                 "--output", str(output), "--legal-link", "Privacy=https:///privacy"],
+                 "--output", str(output),
+                 "--legal-link", "Legal=https://support.example/legal",
+                 "--legal-link", "Privacy=https://support.example:8443/privacy"],
                 text=True, capture_output=True, check=False,
             )
-            self.assertNotEqual(completed.returncode, 0)
-            self.assertIn("--legal-link", completed.stderr)
-            self.assertFalse(output.exists())
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            home = (output / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<a href="https://support.example/legal">Legal</a>', home)
+            self.assertIn('<a href="https://support.example:8443/privacy">Privacy</a>', home)
 
     def test_dark_scheme_follows_the_rcc_site_switch(self):
         # Operator decision 2026-11-02: one dark scheme, off by default, that

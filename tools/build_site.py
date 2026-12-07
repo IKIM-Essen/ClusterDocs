@@ -571,11 +571,13 @@ def main():
         label,sep,url=item.partition('=')
         label=label.strip(); url=url.strip()
         try:
-            host = urlsplit(url).hostname
+            endpoint = urlsplit(url)
+            port = endpoint.port
+            valid_endpoint = bool(endpoint.hostname) and (port is None or port > 0)
         except ValueError:
-            host = None
-        if not sep or not label or not host or not re.fullmatch(r'https://[^\s<>"]+',url):
-            raise SystemExit('--legal-link requires a label and an absolute HTTPS URL with a host')
+            valid_endpoint = False
+        if not sep or not label or not valid_endpoint or not re.fullmatch(r'https://[^\s<>"]+',url):
+            raise SystemExit('--legal-link requires a label and an absolute HTTPS URL with a host and valid optional port')
         legal_links.append((label,url))
     global DOCS
     nav=NAV
