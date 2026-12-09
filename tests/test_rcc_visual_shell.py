@@ -88,11 +88,11 @@ class ClusterDocsSearchTests(unittest.TestCase):
             docs.mkdir()
             (docs / "assets").mkdir()
             (docs / "assets/site-search.js").write_bytes((ROOT / "docs/assets/site-search.js").read_bytes())
-            (docs / "index.md").write_text("# Front page\\nUnique discoverable marker here.\\n", encoding="utf-8")
-            (docs / "private-draft.md").write_text("# Unreleased\\nSECRET_NOT_PUBLISHED\\n", encoding="utf-8")
+            (docs / "index.md").write_text("# Front page\nUnique discoverable marker here.\n", encoding="utf-8")
+            (docs / "private-draft.md").write_text("# Unreleased\nSECRET_NOT_PUBLISHED\n", encoding="utf-8")
             output = Path(temporary) / "generated"
-            with patch.object(self.builder, "DOCS", docs), \\
-                 patch.object(self.builder, "NAV", [("Overview", "Home", "index.md")]), \\
+            with patch.object(self.builder, "DOCS", docs), \
+                 patch.object(self.builder, "NAV", [("Overview", "Home", "index.md")]), \
                  patch.object(sys, "argv", ["build_site.py", "--output", str(output)]):
                 self.builder.main()
             index = json.loads((output / "assets/search-index.json").read_text(encoding="utf-8"))
