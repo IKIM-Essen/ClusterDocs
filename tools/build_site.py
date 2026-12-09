@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, html, os, re, shutil
+import argparse, html, json, os, re, shutil
 from pathlib import Path
 import yaml, mistune
 from jinja2 import Template
@@ -97,6 +97,7 @@ PAGE='''<!doctype html>
   <meta name="description" content="Safe, practical RCC training for biomedical researchers">
   <title>{{ title }} · RCC ClusterDocs</title>
   <link rel="stylesheet" href="{{ root }}assets/site.css">
+  <script defer src="{{ root }}assets/site-search.js"></script>
 </head>
 <body class="{% if is_home %}home{% endif %}">
 <a class="skip" href="#content">Skip to content</a>
@@ -107,6 +108,14 @@ PAGE='''<!doctype html>
       <span class="brand-copy"><strong>RCC</strong><span>Research Compute Cluster</span></span>
     </a>
     <div class="topbar-actions">
+      <div id="documentation-search" class="site-search" role="search" data-index="{{ root }}assets/search-index.json" data-root="{{ root }}">
+        <label for="site-search-input">Search documentation</label>
+        <input id="site-search-input" type="search" placeholder="Search guides… (/)" autocomplete="off" aria-controls="site-search-results" aria-describedby="site-search-status">
+        <div class="search-popup">
+          <p class="search-status" id="site-search-status" role="status" aria-live="polite">Type at least two characters to search the published guides.</p>
+          <div class="search-results" id="site-search-results"></div>
+        </div>
+      </div>
       <span class="service-status"><span class="service-status-dot"></span>Documentation online</span>
       <span class="topbar-pending" title="RCC browser services are not yet released; use SSH">My RCC · not yet released</span>
     </div>
@@ -362,6 +371,21 @@ footer p { margin:0; }
   .docs-layout { display:block; }
   .content-card { border:0; box-shadow:none; padding:0; }
 }'''
+CSS += '''
+.site-search { position:relative; min-width:190px; width:clamp(190px,24vw,330px); }
+.site-search label { display:block; font-size:.72rem; color:#fff; font-weight:700; }
+.site-search input { width:100%; min-height:38px; padding:.45rem .65rem; border:2px solid #9ed5e4; border-radius:9px; color:var(--ink); background:#fff; font:inherit; font-size:.87rem; }
+.site-search input:focus-visible { outline:3px solid #ffe084; outline-offset:2px; }
+.search-popup { display:none; position:absolute; z-index:50; top:100%; right:0; width:min(440px,90vw); max-height:min(65vh,480px); overflow:auto; margin-top:.4rem; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); background:#fff; color:var(--ink); }
+.site-search:focus-within .search-popup { display:block; }
+.search-status { margin:.6rem .8rem; font-size:.8rem; color:var(--muted); }
+.search-results a { display:block; padding:.6rem .8rem; border-top:1px solid var(--line); color:var(--navy); text-decoration:none; }
+.search-results a:hover,.search-results a:focus-visible { background:var(--cyan-light); }
+.search-results strong,.search-results span { display:block; }
+.search-results span { color:var(--muted); font-size:.78rem; line-height:1.35; overflow-wrap:anywhere; }
+@media (max-width:760px) { .site-search { width:100%; } .search-popup { left:0; right:auto; width:min(440px,90vw); } }
+@media print { .site-search { display:none!important; } }
+'''
 
 def substitute(text,cfg):
     for k,v in cfg.items():
@@ -461,6 +485,9 @@ def main():
             nav_groups.append((group,[]))
         nav_groups[-1][1].append((label,out_url(path)))
     group_for_path={path:group for group,_,path in NAV}
+    # Index only approved navigation pages; unpublished drafts stay invisible.
+    searchable={path:label for _,label,path in NAV}
+    search_index=[]
     for src in sorted(DOCS.rglob('*.md')):
         rel=src.relative_to(DOCS); target=out/out_url(str(rel)); target.parent.mkdir(parents=True,exist_ok=True)
         text=substitute(src.read_text(),cfg)
@@ -491,6 +518,10 @@ def main():
                 home_rail=rail_match.group(0)
                 content=content[:rail_match.start()]+content[rail_match.end():]
         current_url=out_url(str(rel))
+        if str(rel) in searchable:
+            # Local, deterministic and bounded; no remote indexing or research data.
+            search_index.append({'title':searchable[str(rel)], 'url':current_url,
+                                 'body':re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text))[:24000]})
         target.write_text(Template(PAGE).render(
             title=title_of(text),
             content=content,
@@ -502,6 +533,9 @@ def main():
             is_home=is_home,
             home_rail=home_rail,
         ))
+    (out/'assets/search-index.json').write_text(
+        json.dumps(sorted(search_index,key=lambda row:row['url']),ensure_ascii=False,separators=(',',':'))+'\n',
+        encoding='utf-8')
     class_examples=DOCS/'classes/examples'
     if class_examples.exists():
         shutil.copytree(class_examples,out/'classes/examples',dirs_exist_ok=True)
