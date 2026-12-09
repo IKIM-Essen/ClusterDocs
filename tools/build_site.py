@@ -521,7 +521,7 @@ def main():
         if str(rel) in searchable:
             # Local, deterministic and bounded; no remote indexing or research data.
             search_index.append({'title':searchable[str(rel)], 'url':current_url,
-                                 'body':re.sub(r'\\s+', ' ', re.sub(r'<[^>]+>', ' ', text))[:24000]})
+                                 'body':re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text))[:24000]})
         target.write_text(Template(PAGE).render(
             title=title_of(text),
             content=content,
@@ -534,7 +534,7 @@ def main():
             home_rail=home_rail,
         ))
     (out/'assets/search-index.json').write_text(
-        json.dumps(sorted(search_index,key=lambda row:row['url']),ensure_ascii=False,separators=(',',':'))+'\\n',
+        json.dumps(sorted(search_index,key=lambda row:row['url']),ensure_ascii=False,separators=(',',':'))+'\n',
         encoding='utf-8')
     class_examples=DOCS/'classes/examples'
     if class_examples.exists():
