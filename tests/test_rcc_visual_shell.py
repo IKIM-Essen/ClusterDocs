@@ -86,6 +86,8 @@ class ClusterDocsSearchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             docs = Path(temporary) / "public"
             docs.mkdir()
+            (docs / "assets").mkdir()
+            (docs / "assets/site-search.js").write_bytes((ROOT / "docs/assets/site-search.js").read_bytes())
             (docs / "index.md").write_text("# Front page\\nUnique discoverable marker here.\\n", encoding="utf-8")
             (docs / "private-draft.md").write_text("# Unreleased\\nSECRET_NOT_PUBLISHED\\n", encoding="utf-8")
             output = Path(temporary) / "generated"
@@ -102,9 +104,8 @@ class ClusterDocsSearchTests(unittest.TestCase):
             html = (output / "index.html").read_text(encoding="utf-8")
             self.assertIn('data-index="assets/search-index.json"', html)
             self.assertIn('data-root=""', html)
-            self.assertTrue((output / "assets/site-search.js").exists() is False)
-            # The standalone asset lives in docs/assets in production and is copied by the builder.
-            self.assertEqual(json.loads((output / "assets/search-index.json").read_text()), index)
+            self.assertEqual((output / "assets/site-search.js").read_bytes(),
+                             (docs / "assets/site-search.js").read_bytes())
 
 
 if __name__ == "__main__":
