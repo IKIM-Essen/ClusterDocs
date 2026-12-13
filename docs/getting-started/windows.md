@@ -4,6 +4,12 @@ This checklist uses PowerShell and the Microsoft OpenSSH Client. Allow about
 15 minutes after your RCC account and approved connection settings are
 available.
 
+For application preferences, use the separate
+[client defaults setup](client-setup.md), which has a PowerShell entry point
+and the same preview and rollback mechanism as macOS. Complete the SSH steps
+below for remote access; client preferences alone do not establish an RCC
+connection.
+
 ## 1. Check the built-in SSH client
 
 Open **PowerShell** and run:

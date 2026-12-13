@@ -4,6 +4,11 @@ This checklist uses Terminal and the OpenSSH client included with current
 macOS. Allow about 15 minutes after your RCC account and approved connection
 settings are available.
 
+For application preferences, use the separate
+[client defaults setup](client-setup.md). It previews the settings for VS Code,
+Positron, T3 and RStudio before applying them. Complete the SSH steps below for
+remote access; client preferences alone do not establish an RCC connection.
+
 ## 1. Check the built-in SSH client
 
 Open **Terminal** from Applications → Utilities, then run:

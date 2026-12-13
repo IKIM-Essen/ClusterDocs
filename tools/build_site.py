@@ -10,6 +10,7 @@ NAV=[
  ('Overview','Home','index.md'),
  ('Start here','Request and activate an RCC account (not yet released)','getting-started/account-enrollment.md'),
  ('Start here','Expedition Light · first 15 minutes','getting-started/index.md'),
+ ('Start here','Client defaults · macOS and Windows','getting-started/client-setup.md'),
  ('Start here','macOS setup','getting-started/macos.md'),
  ('Start here','Windows 11 setup','getting-started/windows.md'),
  ('Start here','VS Code with RCC','getting-started/vscode.md'),
@@ -32,6 +33,9 @@ NAV=[
  ('Paths','Software development','paths/software-development.md'),
  ('Paths','Convert shell scripts into workflows','paths/from-shell-scripts.md'),
  ('Course','Course overview','course/index.md'),
+ ('Course','Current workspace · short lessons','learning/current-workspace.md'),
+ ('Course','Remote classes and tutorials','learning/remote-classes.md'),
+ ('Course','Video updates and transcripts','learning/videos.md'),
  ('Course','Class 1 · Safe access','course/class-01-safe-access.md'),
  ('Course','Class 2 · Workflows','course/class-02-workflows.md'),
  ('Course','Class 3 · Performance','course/class-03-performance.md'),
@@ -97,6 +101,7 @@ PAGE='''<!doctype html>
   <meta name="description" content="Safe, practical RCC training for biomedical researchers">
   <title>{{ title }} · RCC ClusterDocs</title>
   <link rel="stylesheet" href="{{ root }}assets/site.css">
+  <link rel="stylesheet" href="{{ root }}assets/research-workspace.css">
 </head>
 <body class="{% if is_home %}home{% endif %}">
 <a class="skip" href="#content">Skip to content</a>

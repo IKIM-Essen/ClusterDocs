@@ -1,4 +1,4 @@
-# RCC ClusterDocs NG
+# Your RCC research workspace
 
 Welcome to RCC guidance for medical professionals, biomedical researchers,
 research software developers, and technical project staff.
@@ -18,6 +18,24 @@ The course is designed so that a new user can progress without needing an
 administrator beside them. Each class has a small practical exercise and a gate
 that checks readiness without exposing credentials or generating significant
 cluster load.
+
+## Set up once, then start your research
+
+Choose your institution's exported client profile, preview the proposed
+defaults, and apply the settings you want to use. The same mechanism supports
+macOS and Windows, with site-owned configuration for Essen and a prepared
+Munich profile. Existing personal settings take precedence.
+
+<section class="setup-grid" aria-label="Start with the task you need">
+  <a class="setup-card" href="getting-started/client-setup.md"><span class="setup-step">01 / CONFIGURE</span><strong>Set up your computer</strong><span>VS Code, Positron, T3 and RStudio. Preview changes, apply defaults, and keep a rollback receipt.</span></a>
+  <a class="setup-card" href="learning/current-workspace.md"><span class="setup-step">02 / LEARN</span><strong>Find your next step</strong><span>Short, current lessons connect your local tools to the RCC project and compute model.</span></a>
+  <a class="setup-card" href="learning/remote-classes.md"><span class="setup-step">03 / PRACTISE</span><strong>Join a remote class</strong><span>Official tutorials and teaching material for Python, R, notebooks, workflows and genomics.</span></a>
+</section>
+
+> **Preview:** the client setup guide and refreshed workspace presentation are
+> review candidates. The site profile determines available services; the
+> examples below do not change RCC service release status. See the
+> [video update and narration status](learning/videos.md).
 
 <section class="expedition-callout" aria-labelledby="expedition-title">
   <p class="expedition-kicker">Start here</p>

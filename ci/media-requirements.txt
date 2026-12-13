@@ -1,0 +1,4 @@
+# Optional dependencies for the illustrated 1080p review videos.
+# Documentation-only builds use ci/requirements.txt instead.
+reportlab==4.4.9
+PyMuPDF==1.26.6
