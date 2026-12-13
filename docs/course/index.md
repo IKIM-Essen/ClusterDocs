@@ -13,9 +13,15 @@ The classes are sequential for new users, but experienced users can take the rea
 
 ## Prefer to learn by video?
 
-Start with one of the complete video lessons below. Each class page opens with
-the player; the written material remains underneath for commands, exercises,
-and detailed reference.
+Start with the [current workspace short lessons](../learning/current-workspace.md)
+for the client setup preview and the path from a research question to a
+reproducible result. The [video update page](../learning/videos.md) records
+which recordings are awaiting narration, review or publication. Pair these
+lessons with the [official remote classes and tutorials](../learning/remote-classes.md).
+
+The existing seventeen video lessons are listed below. Their written lessons
+and exercises are available now. Players remain disabled until a working media
+location has been verified; the cards do not imply that recordings are live.
 
 <div class="video-course-grid">
   <a class="video-course-card" href="class-01-safe-access.md#watch-first"><img src="../assets/video-posters/part1.png" alt="Class 1 video title: Your first day on the RCC cluster"><span><strong>Class 1 · Safe access</strong><small>8 min video</small></span></a>

@@ -1,0 +1,485 @@
+{
+  "schema": "rcc.learning-illustrations.v1",
+  "visual_type": "illustrated_source_preview_not_application_screenshots",
+  "lessons": {
+    "01-introduction": [
+      {
+        "kind": "pipeline",
+        "headline": "Start with one research question",
+        "lede": "Use a small example you can inspect and explain.",
+        "cards": [
+          [
+            "Question",
+            "What do you want to compare?",
+            "Choose the scientific question before choosing the tool."
+          ],
+          [
+            "Small input",
+            "Synthetic or open practice data",
+            "Inspect every row and record what the columns mean."
+          ],
+          [
+            "Reviewable result",
+            "One table, plot or calculation",
+            "Check the answer before increasing the workload."
+          ]
+        ]
+      },
+      {
+        "kind": "pipeline",
+        "headline": "Your computer, project and compute",
+        "lede": "Know where the files live and where the code runs.",
+        "cards": [
+          [
+            "Your computer",
+            "Editors and connection clients",
+            "VS Code · Positron · T3 · RStudio"
+          ],
+          [
+            "RCC project",
+            "Approved shared research material",
+            "Project membership is the collaboration boundary."
+          ],
+          [
+            "Compute workers",
+            "Bounded jobs through Slurm",
+            "The editor can control a job that runs elsewhere."
+          ]
+        ]
+      },
+      {
+        "kind": "compare",
+        "headline": "Choose an available access path",
+        "lede": "The documentation records service status; appearance does not establish release.",
+        "cards": [
+          [
+            "Current documented route",
+            "SSH · VS Code · Slurm",
+            "Use the approved connection and scheduler guidance."
+          ],
+          [
+            "Planned browser journey",
+            "Files → Analysis → Files",
+            "Use when your site confirms release. Not yet released in the public status registry."
+          ]
+        ]
+      },
+      {
+        "kind": "pipeline",
+        "headline": "One setup mechanism, site-owned defaults",
+        "lede": "Each site can supply its own reviewed configuration export.",
+        "cards": [
+          [
+            "Choose the profile",
+            "Site identifier and revision",
+            "Select the applications you use."
+          ],
+          [
+            "Preview the changes",
+            "Read-only plan",
+            "Existing personal settings take precedence."
+          ],
+          [
+            "Apply and verify",
+            "Keep the transaction identifier",
+            "Reopen the native applications and check behaviour."
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "headline": "Choose the next skill you need",
+        "lede": "Follow official training, then apply it to a small RCC exercise.",
+        "cards": [
+          [
+            "Client and notebooks",
+            "Microsoft · Posit · Jupyter",
+            "Learn the editor, interpreter, kernel and project."
+          ],
+          [
+            "Reproducible workflows",
+            "Carpentries · Snakemake · Nextflow",
+            "Record code, dependencies and expected outputs."
+          ],
+          [
+            "Scientific context",
+            "EMBL-EBI · Data Carpentry",
+            "Understand the genomics or metagenomics question."
+          ]
+        ]
+      }
+    ],
+    "02-client-setup": [
+      {
+        "kind": "pipeline",
+        "headline": "Keep local defaults in a site profile",
+        "lede": "Review preview: native macOS and Windows acceptance is still pending.",
+        "cards": [
+          [
+            "Site configuration",
+            "Essen · Munich · your institution",
+            "No private site checkout is needed by the researcher."
+          ],
+          [
+            "Common setup tool",
+            "macOS and Windows",
+            "Same profile schema and preview / apply mechanism."
+          ],
+          [
+            "Chosen clients",
+            "VS Code · Positron · T3 · RStudio",
+            "Applications are installed through the approved channel."
+          ]
+        ]
+      },
+      {
+        "kind": "code",
+        "headline": "Preview the Mac settings",
+        "lede": "Terminal · Python 3.10 or later · extracted tool directory",
+        "code": [
+          "python3 rcc-client-setup.py preview \\",
+          "  --profile client-defaults.json \\",
+          "  --client vscode --client positron --client t3"
+        ],
+        "cards": [
+          [
+            "Check identity",
+            "site_id and revision"
+          ],
+          [
+            "Review destinations",
+            "Selected client preference files"
+          ],
+          [
+            "Preserve choices",
+            "Existing values take precedence"
+          ]
+        ]
+      },
+      {
+        "kind": "code",
+        "headline": "Use the same profile on Windows",
+        "lede": "PowerShell · Python launcher · the same client selection",
+        "code": [
+          "py -3 .\\rcc-client-setup.py preview `",
+          "  --profile .\\client-defaults.json `",
+          "  --client vscode --client positron --client t3"
+        ],
+        "cards": [
+          [
+            "Optional launcher",
+            "Setup-Clients.ps1"
+          ],
+          [
+            "Follow site policy",
+            "Keep institutional script policy"
+          ],
+          [
+            "Native verification",
+            "Cross-platform preview is not an app test"
+          ]
+        ]
+      },
+      {
+        "kind": "code",
+        "headline": "Apply the plan you reviewed",
+        "lede": "Close the selected clients first; reopen them afterwards.",
+        "code": [
+          "python3 rcc-client-setup.py apply \\",
+          "  --profile client-defaults.json \\",
+          "  --client vscode --client positron --client t3"
+        ],
+        "cards": [
+          [
+            "Fill missing keys",
+            "Existing values; VS Code and Positron JSONC comments"
+          ],
+          [
+            "Keep the receipt",
+            "Private backup and transaction identifier"
+          ],
+          [
+            "Optional exact plan",
+            "--expect-plan PLAN_SHA256"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "headline": "Know what the preferences configure",
+        "lede": "The site profile controls which supported preferences are supplied.",
+        "columns": [
+          "Client",
+          "Preference focus",
+          "Verify in the application"
+        ],
+        "rows": [
+          [
+            "VS Code",
+            "Editor defaults",
+            "User Settings + separate Remote SSH setup"
+          ],
+          [
+            "Positron",
+            "Editor and research defaults",
+            "User Settings + Python or R interpreter"
+          ],
+          [
+            "T3",
+            "Approval-required runtime mode",
+            "Runtime setting + separately selected provider"
+          ],
+          [
+            "RStudio",
+            "Do not save or restore workspace",
+            "Global Options + clean project session"
+          ]
+        ]
+      },
+      {
+        "kind": "code",
+        "headline": "Inspect the receipt or roll back",
+        "lede": "Use the transaction identifier reported by apply.",
+        "code": [
+          "python3 rcc-client-setup.py status --transaction TRANSACTION_ID",
+          "python3 rcc-client-setup.py rollback --transaction TRANSACTION_ID"
+        ],
+        "cards": [
+          [
+            "Recorded state matches",
+            "Rollback can restore the managed changes"
+          ],
+          [
+            "File changed afterwards",
+            "Rollback stops before overwriting later edits"
+          ],
+          [
+            "Next step",
+            "Compare current file and backup deliberately"
+          ]
+        ]
+      }
+    ],
+    "03-reproducible-analysis": [
+      {
+        "kind": "table",
+        "headline": "Start with a small, invented table",
+        "lede": "Illustrative practice data only: water-sample read counts, not research results.",
+        "columns": [
+          "Sample label",
+          "Read count",
+          "What you should check"
+        ],
+        "rows": [
+          [
+            "water_A",
+            "1,200",
+            "Label meaning and units"
+          ],
+          [
+            "water_B",
+            "900",
+            "Missing values or duplicate rows"
+          ],
+          [
+            "water_C",
+            "1,500",
+            "Input version and origin"
+          ]
+        ]
+      },
+      {
+        "kind": "pipeline",
+        "headline": "Make exploration repeatable",
+        "lede": "Use the project environment and rerun from a clean session.",
+        "cards": [
+          [
+            "Inspect",
+            "Labels · missing values · units",
+            "Understand the input before plotting."
+          ],
+          [
+            "Analyse",
+            "A notebook or script",
+            "Choose the Python or R environment deliberately."
+          ],
+          [
+            "Restart and rerun",
+            "No hidden session state",
+            "Save code, environment and result together."
+          ]
+        ]
+      },
+      {
+        "kind": "pipeline",
+        "headline": "Make dependencies explicit",
+        "lede": "Choose the workflow system your project supports.",
+        "cards": [
+          [
+            "Inputs",
+            "Versioned practice data",
+            "Know which files enter the workflow."
+          ],
+          [
+            "Steps",
+            "Quality checks → analysis",
+            "Describe dependencies and software versions."
+          ],
+          [
+            "Outputs",
+            "Expected summary and plot",
+            "Inspect one small test before scaling up."
+          ]
+        ]
+      },
+      {
+        "kind": "compare",
+        "headline": "Match compute and storage to the task",
+        "lede": "Use the released execution route and the approved project area.",
+        "cards": [
+          [
+            "Current RCC work",
+            "SSH / editor → Slurm → worker",
+            "Submit bounded computation through Slurm. Preserve durable results in approved project storage."
+          ],
+          [
+            "Planned browser journey",
+            "Files → Analysis → Files",
+            "Prepare with the written guide; use only after the site confirms the service release."
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "headline": "Give a colleague a reproducible result",
+        "lede": "They should be able to repeat the practice analysis from a clean session.",
+        "cards": [
+          [
+            "Inputs and question",
+            "Dataset version · units · question",
+            "Explain the comparison and its limits."
+          ],
+          [
+            "Code and environment",
+            "Commit · dependencies · command",
+            "Include a script or workflow that can be inspected."
+          ],
+          [
+            "Expected result",
+            "Output · checks · interpretation",
+            "Keep the scientific checks alongside the computation."
+          ]
+        ]
+      }
+    ],
+    "04-coding-clients": [
+      {
+        "kind": "compare",
+        "headline": "Preferences and model connections differ",
+        "lede": "Configure each part through the guide that owns it.",
+        "cards": [
+          [
+            "Application preferences",
+            "Editor and runtime behaviour",
+            "The site defaults tool fills supported preference keys."
+          ],
+          [
+            "Provider connection",
+            "Model identifier and request destination",
+            "Use the client-specific approved connection instructions."
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "headline": "Check where the request is processed",
+        "lede": "An available model and an approved dataset are separate questions.",
+        "cards": [
+          [
+            "Local Ollama",
+            "Your computer",
+            "Verify the local provider and exact model identifier."
+          ],
+          [
+            "RCC-hosted model",
+            "Site-supplied destination",
+            "Use the connection and model names supplied by the site."
+          ],
+          [
+            "Another provider",
+            "A different destination",
+            "Check the project data rules before sending material."
+          ]
+        ]
+      },
+      {
+        "kind": "code",
+        "headline": "Use a task you can verify yourself",
+        "lede": "A synthetic first request tests one connection, not permission for every dataset.",
+        "code": [
+          "Invented input:  [3, 6, 9]",
+          "Question:        Calculate the arithmetic mean.",
+          "Check:           (3 + 6 + 9) / 3 = 6"
+        ],
+        "cards": [
+          [
+            "Keep it synthetic",
+            "No real sample sheets or credentials"
+          ],
+          [
+            "Inspect the answer",
+            "Check the result yourself"
+          ],
+          [
+            "Confirm destination",
+            "Provider + model identifier + endpoint"
+          ]
+        ]
+      },
+      {
+        "kind": "pipeline",
+        "headline": "Review before running generated code",
+        "lede": "Keep execution approval where the client supports it and the site recommends it.",
+        "cards": [
+          [
+            "Review the change",
+            "Inputs · outputs · side effects",
+            "Check what the generated code will do."
+          ],
+          [
+            "Run a small test",
+            "Synthetic input and expected output",
+            "A T3 runtime default does not choose a server model."
+          ],
+          [
+            "Select deliberately",
+            "Provider and model remain explicit",
+            "A settings change does not move a running conversation."
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "headline": "Continue through the research workflow",
+        "lede": "Keep the work reviewable before moving beyond the practice task.",
+        "cards": [
+          [
+            "Preserve evidence",
+            "Code · test · environment · review",
+            "Give a colleague enough information to assess it."
+          ],
+          [
+            "Plan the RCC run",
+            "Bounded approved execution",
+            "Use the project environment and scheduler guidance."
+          ],
+          [
+            "Read the next lesson",
+            "Class 18 + internal agent guide",
+            "Use the current site connection instructions."
+          ]
+        ]
+      }
+    ]
+  }
+}

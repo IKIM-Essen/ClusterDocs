@@ -13,6 +13,7 @@ nav:
   - Start here:
       - Request and activate an RCC account (not yet released): getting-started/account-enrollment.md
       - Expedition Light - first 15 minutes: getting-started/index.md
+      - Client defaults - macOS and Windows: getting-started/client-setup.md
       - macOS setup: getting-started/macos.md
       - Windows 11 setup: getting-started/windows.md
       - VS Code with RCC: getting-started/vscode.md
@@ -38,6 +39,9 @@ nav:
       - Convert shell scripts into workflows: paths/from-shell-scripts.md
   - Course:
       - Course overview: course/index.md
+      - Current workspace - short lessons: learning/current-workspace.md
+      - Remote classes and tutorials: learning/remote-classes.md
+      - Video updates and transcripts: learning/videos.md
       - Class 1 - Safe access: course/class-01-safe-access.md
       - Class 2 - Reproducible workflows: course/class-02-workflows.md
       - Class 3 - Performance and I/O: course/class-03-performance.md
