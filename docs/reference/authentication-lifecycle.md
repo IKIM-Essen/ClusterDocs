@@ -10,22 +10,25 @@ The useful mental model is:
 RCC account
    |
    +--> web sign-in / SSO
-   |      -> password and/or sign-in passkey
+   |      -> sign-in method offered by RCC
    |      -> Files
    |      -> My RCC
-   |      -> RCC Analysis Notebook/Workflow when released
+   |      -> RCC Analysis Notebook/Workflow
    |
    +--> account step-up / recovery
    |      -> portal passkey or YubiKey, authenticator code, recovery codes
    |
    +--> optional SSH / SFTP capability
-          -> SSH public key registered to your RCC account
+   |      -> SSH public key registered to your RCC account
+   |
+   +--> optional Remote Files
+          -> enrolled device + separate personal Samba password
 ```
 
 Never share any of these credentials with another person. Project access is
 managed by membership, not by sharing an account.
 
-## 1. Account activation creates the human RCC identity
+## 1. Activate your individual RCC account
 
 The account-activation process establishes your RCC username and the initial
 credentials required by the current enrollment flow. Follow the activation
@@ -42,12 +45,13 @@ the account exists.
 
 ## 2. Web sign-in is shared across RCC services
 
-RCC web services use a common sign-in boundary where possible. A successful web
-sign-in can establish your authenticated RCC identity for services such as
-Files, account/project management, and other released RCC applications.
+RCC web services use the RCC sign-in boundary. Follow the sign-in methods
+shown there for your account. A successful sign-in establishes your RCC
+identity for Files, account/project management, and other authorized RCC
+applications. A separate Samba/SMB password is not a browser sign-in method.
 
-When RCC Analysis is released, Notebook and Workflow modes use this browser
-identity plus server-side project authorization. They do not require a browser
+RCC Analysis Notebook and Workflow modes use this browser identity plus
+server-side project authorization. They do not require a browser
 user to possess a Slurm signing key or SSH private key.
 
 This is **single sign-on**, not shared authorization. After sign-in, each service
@@ -74,12 +78,12 @@ RCC account management may also keep a separate portal-local passkey or YubiKey
 for step-up confirmation and recovery-related actions.
 
 This credential is not necessarily the same WebAuthn credential used for SSO.
-The account security page should label the two stores separately rather than
-showing every credential as one generic “passkey.”
+Use the labels on the account security page to distinguish sign-in credentials
+from step-up or recovery credentials.
 
 If you see both sections, read the labels before adding or deleting anything.
-Removing a portal-local step-up credential should not be confused with removing
-your SSO sign-in passkey, and vice versa.
+Removing a portal-local step-up credential and removing your SSO sign-in
+passkey are different actions.
 
 ## 5. Authenticator codes are a second factor
 
@@ -105,20 +109,17 @@ Do not place recovery codes in:
 - a public or project-readable file; or
 - a prompt to an external AI/coding service.
 
-When a recovery code is used, it should no longer be considered available for a
-future recovery.
+A used recovery code is no longer available for a future recovery.
 
 ## 7. SSH keys are a separate access mechanism
 
 SSH does not normally reuse your browser passkey. It uses an SSH public/private
 key pair registered to your RCC account.
 
-**Today SSH is the way to use RCC**, because the browser services (Files, RCC
-Analysis, My RCC) are not yet released, so register an SSH public key with your
-account. Once the browser services are released, a key will be needed only for
-the command-line path, VS Code Remote SSH, direct Slurm use, SFTP/public-key
-automation, or another capability that explicitly requires SSH; browser-only
-Files and RCC Analysis users will then be able to work without SSH credentials.
+Register an SSH public key when you need command-line access, VS Code Remote
+SSH, direct Slurm use, public-key SFTP, or an automation capability that
+explicitly requires it. Browser-only Files and RCC Analysis users do not need
+SSH credentials.
 
 Only the **public** key is registered with RCC. The private key remains on your
 computer or compatible hardware authenticator.
@@ -130,7 +131,28 @@ the same physical YubiKey is involved.
 Follow [Class 1: safe access](../course/class-01-safe-access.md) and
 [Access, SSH, and VS Code](access-ssh-vscode.md) when you actually need SSH.
 
-## 8. One physical security key can contain different credentials
+## 8. Remote Files uses a separate device and SMB credential
+
+Remote Files combines an enrolled device with your personal Samba/SMB password.
+Manage that password through the account controls offered by My RCC. It is
+separate from browser sign-in and SSH, and it does not grant access beyond the
+Home and Groups permissions assigned to your account.
+
+Your Mac can store the SMB password in Keychain for reconnecting. Sensitive
+account or device changes can still require fresh browser authentication.
+Do not share a personal SMB password or use it for an instrument's shared
+device account.
+
+The **Time Machine encryption password** is another credential: it protects
+the backup itself. Keep it recoverable away from the Mac. Changing an SMB
+password does not recover a lost backup encryption password.
+
+Report a lost or untrusted enrolled device and revoke its Remote Files access.
+If revocation is pending or fails, contact RCC; do not assume the device has
+lost access until the revocation is confirmed. See
+[Mac files and encrypted RCC backups](../data/macos-rcc-backup.md).
+
+## 9. One physical security key can contain different credentials
 
 A YubiKey or similar authenticator can participate in several protocols. For
 example, one device might hold:
@@ -142,7 +164,7 @@ example, one device might hold:
 The physical device is the same; the credentials and relying parties are not.
 Do not delete one entry merely because another entry on the same hardware works.
 
-## 9. Sign-out and session expiry are normal security boundaries
+## 10. Sign-out and session expiry are normal security boundaries
 
 Web sessions expire and sensitive actions may require a fresh step-up even when
 you are still generally signed into RCC. An RCC Analysis Notebook reconnect may
@@ -167,11 +189,13 @@ identity-verification and approver/support procedure.
 
 | Need | Credential / surface |
 |---|---|
-| Sign into RCC websites | RCC SSO password/passkey according to current policy |
-| Files / future Analysis Notebook / Workflow | web identity + project authorization; **no SSH key required** |
+| Sign into RCC websites | The sign-in method offered by RCC for your account |
+| Browser Files / Analysis Notebook / Workflow | web identity + project authorization; **no SSH key required** |
 | Confirm a sensitive account action | step-up factor requested by the account portal |
 | Emergency account recovery | recovery code or approved recovery procedure |
 | SSH / VS Code Remote SSH / public-key SFTP | your registered SSH public key + local private key |
+| Remote Files in Finder | Enrolled device + your separate personal Samba/SMB password |
+| Read an encrypted Time Machine backup | The backup encryption password |
 | Project access | **not a credential** — project membership / delegated role |
 | Administrator capability | **not a credential** — separately authorized role/capability |
 

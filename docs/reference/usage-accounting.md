@@ -1,8 +1,9 @@
 # RCC Usage reporting
 
 RCC Usage is an **approximate, read-only capacity and storage-governance view**
-for authorized RCC administrators/approvers. It is intended to make trends and
-pressure visible early enough for a human conversation.
+for authorized RCC administrators and approvers. Use it to understand trends
+and resource pressure, then discuss the findings with the project or group
+responsible for the work.
 
 It is **not**:
 
@@ -11,14 +12,14 @@ It is **not**:
 - an automatic punishment/quota engine; or
 - proof that a particular user caused a storage or scheduler incident.
 
-> **Availability:** the Usage view is part of RCC Admin, which is **not yet
-> released**; it also depends on collector activation. If the page is absent, do not infer usage from old
-> screenshots or construct an unofficial replacement scan across project
-> storage.
+Open **Usage** in RCC Admin when your role permits it. If the page or expected
+scope is missing, ask RCC to check your access. A missing or stale value is not
+zero usage. Check the collection time and report missing data; do not create
+an unofficial recursive scan across shared project storage.
 
 ## What the Usage page shows
 
-The intended fixed windows are:
+The reporting windows are:
 
 - last 7 days;
 - last 30 days;
@@ -62,8 +63,8 @@ directory contains an unusually large number of entries. A value shown as
 approximately a threshold can mean “at least this many”; it is a pressure signal,
 not an exact forensic count.
 
-The sampler should not retain ordinary user filenames merely to produce the
-capacity dashboard.
+Discuss these aggregate pressure signals without collecting or sharing
+ordinary user filenames or research contents.
 
 ## “Top consumer” does not mean “wrongdoer”
 
@@ -84,11 +85,12 @@ decision.
 ## Capacity denominators can be imperfect
 
 Several RCC namespaces may ultimately share a backend. If RCC cannot determine a
-meaningful independent capacity denominator for one view, the UI should show a
-share of tracked usage rather than inventing a misleading “free space” value.
+meaningful independent capacity denominator for one view, interpret its share
+of tracked usage as a proportion, not a claim about independently available
+free space.
 
-For example, `/groups` and `/projects` should not be presented as two independent
-physical pools merely because they are separate namespace roots.
+For example, separate `/groups` and `/projects` namespace roots do not imply
+two independent physical storage pools.
 
 ## What users/project leads should take from Usage
 
@@ -108,8 +110,8 @@ them to be retained.
 
 ## Privacy boundary
 
-Usage reporting should aggregate enough information to support operations while
-avoiding unnecessary disclosure of research contents. The dashboard does not
+Usage reporting uses aggregates to support operations without requiring
+research contents. The dashboard does not
 need filenames, patient information, or raw research records to show aggregate
 bytes, inodes, capacity, or waiting demand.
 

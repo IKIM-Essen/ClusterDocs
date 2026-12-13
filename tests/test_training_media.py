@@ -57,7 +57,7 @@ class TrainingMediaTests(unittest.TestCase):
                 [int(item["slide"]) for item in narration],
             )
 
-    def test_numbered_classes_embed_vhost_video_and_player_captions(self):
+    def test_numbered_class_sources_preserve_video_and_caption_provenance(self):
         manifest = yaml.safe_load((ROOT / "config/media-manifest.yml").read_text())
         expected_cache_keys = {
             item["video"]: item["sha256"][:8] for item in manifest["assets"]
@@ -90,15 +90,28 @@ class TrainingMediaTests(unittest.TestCase):
     def test_player_links_require_both_live_release_flags(self):
         builder = load_site_builder()
         player = '<video src="https://docs.ikim.uk-essen.de/media/lesson.mp4"></video>'
+        introduction = "# A written lesson\n\nRead the inputs before starting.\n\n"
+        exercise = "## Practical exercise\n\nRun the synthetic example and inspect its output.\n"
+        hero = (
+            '<section class="course-video-hero" id="watch-first">'
+            '<h2>Watch the class first</h2><p>Recorded lesson.</p>'
+            + player + '</section>'
+        )
+        lesson = introduction + hero + exercise + player
         live = {"status": "verified_live", "preview_links": "enabled"}
-        self.assertEqual(player, builder.gate_unreleased_videos(player, live))
+        self.assertEqual(lesson, builder.gate_unreleased_videos(lesson, live))
         for publication in (
             {"status": "prepared_pending_dns_tls", "preview_links": "enabled"},
             {"status": "verified_live", "preview_links": "disabled_until_verified_live"},
+            {"status": "verified_live"},
+            {"preview_links": "enabled"},
+            {},
         ):
-            gated = builder.gate_unreleased_videos(player, publication)
-            self.assertIn("Video not yet released", gated)
-            self.assertNotIn("lesson.mp4", gated)
+            with self.subTest(publication=publication):
+                gated = builder.gate_unreleased_videos(lesson, publication)
+                # Preserve the complete written lesson; omit the unavailable
+                # player and the whole surrounding watch-first invitation.
+                self.assertEqual(introduction + exercise, gated)
 
     def test_site_build_keeps_vtt_captions_without_downloads_or_local_media(self):
         import subprocess
@@ -114,7 +127,25 @@ class TrainingMediaTests(unittest.TestCase):
                 stderr=subprocess.PIPE,
             )
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-            self.assertEqual(17, len(list((output / "assets/captions").glob("*.vtt"))))
+            source_captions = sorted((ROOT / "captions").glob("*.srt"))
+            built_captions = sorted((output / "assets/captions").glob("*.vtt"))
+            self.assertEqual(17, len(built_captions))
+            self.assertEqual(
+                [path.stem for path in source_captions],
+                [path.stem for path in built_captions],
+            )
+            for source, caption in zip(source_captions, built_captions):
+                original = source.read_text()
+                converted = caption.read_text()
+                self.assertTrue(converted.startswith("WEBVTT\n\n"), caption)
+                source_timestamps = re.findall(r"\d{2}:\d{2}:\d{2},\d{3}", original)
+                built_timestamps = re.findall(r"\d{2}:\d{2}:\d{2}\.\d{3}", converted)
+                self.assertGreater(len(source_timestamps), 0, source)
+                self.assertEqual(
+                    [timestamp.replace(",", ".") for timestamp in source_timestamps],
+                    built_timestamps,
+                    caption,
+                )
             self.assertFalse((output / "downloads").exists())
             self.assertFalse((output / "media").exists())
             self.assertFalse((output / "media/index.html").exists())
@@ -127,10 +158,18 @@ class TrainingMediaTests(unittest.TestCase):
             self.assertEqual(17, len(video_pages))
             for page in video_pages:
                 text = page.read_text()
-                self.assertIn("Video not yet released", text)
+                self.assertNotIn('class="course-video-hero"', text)
+                self.assertNotIn('id="watch-first"', text)
+                self.assertNotIn("<video", text)
+                self.assertNotIn("Video not yet released", text)
                 self.assertNotIn("Video_Enhanced.mp4", text)
                 self.assertNotIn("docs.ikim.uk-essen.de/media/", text)
                 self.assertNotIn("ikim-essen.github.io/ClusterDocs/media/", text)
+                self.assertRegex(text, r'<h1\b[^>]*>Class \d+:')
+                self.assertTrue(
+                    re.search(r'<h2 id="(?:completion-[^"]*|knowledge-check)">', text),
+                    f"Written completion or knowledge check is missing from {page}",
+                )
 
     def test_additional_class_assets_match_report(self):
         report = json.loads((ROOT / "meta/course-video-build-report.json").read_text())
@@ -147,14 +186,16 @@ class TrainingMediaTests(unittest.TestCase):
             self.assertEqual(64, len(item["video_sha256"]))
             self.assertGreater(item["caption_entries"], item["slide_count"])
 
-    def test_course_overview_promotes_video_first(self):
+    def test_course_overview_links_all_written_classes_and_video_catalogue(self):
         text = (ROOT / "docs/course/index.md").read_text()
-        self.assertIn("Prefer to learn by video?", text)
-        self.assertEqual(17, text.count('class="video-course-card"'))
-        for part in range(1, 5):
-            self.assertIn(f"video-posters/part{part}.png", text)
-        for number in range(5, 18):
-            self.assertIn(f"video-posters/class{number}.png", text)
+        linked_classes = re.findall(r"\]\((class-\d{2}-[^)]+\.md)\)", text)
+        expected_classes = list(self.CLASS_SLUGS.values()) + ["class-18-coding-agents.md"]
+        self.assertCountEqual(expected_classes, linked_classes)
+        self.assertIn("(../learning/videos.md)", text)
+        self.assertIn("(../learning/remote-classes.md)", text)
+        self.assertNotIn('class="video-course-card"', text)
+        self.assertNotIn("#watch-first", text)
+        self.assertNotIn("video-posters/", text)
 
     def test_publication_evidence_covers_the_online_media_gate(self):
         manifest = yaml.safe_load((ROOT / "config/media-manifest.yml").read_text())

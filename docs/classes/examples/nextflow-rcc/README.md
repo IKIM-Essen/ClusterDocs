@@ -1,11 +1,12 @@
 # RCC Nextflow class example
 
-> **Service status — validating:** run this bounded example only through the
-> managed `rcc-nextflow` launcher on a shellhost where it is installed. The
-> launcher's end-to-end acceptance is not yet complete.
+Run this bounded example through the managed `rcc-nextflow` launcher.
+Use an RCC shellhost or allocation-backed interactive node. The controller
+must not run on an SSH gateway or inside an ordinary compute batch job.
+[Class 7](../../../course/class-07-nextflow.md) explains the controller,
+Slurm tasks, persistent work state and resume requirements.
 
-On an RCC shellhost or allocation-backed interactive node, not on an SSH
-gateway or a compute worker:
+From the chosen controller session:
 
 ```bash
 export RCC_PROJECT_ROOT=/projects/MY_PROJECT

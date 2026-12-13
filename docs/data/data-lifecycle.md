@@ -27,8 +27,15 @@ monitoring, and retention.
 
 ## Active data and scratch
 
-Durable inputs/results belong on approved project storage. Node-local `/local`
-is temporary job-local work where documented.
+Durable research inputs and results belong under the approved project.
+Personal configuration and small private work belong in Home; organizational
+documents and small shared resources belong in authorized Groups areas.
+Node-local `/local` is temporary job-local work where documented. Return
+required results and provenance to the project before the job ends.
+
+Working storage, backup, and archive serve different purposes. Confirm the
+recovery and retention arrangements for the exact project; a mounted folder
+or synchronized copy alone is not proof of a recoverable backup.
 
 ## Managed transfer and Globus
 
@@ -48,14 +55,16 @@ A useful state model is:
 planned -> validated -> transferring -> verified -> archived
 ```
 
-Finalization should not skip verification.
+Finalization requires verification and acceptance of the deposited copy.
 
 ## Coscine
 
-The RCC-to-Coscine transfer is **not yet released**. Once that reviewed path is
-available, Coscine can be an archive target for projects using it. RCC keeps its
-canonical project/provenance/archive semantics and maps metadata into the
-selected target.
+Coscine is an archive target for eligible datasets using the reviewed
+[RCC-to-Coscine flow](rcc-project-to-coscine.md). Select a resource whose data
+storage, metadata, access, allocation, and retention match the project.
+Verify the deposited copy and record acceptance before applying the archive
+state or deciding what to retain on RCC. Archive acceptance does not itself
+authorize deleting the RCC source.
 
 ## Research Objects are optional
 

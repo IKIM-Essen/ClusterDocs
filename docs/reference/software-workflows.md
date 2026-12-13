@@ -1,13 +1,29 @@
 # Conda, Snakemake, Nextflow, nf-core, and Apptainer reference
 
-This guide complements Classes 2 and 4 with the command-level material from the
-earlier ClusterDocs site.
+Use [RCC Analysis](../analysis/rcc-analysis.md) for browser notebooks and
+registered workflows. This reference covers software environments and the
+command-line tools used by workflow authors. Direct Snakemake, Nextflow and
+Apptainer remain supported advanced interfaces.
 
 If your starting point is a shell script, terminal history, or a document of
 commands, begin with
 [From shell commands to a repeatable workflow](../paths/from-shell-scripts.md).
 It provides a conversion checklist and a clear Snakemake-versus-Nextflow
 decision.
+
+## Browser notebook environments
+
+Select a registered kernel in JupyterLab. The scientific Python or R
+environment is separate from the notebook-server runtime. Keep notebooks,
+local modules and dependency declarations together, and use
+[notebook environment preparation](../analysis/external-notebooks.md#prepare-a-missing-environment)
+when packages are missing.
+
+The notebook is network-isolated: prepare packages, datasets, models and browser
+assets before computation. Recognizing a requirements file or Binder layout
+does not install its dependencies or execute its build hooks. Source copies,
+environment locks and snapshots provide provenance; actual execution and
+scientific validation are separate checks.
 
 ## Conda and Mamba environments
 
@@ -25,11 +41,27 @@ channels:
 dependencies:
   - python=3.12
   - pandas
-  - snakemake
 ```
 
-Create and update the environment with the RCC-supported Conda-compatible
-client. Do not place credentials in `environment.yml`.
+Use managed Miniforge at `/opt/miniforge3`; its Conda entry point is
+`/opt/miniforge3/bin/conda`. Login-shell integration supplies `conda` and
+`mamba`. Do not install into the managed runtime or put credentials in
+`environment.yml`. Use the platform's managed Snakemake command rather than
+adding the workflow controller to each scientific environment.
+
+| Item | Location |
+| --- | --- |
+| Conda environments | `/local/work/$USER/conda/envs` |
+| Conda package cache | `/local/work/$USER/conda/pkgs` |
+| Pixi cache | `/local/work/$USER/pixi/cache` |
+| General tool cache | `$XDG_CACHE_HOME`, normally `/local/work/$USER/cache` |
+| Direct Apptainer cache | `/local/work/$USER/apptainercache` |
+
+Node-local environments exist only on the node where they were prepared.
+Keep their locks in durable storage and rebuild as needed. All `/local`
+content is temporary and subject to cleanup after seven days; job scratch
+can be removed earlier when the job ends. Managed Nextflow's shared
+resume/image-cache paths are a separate execution contract described below.
 
 Create environments inside an allocated worker. Confirm `CONDA_ENVS_PATH` and
 `CONDA_PKGS_DIRS` use the approved RCC node-local paths rather than shared home
@@ -68,17 +100,16 @@ to local scratch.
 Start with a dry run:
 
 ```bash
-snakemake --dry-run --printshellcmds
+snakemake --profile IKIM --dry-run --printshellcmds
 ```
 
-Then use the currently supported RCC execution profile. Limit concurrency to a
-value justified by the workflow rather than launching an unbounded number of
-jobs. Keep the scheduler process in a named `tmux` session only when the
+Use the managed `/usr/local/bin/snakemake` with the `IKIM` profile. Limit
+concurrency to a value justified by the workflow. Keep the scheduler process in a named `tmux` session only when the
 approved profile requires a persistent submission process:
 
 ```bash
 tmux new -s workflow
-snakemake --jobs 4
+snakemake --profile IKIM --jobs 4
 ```
 
 After reconnecting to the same approved submission service:
@@ -87,20 +118,17 @@ After reconnecting to the same approved submission service:
 tmux attach -t workflow
 ```
 
-Do not rely on a historic Snakemake version or profile name from a copied guide.
-Check the current RCC software guidance or ask support for the supported
-version and profile before updating a production workflow.
+Record `snakemake --version` with a retained run. Keep scientific software in
+per-rule environments or images, and review a version change before updating
+a retained production workflow. See [Class 6](../course/class-06-snakemake.md).
 
 ## Nextflow and nf-core
 
-> **Service status — validating:** RCC is deploying a pinned `rcc-nextflow`
-> launcher and institutional Slurm configuration on its shellhosts. The launcher
-> is present on some shellhosts, but end-to-end acceptance (Slurm, shared work
-> directory, scratch, Apptainer, and `-resume`) is not yet complete; treat runs
-> as a pilot. The classroom runner fails closed when `rcc-nextflow`,
-> `apptainer`, or `sbatch` is unavailable. Do not
-> download an unpinned launcher or start a Nextflow controller on a login
-> gateway as a workaround.
+Use the pinned `rcc-nextflow` launcher and managed Slurm configuration on the
+approved shellhost or allocation-backed interactive session. The classroom
+runner reports a missing launcher, Apptainer or Slurm command; use that error
+for support rather than downloading a different controller or running on an
+SSH gateway.
 
 Nextflow maps each process to an execution backend. On RCC, use its Slurm
 executor so analysis processes become ordinary scheduled jobs rather than
@@ -230,7 +258,7 @@ Point those locations at the approved local or managed cache path rather than a
 metadata-sensitive shared environment tree:
 
 ```bash
-export APPTAINER_CACHEDIR="/local/apptainercache/$USER"
+export APPTAINER_CACHEDIR="/local/work/$USER/apptainercache"
 export APPTAINER_TMPDIR=/local/tmp
 ```
 

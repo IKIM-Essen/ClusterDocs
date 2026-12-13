@@ -1,188 +1,163 @@
-# Class 8: protected project websites
-
-> **Service status — not yet released:** project vhost hosting and its request
-> workflow are planning material in this class. The RCC Admin portal that
-> would carry the request is also not yet released.
+# Class 8: protected project applications
 
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 3 min video</p>
   <h2>Watch the class first</h2>
-  <p>Protected project websites, responsibilities, safe data access, and the approval path. Watch the complete lesson, then use the written page below for copyable commands, exercises, and reference details.</p>
+  <p>Protected project websites, responsibilities, safe data access, and the approval path. Use the written guidance below for the application types, request steps and browser-isolation requirements, alongside the video and local exercise.</p>
   <video controls preload="metadata" playsinline poster="../../assets/video-posters/class8.png" src="{{ media_base_url }}/RCC_Onboarding_Class_8_Video_Enhanced.mp4?v=2319f71d">
     <track kind="captions" srclang="en" label="English captions" src="../../assets/captions/RCC_Onboarding_Class_8_Captions.vtt" default>
     Your browser does not support embedded video.
   </video>
 </section>
 
-A **vhost**, or virtual host, will be a named project website delivered through the RCC web gateway. It may be a simple information page or a small active application with a database-backed search, a curated file collection, a dashboard, a form, or a controlled upload area.
+A project application gives authorized users a browser interface to a reviewed
+research tool. RCC handles sign-in and the protected route; the project team
+owns the application, its data access and its maintenance. The request service
+uses the term **vhost**, but registered applications use a path such as
+`https://rcc.ikim.uk-essen.de/apps/<name>/`.
 
-The vhost service is designed to make useful research web interfaces easier to deploy **without asking each project to build its own login system, internet-facing server, or security gateway**.
-
-## The short version
-
-When the service is released, a project that needs a website, dashboard, form,
-or small browser application will be able to request a **vhost for that
-project**. Think of it as the project's protected front door:
-
-```text
-individual user -> RCC sign-in -> project membership check -> project vhost
-```
-
-Each vhost will belong to one project and have a named project owner. People
-will continue to use their own accounts; they will not share a project
-password. The vhost may show an approved application or curated data, but it
-must not expose the whole project folder. Projects without a clear web use case
-will not need a vhost.
+For data exploration and repeatable computation, first consider
+[Analysis Notebook and Workflow](../analysis/rcc-analysis.md). Request a project
+application when the team needs a maintained dashboard, form, search interface
+or controlled upload workflow.
 
 ## Learning outcomes
 
-By the end of this class, you should be able to:
+By the end of this class, you can:
 
-- decide whether a project idea belongs on the governed vhost platform;
-- distinguish a static information site from an active project application;
-- explain what RCC provides and what the project application must provide;
-- use the copyable example without creating local accounts or exposing storage paths;
-- prepare a complete vhost request for project-lead and administrator review;
-- recognize when computation belongs in Slurm rather than in a web request.
+- choose a suitable application pattern;
+- explain the project and browser access boundaries;
+- prepare an application request with a named owner and data scope;
+- distinguish request approval from deployment;
+- use the copyable application example for local development; and
+- explain when computation belongs in Slurm rather than a web request.
 
 ## What is in scope
 
-Good candidates include:
+Project applications serve identified users with a defined research purpose.
+They may display curated reports, search approved database views, collect
+bounded forms or accept uploads into a controlled staging area.
 
-- project documentation and study information;
-- read-only dashboards and reports;
-- search or query interfaces over an approved internal database;
-- curated collections of reports, images or result files;
-- small project tools used by an identified project group;
-- bounded forms or upload workflows with a defined destination and owner.
+Every application belongs to one project and has an accountable owner. Users
+sign in with their own RCC identity and need the relevant project access.
+A browser address does not itself grant access to data or make a service public.
 
-A vhost is particularly useful when medical professionals or biomedical researchers need a browser-based interface and should not be expected to install command-line tools.
+## Supported application patterns
+
+| Pattern | Appropriate use | Required data boundary |
+| --- | --- | --- |
+| **Active read-only application** | Dashboard, database search or curated results | Read-only access to the named views or files |
+| **Active application with controlled writes** | Forms or research annotations | Limited writes with an attributable change record |
+| **Controlled upload application** | Project-specific intake | Dedicated quarantine/staging, validation and explicit promotion |
+
+The request form calls these security recipes **read-only**, **standard forms**
+and **upload-quarantine**. The selected recipe controls permitted requests and
+upload limits. Describe the actual application behavior and data flow so the
+reviewer can choose the right boundary.
+
+### Static information sites and reports
+
+The project-application service does not offer static directory publication or
+anonymous hosting. Use [result sharing](../reference/data-sharing.md) for a
+selected report or curated result package. Discuss a separate approved
+publication route when the requirement is a public information site. Never
+make `/projects`, `/groups` or a home directory a web root.
 
 ## What is not in scope
 
-The platform is **not**:
+A project application is not a general-purpose machine, shell, unrestricted
+public host, whole-project file browser or database administration interface.
+It does not replace Slurm, project membership, data classification or a named
+service owner. The request route does not permit patient-identifiable data,
+credentials, secrets or raw protected research data.
 
-- a general-purpose virtual machine or shell account;
-- an unrestricted public web-hosting service;
-- a raw browser for an entire project filesystem;
-- a database-administration interface;
-- a place to expose development servers directly;
-- a replacement for Slurm, Snakemake or batch processing;
-- a way to bypass project membership, data-protection review or application ownership.
+A web request returns promptly. Expensive analysis, conversions and many-sample
+work run through an approved Workflow and Slurm; the application presents
+progress and completed results. Application deployment alone does not validate
+scientific results or authorize clinical use.
 
-A web request should return promptly. Expensive analyses, large conversions and long-running jobs should be submitted to Slurm and presented later through the web interface.
+## Browser access and application compatibility
 
-## Supported site patterns
+Registered `/apps/<name>/` routes use RCC sign-in and project authorization.
+Follow the central sign-in and any additional verification requested for your
+connection. The backend receives authenticated identity only through the
+protected RCC gateway and remains unavailable as a direct user endpoint.
 
-### 1. Static information site
+Applications on the shared RCC browser origin use the **sandboxed** tier. The
+browser isolates their scripts from RCC pages. They cannot rely on their own
+cookies or local storage, or on authenticated JavaScript requests behaving as
+in an unrestricted application.
 
-Use this for documentation, instructions, schedules and other reviewed read-only information.
-
-- No application code runs.
-- Hospital users may read approved non-sensitive information without signing in.
-- External access receives the centrally defined stronger authentication policy.
-- Active scripts, forms and arbitrary file browsing are not part of this profile.
-
-### 2. Active read-only application
-
-Use this for dashboards, database searches and curated downloads.
-
-- Every user has an individual RCC identity.
-- Hospital access uses a low-friction sign-in such as username/password or passkey.
-- External access requires the stronger central authentication policy.
-- The application receives only narrowly scoped, usually read-only data access.
-
-### 3. Active application with controlled writes
-
-Use this for bounded forms, annotations or other reviewed application changes.
-
-- Writes are limited to named application data, not project-wide storage.
-- The application records who changed what and when.
-- Database permissions are limited to the exact tables or operations required.
-
-### 4. Controlled upload application
-
-Use this when a browser-based upload is more usable than SSH or SFTP.
-
-- Uploads enter a dedicated staging area.
-- File names, sizes, types and checksums are validated.
-- Uploaded material is not automatically published or treated as trusted.
-- A separate process promotes accepted data into its final project location.
-
-## Standard architecture
-
-```text
-user browser
-    ↓ HTTPS
-RCC authentication and reverse proxy
-    ↓ trusted identity over a restricted backend path
-project application
-    ↓ narrowly scoped database or curated file collection
-```
-
-Inside the hospital network, an active project application can use the low-friction RCC username/password or passkey flow. Outside the hospital, the gateway requires stronger authentication. Informational static sites may be available without login inside the hospital, but active applications always require an individual identity.
-
-The backend application is not directly reachable by ordinary users. This is important: the trusted identity information is meaningful only when it arrives through the RCC gateway.
+An application that needs those interactions requires a separately reviewed
+browser origin and identity boundary. Describe those needs in the request.
+Selecting **reviewed** in a form does not authorize running it without the
+shared-origin restrictions. Check this compatibility when designing Shiny,
+JavaScript dashboards or other interactive services; do not assume that a
+successful local demo will behave identically behind the gateway.
 
 ## Division of responsibility
 
 | RCC platform provides | Project team provides |
-|---|---|
-| Central authentication and project-group authorization | A named project lead and technical contact |
-| TLS, routing and gateway-only access | A clearly described user-facing purpose |
-| Standard request limits and security headers | Application code and tests |
-| Integrity monitoring, logging and detection recipes | A declared database or curated-file dependency |
-| Deployment and operational health checks | Safe handling of research data and user input |
-| Stronger authentication for external access | Maintenance, dependency updates and review responses |
+| --- | --- |
+| Central sign-in, project authorization and protected routing | Named project lead, application owner and technical contact |
+| TLS, gateway-only backend access and browser isolation | Purpose, user group and required interaction model |
+| Request limits, monitoring and platform logging | Application code, tests and dependency maintenance |
+| Reviewed deployment and operational checks | Curated data access, safe input handling and scientific method |
+| Retirement and change process | Review date, support plan and ownership continuity |
 
-Junior developers are not expected to administer the authentication gateway, integrity checker or detection systems. They are expected to follow the application contract and keep their software maintainable.
+## Request an application
 
-## Application contract
+A recorded **project lead** submits the request. Ordinary membership, project
+proxy status or primary-group approval authority does not by itself grant
+application-request authority.
 
-A governed active application must:
+1. Sign in to **My RCC**, open **Application requests**, then choose
+   **Request application**.
+2. Select the project and an **Application name**. RCC shows its proposed
+   `/apps/<name>/` path.
+3. Describe the purpose, content, data classification and intended users.
+4. Identify the interaction tier and the read-only, forms or upload recipe.
+   Include any need for cookies, browser storage or interactive backend calls.
+5. Supply the reviewed backend service alias and approved port provided by the
+   technical owner. Do not substitute a worker address or development port.
+6. Confirm the application contains no prohibited data, exposes no filesystem
+   tree and requests no gateway-side CGI or equivalent execution.
+7. Choose **Submit request** and keep the request reference.
 
-- have no local login form or separate password database;
-- accept identity headers only from the trusted gateway;
-- independently require the expected project group;
-- reject unexpected host and forwarding information;
-- use a dedicated, least-privilege database identity;
-- expose curated records or opaque file identifiers, never arbitrary filesystem paths;
-- keep deployed code and configuration read-only;
-- keep runtime state, uploads and caches in separate writable locations;
-- return safe error messages without stack traces, secrets or internal paths;
-- log actions using the authenticated RCC username;
-- avoid long-running computation in the web request.
+A different authorized RCC administrator reviews the request. Approval
+records the reviewed configuration; an operator then reviews and deploys the
+application through the managed deployment process. Submission or approval
+alone does not make the URL live. Use the published application link after
+deployment and access checks are complete.
 
-## Safe data-access patterns
+When purpose, data access, interaction requirements or deployment version
+changes, use the change process. Retire the application when its owner or
+purpose ends. Keep the request and operational records with the project.
 
-### Database-backed interface
+## Application contract for developers
 
-Prefer a dedicated application account with access to approved views or tables. A read-only dashboard should not receive write or administration privileges.
+A governed application:
 
-### Curated file collection
+- uses RCC identity without a separate local password database;
+- accepts identity only through the trusted gateway and requires the expected
+  project membership itself;
+- supports its registered URL prefix and browser isolation;
+- rejects unexpected forwarding and host information;
+- uses a dedicated database identity with only the required permissions;
+- returns curated records or opaque file identifiers instead of accepting
+  arbitrary filesystem paths;
+- keeps deployed code read-only and runtime state in separate writable areas;
+- records relevant actions under the authenticated RCC username;
+- gives useful errors without secrets, stack traces or internal paths; and
+- sends substantial computation to a reviewed Workflow.
 
-Store a catalogue that maps an opaque identifier to an approved file. The browser supplies the identifier, not a filesystem path. The application checks project membership again before returning the file.
-
-### Computational result portal
-
-The website may collect bounded parameters and display results, but substantial processing should be handled asynchronously through an approved workflow. Do not keep a browser request open while a large scientific analysis runs.
-
-### Upload workflow
-
-Use a staging directory, server-generated names, limits, validation and a recorded promotion step. Do not mount an entire project directory writable into the application.
-
-## Future request and approval workflow
-
-1. A project lead describes the purpose, users, data type and required application pattern.
-2. RCC Admin selects the fixed security recipe that matches the function.
-3. A different administrator reviews the request and its data boundaries.
-4. An operator reviews the generated Git change.
-5. Deployment, local health checks and access tests run.
-6. The project owner periodically confirms that the site is still needed and maintained.
-
-Developers describe required functions, upstream service and data dependencies. They cannot disable authentication, integrity monitoring, logging, request limits or gateway-only access.
+For uploads, use generated names, bounded size/type rules, checksums and an
+explicit acceptance step. Uploaded material is neither published nor trusted
+merely because transfer finished. Avoid a writable mount of the entire project.
 
 ## Local copyable example
+
+From the course checkout:
 
 ```bash
 cd exercises/vhost/protected-app
@@ -190,35 +165,30 @@ python3 -m unittest -v
 python3 app.py
 ```
 
-The example demonstrates:
-
-- trusted identity handling;
-- project-group checks;
-- a read-only database query;
-- curated downloads using opaque identifiers;
-- safe failure for direct clients and invalid requests.
-
-Local demonstration mode accepts synthetic headers only from loopback. Production must use the governed RCC gateway and deployment workflow.
+The example demonstrates gateway identity checks, project membership,
+read-only queries and curated downloads by opaque identifier. Its local mode
+accepts synthetic headers only from loopback. Local execution is a development
+exercise; the deployed application uses RCC's protected route and reviewed
+configuration.
 
 ## Common mistakes to avoid
 
-- Building another username/password system inside the application.
-- Sharing one project account among several people.
-- Mounting or publishing the whole project filesystem.
-- Passing a filename or directory path directly from the browser to the operating system.
-- Running a development server as the production service.
-- Giving a read-only interface a database-owner account.
-- Performing large analyses synchronously in a web request.
-- Returning stack traces or environment details to users.
-- Leaving an application without an active owner or update plan.
+- Sharing one account or adding a second application password system.
+- Treating a request's approval as a completed deployment.
+- Assuming the sandbox supports arbitrary browser cookies or backend calls.
+- Publishing a storage tree or accepting arbitrary paths from the browser.
+- Giving a read-only application a database-owner credential.
+- Performing expensive analysis in a web request.
+- Keeping a project application running without an owner or update plan.
 
-## Planning completion gate
+## Completion exercise
 
-You have completed this class when:
+Use synthetic data and prepare a request for one concrete application. Identify
+its owner, project, data class, recipe, backend dependency, interaction needs
+and review date. Run the example tests and confirm that the app refuses direct
+clients and missing project membership. Explain which computation belongs in
+Slurm and how its result reaches the application without exposing a project
+filesystem.
 
-- all example unit tests pass;
-- you can explain which of the four site patterns fits your project;
-- the app refuses direct clients and missing project membership;
-- no filesystem path is accepted from the URL;
-- the request template names an owner, project, data classification, application pattern, data dependency and review date;
-- you can identify any heavy computation that must move to Slurm.
+Continue with [Class 11: Shiny](class-11-shiny.md) or
+[Class 12: notebook to project service](class-12-notebook-to-service.md).

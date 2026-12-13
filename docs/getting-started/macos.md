@@ -1,8 +1,18 @@
 # Set up RCC on a Mac
 
-This checklist uses Terminal and the OpenSSH client included with current
-macOS. Allow about 15 minutes after your RCC account and approved connection
-settings are available.
+Choose the tools that fit your work. Use RCC in the browser for project files
+and analysis, a local editor for development, or OpenCode for coding assistance.
+
+| I want to… | Start here |
+|---|---|
+| Open project data and start an analysis | [RCC Files](../concepts/rcc-files.md) and [RCC Analysis](../analysis/rcc-analysis.md) in the browser |
+| Set up VS Code, Positron, T3 or RStudio preferences | [Client defaults](client-setup.md) |
+| Edit remote code and use a terminal | The SSH checklist below, then [VS Code](vscode.md) |
+| Run a small model on this Mac or consult the RCC expert | [Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) |
+
+The SSH checklist uses Terminal and the OpenSSH client included with macOS.
+Have your RCC account, registered public key and site connection instructions
+ready.
 
 For application preferences, use the separate
 [client defaults setup](client-setup.md). It previews the settings for VS Code,
@@ -114,14 +124,32 @@ Stop if SSH reports an unexpected host-key change. Do not delete all
 
 ## 5. Add VS Code only after Terminal works
 
-For most users, VS Code with Microsoft's Remote - SSH extension is the easiest
-day-to-day editor. Follow the dedicated
+VS Code with Microsoft's Remote - SSH extension provides an editor, terminal
+and Git tools for remote development. Follow the dedicated
 [VS Code with RCC](vscode.md) section and select `{{ ssh_target_alias }}` as the
 destination. VS Code uses the same configuration and cannot repair an SSH
 connection that fails in Terminal.
 
 Use the shell host to edit code, use Git, submit jobs, inspect logs, and access
 authorized shared files. Submit computation through Slurm.
+
+## Use OpenCode or T3 for coding assistance
+
+On an Apple Silicon Mac, the RCC OpenCode kit starts a small local Ollama model
+and opens the **RCC local workspace** in your browser. The M3 MacBook Air
+starter is intended for short explanations and small edits. Larger Macs can
+use a more capable installed local model. The same setup can consult your
+site's shared RCC model explicitly for a harder question.
+
+Follow [Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) for the
+installer, model checks, `/rcc-expert` and the T3 provider handoff. T3 connects
+to the existing OpenCode process; it does not need a second model server.
+For the expert consultation, use OpenCode's native console.
+
+A local OpenCode session keeps its file and command tools on the Mac even
+when its model runs in RCC. For protected research data, use the authorized
+RCC project session described in the
+[coding-agent data guide](../data/privacy-and-agents.md).
 
 ## If you want the guided course
 

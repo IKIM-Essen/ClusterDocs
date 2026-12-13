@@ -1,108 +1,97 @@
-# RCC onboarding curriculum for biomedical researchers
+# RCC documentation
 
-This staging package contains RCC Expedition Light as the required first-use
-path plus an eighteen-class English-language onboarding curriculum for deeper
-optional training. It serves researchers and technical staff who are new to
-Linux clusters, distributed workflows, Slurm, VS Code, performance
-engineering, Apptainer, governed project web applications, efficient local
-I/O, RCC storage architecture, wet-lab instrument-data handoff, research-data
-lifecycle planning, and safe use of coding agents.
+Practical guidance for researchers using RCC: project data, notebooks,
+Snakemake and Nextflow workflows, scientific software, scheduled compute,
+local AI, collaboration and research-data retention.
 
-## Curriculum
+## Start with a task
 
-### Part 1 - Your first day on the RCC cluster
+- [Your first 15 minutes](docs/getting-started/index.md): account, project,
+  Files, Analysis and a result you can inspect.
+- [RCC Analysis](docs/analysis/rcc-analysis.md): notebooks and repeatable
+  workflows with durable project results.
+- [Bring an external notebook](docs/analysis/external-notebooks.md): complete
+  source, dependencies, registered kernels and graphics.
+- [Local AI and the RCC expert](docs/analysis/local-and-rcc-ai.md): Mac OpenCode,
+  local models, explicit RCC model access and T3.
+- [seqdata research example](docs/analysis/seqdata.md): wastewater/freshwater,
+  isolates, qualified evidence and reproducible study releases.
+- [The course](docs/course/index.md) and [reference](docs/reference/index.md):
+  guided practice and commands for returning users.
 
-Mental model of a shared cluster, local versus remote work, SSH and key handling, Windows and macOS preparation, VS Code Remote SSH, managed data transfer, checksums, the Slurm job lifecycle, and appropriate use of tmux.
+Browser access is the usual starting point. SSH, VS Code and direct Slurm
+remain supported advanced routes; they are not prerequisites for ordinary
+Files and Analysis tasks.
 
-### Part 2 - Reproducible scientific workflows
+## This documentation edition
 
-Project structure, Miniforge, Mamba, Bioconda, software environments,
-Snakemake dependency graphs, a bounded nf-core/Nextflow example, Slurm
-execution, a minimal statistical workflow, a synthetic DNA sequence workflow,
-logging, benchmarking, and Git.
+The user-facing text describes the completed RCC rollout, as requested by the
+project owner. It is prepared ahead of publication. Actual site/media release
+records and deployment pins remain separate from that writing assumption.
+See [the edition and source-integration record](meta/DOCUMENTATION_EDITION_2026-12-13.md).
 
-### Part 3 - Performance and efficient I/O
+The canonical documentation origin is
+[https://rcc.ikim.uk-essen.de/docs/](https://rcc.ikim.uk-essen.de/docs/).
+The site repository controls which reviewed source revision is built and
+published there. This repository change does not update that deployment pin.
 
-CPU, threads, GPU, RAM, storage capacity, throughput, latency, IOPS, metadata operations, streaming versus random access, large versus small files, crowded directories, compression, node-local scratch, Snakemake staging patterns, and bottleneck diagnosis. It explicitly warns that poor workflow structure can turn an analysis expected to take hours into one that takes weeks or months.
+## Build and validate
 
-### Part 4 - Containers with Apptainer
-
-Why containerized software is useful on a shared cluster; why active Conda environments on network storage can create a small-file and metadata workload; immutable SIF images; cache, temporary space, bind mounts, read-only inputs, GPU use, Snakemake container directives, image trust, and production image lifecycle.
-
-## Deliverable types
-
-The original four classes include:
-
-- a long-form PDF;
-- an editable DOCX source;
-- an editable PowerPoint slide deck with speaker notes;
-- a slide-based MP4 training video with natural British-English narration;
-- an SRT caption file; and
-- a Markdown narration script.
-
-The canonical source for the original four classes is the Markdown document in
-`source/`. Classes 5–17 are maintained directly in the course, exercise,
-narration, caption, and reviewed-frame trees. The DOCX, PDF, PPTX, and MP4
-files are rendered review artifacts; MP4 files are published separately from
-ordinary Git history. Class 18 is currently a written and illustrated class;
-its proposed video narration is retained separately and is not presented as a
-released video.
-
-## Video format
-
-The videos are 1280 x 720 H.264/AAC slide-based training videos. Classes 1–17
-use the macOS Daniel British-English voice with sentence-aware pacing,
-technical-term pronunciation handling, de-essing, gentle compression, EBU R128
-loudness normalization, and captions. Rebuild them with
-`python3 build/build_videos.py` for Classes 1–4 and
-`python3 build/build_course_videos.py` for Classes 5–17. The builds record settings, durations, and
-hashes in `meta/video-build-report.json`. Videos do not connect to production
-RCC services and contain no credentials or biomedical data.
-
-## Production status
-
-This is a content-complete publication candidate with release-state labels and
-fail-closed media links. Deployment operators must still complete the
-operational checks in `ADMIN_CHECKLIST.md`; those checks verify the vhost,
-DNS/TLS, hosted media, browser behavior, and live service endpoints rather than
-asking readers to fill documentation placeholders.
-
-Managed Nextflow-to-Slurm support is documented as **validating**: the
-launcher is being deployed and end-to-end acceptance is not yet complete. The
-intended contract uses a pinned `rcc-nextflow` launcher on an RCC shellhost, Slurm for every scientific task, shared persistent work state for
-`-resume`, explicit node-local task scratch, and Apptainer on workers.
-
-Run `python3 tools/rollout_readiness.py --manual-review` to verify that expert
-and novice review can begin. Run `python3 tools/rollout_readiness.py` for the
-stricter production exit status and
-an itemized list of known launch blockers. A normal content validation pass is
-necessary but does not mean the site is production-ready.
-
-The statistical and DNA examples are educational. They are not validated clinical pipelines and do not replace study-design, statistical, bioinformatics, data-protection, or clinical review.
-
-## Local website preview
-
-The custom RCC-styled site produced by `tools/build_site.py` is the canonical
-ClusterDocs NG website. The `mkdocs.yml` file remains useful for content and
-navigation checks, but `mkdocs serve` does not reproduce the published design.
-
-Build and browse the same site used by the validation and deployment workflow:
+Use the pinned dependencies and the existing validation command:
 
 ```bash
-python tools/build_site.py --output site-preview
-python -m http.server 8765 --bind 127.0.0.1 --directory site-preview
+python3 -m venv .venv
+.venv/bin/python -m pip install -r ci/requirements.txt
+.venv/bin/python tools/validate_repo.py
 ```
 
-Then open <http://127.0.0.1:8765/>.
+`tools/build_site.py` is the canonical site builder. `mkdocs.yml` retains the
+same page inventory for content/navigation tooling; `mkdocs serve` does not
+reproduce the deployed design.
 
-## Repository integration
+For a local preview:
 
-`meta/PULL_REQUEST_PLAN.md` recommends an umbrella issue and four reviewable documentation pull requests. Markdown should remain the authoritative repository content. Large MP4 files should normally be hosted as approved institutional media or release assets rather than added to ordinary Git history.
+```bash
+.venv/bin/python tools/build_site.py   --output site-preview   --site-name "RCC Documentation"   --no-status-badge   --analysis-live   --color-scheme system
+.venv/bin/python -m http.server 8765 --bind 127.0.0.1 --directory site-preview
+```
 
-## v0.1.2 additions
+Open <http://127.0.0.1:8765/>. Search uses the local generated index and makes
+no external search request. Runtime service links point to the configured
+RCC services; the preview does not implement those services.
 
-This staging version adds Classes 9-12 for Python notebooks, R analysis, Shiny development, and notebook-to-service workflows. It also includes copyable examples under `examples/interactive-workflows` and two new slide decks for instructors.
+Site builds may pass `--overlay` for additional site-owned pages and repeat
+`--legal-link "Label=https://…"` for institutional footer links. Overlays add
+pages without replacing the shared guides. Retain the site's existing build
+options and source qualification when promoting a documentation revision.
 
-## v0.1.3 additions
+## Source, exercises and media
 
-This version adds Class 13 on European and German data protection for biomedical research. It explains that direct identifiers and re-identification keys remain outside RCC, while approved genomic and X-ray/CT/MRI research data may be processed in the controlled enclave. It includes proportionate guidance on pseudonymisation, data minimisation, defacing, official legal resources, and the Universitätsklinikum Essen data-protection contact. Completion is based on training scenarios and project governance, not automated inspection of research files.
+`docs/` is the current written user guide. Examples are linked from their
+classes and use synthetic or explicitly shareable inputs. Scientific examples
+are teaching material, not validated clinical pipelines or evidence of
+transmission, diagnostic performance or causal effects.
+
+Original long-form sources, narration, captions, slide frames and Office/PDF
+exports are retained for review and provenance. Recordings are published
+separately from ordinary Git history. Changed written guidance does not imply
+that an older recording or export was regenerated. Unverified recordings are
+omitted from the learner site while written lessons remain complete.
+
+The workspace-media builder produces review artifacts for four lessons. In particular,
+`build/build_workspace_media.py --transcripts-only` writes under its output
+directory and cannot replace the learner video catalogue. See the edition
+record for the narration that needs alignment before publication.
+
+## Contributing
+
+Keep user pages centred on a task, the expected result and recovery from common
+failures. Link a shared reference rather than duplicating authentication,
+storage or scientific-policy rules. Keep physical inventories, credentials,
+private data and rollout evidence out of user examples.
+
+When changing a guide, update both navigation definitions when needed, check
+its linked example and environment contract, and run the existing validator.
+The [publication runbook](meta/PUBLICATION_RUNBOOK.md) retains the existing
+media procedure. Site operators use the site's established source-promotion
+path; a passing content build is not live service acceptance.

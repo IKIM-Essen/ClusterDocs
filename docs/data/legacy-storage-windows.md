@@ -1,14 +1,17 @@
 # Windows: recognize an existing SSHFS setup
 
-> **Service status:** existing instrument Samba shares are **in service**; RCC
-> sets up each new share on request. Ardia integration is **not yet released**. This historical SSHFS page is not a setup guide for
-> either service.
+This optional historical reference helps you recognize or replace an existing
+SSHFS setup. The saved commands and screenshots below describe that older
+mounting method.
 
-> **Setting up access now? Skip this page.** Follow
-> [Account access, SSH, and VS Code](../reference/access-ssh-vscode.md) and use
-> the RCC connection settings you were given. This page is only for people who
-> already have an SSHFS setup on their Windows computer and need to identify or
-> replace it.
+For current project access, use [RCC Files](../concepts/rcc-files.md) in the
+browser or the supported methods in
+[Storage and transfer](../reference/storage-transfer.md). For terminal and
+editor access, follow the [Windows setup checklist](../getting-started/windows.md).
+
+Instrument Samba shares and Ardia exports have their own project and device
+setup. Use [Instrument-data transfer paths](instrument-data-options.md) to
+choose that route; a desktop SSHFS mount is a different connection.
 
 This type of setup used WinFsp, SSHFS-Win, SSHFS-Win Manager, an SSH tunnel,
 and optionally Windows Task Scheduler.
@@ -109,8 +112,9 @@ or browse completed results.
 Do not use it for complete sequencing runs, live Nanopore output, Ardia exports,
 large microscopy datasets, analysis, or hundreds of thousands of files.
 
-Prefer the current RCC transfer portal, SFTP service, server-to-server transfer,
-or facility-managed ingestion for instrument data.
+Use [RCC Files](../concepts/rcc-files.md) for ordinary browser transfers, or the
+documented SFTP, server-to-server transfer or facility-managed ingestion route
+for the source and dataset.
 
 Return to [Choosing an instrument-data transfer path](instrument-data-options.md)
 before selecting a current transfer method.

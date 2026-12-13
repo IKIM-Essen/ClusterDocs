@@ -1,130 +1,100 @@
 # Data analysis path
 
-Use this path when your main goal is to explore research data, run statistical
-analyses, train or evaluate models, create figures, or build a reproducible
-result pipeline.
+Start with **Files → Analysis → Notebook or Workflow → Files**. Use this path
+to explore research data, run statistical analyses, create figures, train or
+evaluate models, and produce reproducible project results.
 
-> **Service status:** RCC workers and Slurm analysis are **ready now**. RCC
-> Analysis Notebook/Workflow is **not yet released**. Until it is activated,
-> use the current Jupyter/SSH, Snakemake, Nextflow, and direct Slurm guidance.
+An RCC account, browser sign-in and membership of an eligible project are
+enough for the browser route. Start with
+[RCC Analysis: notebooks and workflows](../analysis/rcc-analysis.md) for the
+step-by-step instructions.
 
-## The target user journey
+## 1. Choose a project and bring the data
 
-RCC data analysis is converging on one browser product with two compute modes:
+In Files, select the project that owns the work. Upload or select the inputs
+with their metadata and sample sheet. Keep authoritative data and final results
+in project storage. The project owner determines whether the data and purpose
+fit the project's permissions and classification.
 
-```text
-Files -> RCC Analysis
-           |      |
-           |      +-> Workflow: repeat / scale / reproduce
-           +--------> Notebook: explore / visualize / prototype
-        -> Files: results
-```
+| Learn | Why it matters |
+| --- | --- |
+| [Class 13: biomedical data privacy](../course/class-13-biomedical-data-privacy.md) | Check the data and access rules before using a dataset |
+| [Class 16: instrument handoff](../course/class-16-wet-lab-data-workflows.md) | Preserve acquisition metadata and verify transferred bytes |
+| [Class 17: data lifecycle](../course/class-17-data-lifecycle.md) | Retain a documented scientific record and archive deliberately |
 
-A browser-first researcher should not need an SSH key, worker hostname, Slurm
-partition, Jupyter token, or SSH tunnel merely to perform ordinary interactive
-analysis once Notebook mode is released.
+## 2. Explore in Notebook
 
-## 1. Build the scientific foundation
+Open **Analysis → Notebook**, confirm the project and choose **Open notebook**.
+Use JupyterLab to inspect inputs, make a small summary, plot a subset and test
+an idea. Save the notebook and outputs in the project, and stop the session
+when you finish. Closing the browser alone does not save in-memory state or
+stop the computation.
 
-| Step | Learn | Why it matters |
-|---|---|---|
-| [Class 3](../course/class-03-performance.md) | CPU, RAM, GPU, and efficient I/O | Avoid slow or disruptive analysis patterns |
-| [Class 9](../course/class-09-python-notebooks.md) | Python/Jupyter analysis | Explore and prototype safely |
-| [Class 10](../course/class-10-r-analysis.md) | R analysis | Build statistical and reporting workflows |
-| [Class 13](../course/class-13-biomedical-data-privacy.md) | Biomedical-data governance | Confirm the project and data are suitable for RCC |
-| [Class 14](../course/class-14-efficient-io.md) | Local staging and safe publication | Keep active I/O off shared storage when measurement supports it |
-| [Class 16](../course/class-16-wet-lab-data-workflows.md) | Wet-lab instrument handoff | Preserve authoritative acquisition data and verify transfer |
-| [Class 17](../course/class-17-data-lifecycle.md) | Research data lifecycle | Keep data, results, archive, and disposition governed |
+[Class 9](../course/class-09-python-notebooks.md) covers Python notebooks,
+large tables, statistics and graphics.
+[Class 10](../course/class-10-r-analysis.md) covers R notebooks, statistical
+analysis and reporting. You can also
+[bring an existing notebook, module or upstream tutorial](../analysis/external-notebooks.md).
+Keep its source files together, select a compatible registered kernel, and
+prepare missing dependencies before entering the network-isolated session.
 
-SSH/VS Code and direct Slurm remain important advanced skills, but they are not
-intended to be prerequisites for every future browser-first researcher.
+For a research example connecting environmental and clinical-isolate evidence,
+follow the [seqdata walkthrough](../analysis/seqdata.md). It distinguishes what
+was measured from what a study can infer.
 
-## 2. Choose Notebook or Workflow
+## 3. Repeat or scale in Workflow
 
-### Notebook — explore and understand
+Choose **Workflow** when work is repeated across samples, unattended,
+long-running, resource-intensive or needed as a reproducible project result.
+Select the data, workflow and scientific parameters, review the run summary,
+and choose **Run analysis**. RCC handles the execution plan and records the
+run. Return through **Your analyses** to retrieve its results.
 
-Choose a notebook when you need to inspect data, calculate summaries, create
-figures, test code, or understand an intermediate result interactively.
+If your method is in scripts or a document of commands, use
+[from shell commands to a repeatable workflow](from-shell-scripts.md).
+For notebook methods, use
+[preparing a notebook for Analysis](../analysis/external-notebooks.md#turn-a-notebook-into-a-workflow).
+Retain the scientific choices and expected outputs during conversion; adding
+a workflow engine does not validate the method.
 
-Use [Class 9: Python notebooks](../course/class-09-python-notebooks.md) for Python,
-pandas, Polars, DuckDB, Arrow, numerical analysis, visualization, machine
-learning, and AI exploration. Use [Class 10: R analysis](../course/class-10-r-analysis.md)
-for statistical workflows and reproducible R environments.
+[Class 2](../course/class-02-workflows.md) teaches project organization and
+reproducibility. Workflow authors can continue with
+[Class 6: Snakemake](../course/class-06-snakemake.md) or
+[Class 7: Nextflow](../course/class-07-nextflow.md).
 
-The planned RCC Analysis Notebook experience is Jupyter-first and Slurm-backed.
-The interactive allocation should be modest, attended, and automatically
-reclaimed when idle.
+## 4. Use resources efficiently
 
-### Workflow — repeat and scale
+Start small and measure before scaling. Load the columns or records needed,
+summarize before plotting, and avoid repeated full scans of large shared files.
+Use [Class 3](../course/class-03-performance.md) for CPU, RAM and GPU decisions,
+[Class 14](../course/class-14-efficient-io.md) for local scratch and safe result
+publication, and [AI and data science](../reference/ai-data-science.md) for
+model development and evaluation.
 
-Choose a workflow when the analysis becomes repeated, many-sample, long-running,
-unattended, provenance-critical, or resource-intensive.
+RCC selects normal browser resources. For advanced workloads, choose resources
+that the software can use: extra CPUs do not speed single-threaded code, and a
+GPU helps only when the method and data benefit. Turn repeated manual notebook
+runs into a workflow before expanding to a large cohort.
 
-Use [Class 6](../course/class-06-snakemake.md) for the current managed Snakemake
-path and [Class 7](../course/class-07-nextflow.md) for managed Nextflow/nf-core.
-These execution engines remain underneath the future RCC Analysis Workflow mode.
+## 5. Keep, share and reuse the result
 
-Read [RCC Analysis: notebooks and governed workflows](../analysis/rcc-analysis.md)
-for the planned product model.
+Keep code, input identities, parameters, environments, reference versions,
+quality checks and outputs together. Use notebook templates for reusable code,
+evidence snapshots for saved notebook records, and workflow run records for
+repeatable execution. A saved snapshot or analysis reference is not proof of
+reproduction.
 
-## 3. Use resources responsibly
+Use [data sharing](../reference/data-sharing.md) for selected results and
+[Class 17](../course/class-17-data-lifecycle.md) for retention and archiving.
+When the team needs a maintained application, see
+[Class 11: Shiny](../course/class-11-shiny.md),
+[Class 12: notebook to service](../course/class-12-notebook-to-service.md) and
+[Class 8: project vhosts](../course/class-08-vhosts.md).
 
-The browser should simplify RCC, not hide bad computing patterns. Before scaling,
-measure what the analysis actually needs.
+## Optional command-line route
 
-Avoid:
-
-- choosing a GPU because it sounds faster;
-- reserving many CPUs for single-threaded code;
-- requesting far more memory than observed peak use;
-- leaving interactive notebook allocations idle;
-- repeating the same manual notebook analysis across many samples;
-- producing thousands of tiny scheduler jobs; and
-- rereading large shared files repeatedly when batching or local scratch is
-  appropriate.
-
-A useful progression is:
-
-```text
-small notebook experiment
-    -> measure CPU / memory / GPU / I/O behavior
-    -> choose realistic resources
-    -> move repeated/scalable work to a workflow
-```
-
-For resource selection and I/O, use [Class 3](../course/class-03-performance.md),
-[Class 14](../course/class-14-efficient-io.md), and
-[AI and data science](../reference/ai-data-science.md).
-
-## 4. Make the analysis reproducible
-
-Use [Class 2](../course/class-02-workflows.md) to organise the project and
-[Class 4](../course/class-04-containers.md) when an immutable runtime is more
-appropriate than a mutable environment.
-
-If the analysis currently exists as notebook state, shell history, scripts, or a
-document of commands, follow the
-[script-to-workflow conversion guide](from-shell-scripts.md) before scaling it.
-
-Keep durable inputs and final outputs in approved project storage. Stage high-I/O
-intermediates into job-local scratch and retain code, environments, parameters,
-checksums, logs, benchmarks, and run/job identifiers needed for reproduction.
-
-## 5. Share an approved result
-
-- Use [Class 11](../course/class-11-shiny.md) for bounded Shiny development.
-- Use [Class 12](../course/class-12-notebook-to-service.md) when converting a
-  notebook, model, or analysis into a governed service.
-- Use [Class 8](../course/class-08-vhosts.md) to plan a protected project
-  website. Project vhosts are not yet released.
-
-An analysis result, model, or AI prediction remains a research output unless the
-applicable clinical validation and governance processes explicitly approve
-another use.
-
-## Current versus planned access
-
-Until RCC Analysis Notebook is activated, the current Class 9 procedure still
-uses a Slurm Jupyter job and SSH tunnel. When the browser notebook path is
-released, that manual tunnel procedure becomes an advanced/fallback method, not
-the default onboarding experience.
+SSH, [VS Code](../getting-started/vscode.md) and
+[direct Slurm](../course/class-05-slurm.md) are useful for development and
+specialized workflows. They are optional skills for browser users. The manual
+Jupyter tunnel instructions in Class 9 cover users who choose to manage their
+own bounded session.

@@ -26,17 +26,25 @@ class DataSharingGuideTests(unittest.TestCase):
     def test_unix_groups_setgid_and_multiple_memberships_are_explained(self):
         text = guide_text()
         for phrase in (
-            "every rcc user has exactly one primary group",
-            "external user's primary group is `collab`",
+            "each unix account has a primary unix group",
+            "distinct from the organizational primary group",
             "explicit project membership",
             "supplementary groups",
-            "belonging to multiple groups is normal",
+            "supplementary access groups for several projects",
             "one owner and one owning group",
             "chmod 2770",
             "setgid controls **group inheritance**",
             "does not automatically make files group-writable",
         ):
             self.assertIn(phrase, text)
+
+    def test_controlled_data_and_external_release_keep_separate_approval(self):
+        text = guide_text()
+        self.assertIn("separately reviewed output-release procedure", text)
+        self.assertIn("do not replace release approval", text)
+        self.assertIn("rcc-project-to-coscine.md", text)
+        self.assertIn("review the exact package", text)
+        self.assertNotIn("not yet released", text)
 
     def test_project_path_is_primary_and_home_handoff_is_bounded(self):
         text = guide_text()

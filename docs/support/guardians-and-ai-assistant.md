@@ -3,7 +3,7 @@
 RCC uses automation to reduce repetitive support and operations work while
 keeping consequential actions bounded.
 
-## Getting help today
+## Getting help
 
 Contact the RCC team in the **IKIM Cluster channel on Mattermost**. Do not post
 credentials, private keys, restricted sample information, or other sensitive
@@ -11,14 +11,15 @@ project data there.
 
 ## Coding agent
 
-> **Service status — not yet released:** the RCC help assistant and coding
-> agent are not yet available to users. This section describes the intended
-> service.
+Use the RCC Assistant for explanations, documentation, common Slurm
+states/errors, supported environment/container problems, and transfer or
+storage guidance. It can help prepare project requests and collect useful,
+sanitized evidence for escalation.
 
-When released, the RCC coding agent is intended to explain RCC concepts, find documentation, interpret
-common Slurm states/errors, diagnose supported environment/container problems,
-explain transfer/storage guidance, prepare project requests, and escalate with
-useful evidence.
+Start with your goal, the selected project, and the error or run reference.
+Use a small non-sensitive example when possible, and review any proposed
+command or code before running it. An assistant's answer does not itself
+approve access, data release, or a scientific method.
 
 It can also help convert sanitized shell scripts or command collections into a
 dry-run-capable Snakemake or Nextflow workflow with explicit inputs, outputs,
@@ -53,5 +54,10 @@ guarded request, or correct recognition that a human operator is required.
 For project actions, Guardians use the same authority model as users and
 delegated proxies.
 
-Never paste protected research data, credentials, private keys, or MFA secrets
-into a support conversation unless an explicitly approved process requires it.
+Keep credentials, private keys, authenticator secrets, and recovery codes out
+of support conversations. Share project data only through the approved support
+process and only when its data policy permits that exact disclosure.
+
+If a request fails, retain its reference and the existing data. The assistant
+or support team can explain the recorded outcome or route it to the authorized
+owner; do not retry through a different identity or bypass an approval.

@@ -134,11 +134,10 @@ accept a replacement key merely to bypass the warning.
 
 ## Transfer guidance
 
-> **Service status:** SSH transfer (`scp`, `sftp`, `rsync`) to the shell host
-> through the jump host is **ready now**. Existing instrument Samba shares are
-> **in service**; RCC sets up each new share for an approved project and
-> registered device on request. The RCC Files browser portal is **not yet
-> released**.
+Use [RCC Files](../concepts/rcc-files.md) for browser access. SSH-based
+`scp`, `sftp` and `rsync` use the shell host through the jump host. Instrument
+Samba shares are configured on request for an approved project and registered
+device; use the issued destination and credentials.
 
 For SSH-based transfer, use the shell host endpoint through the login jump
 service as shown above. An approved SSH route does not make SSHFS the preferred

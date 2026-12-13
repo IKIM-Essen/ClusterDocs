@@ -4,11 +4,29 @@ A useful analysis often begins as commands copied into a terminal. That is a
 good experiment and a poor long-term record. This guide turns a working command
 collection into a workflow another team member can review, rerun, and resume.
 
+## Prepare the workflow in the browser
+
+In **Analysis**, select the project and choose **Add a workflow → My commands
+or script**. Supply the commands, expected inputs and output files, and what
+the analysis should produce. Use a small synthetic example and retain the
+software versions and scientific parameters. **Create a workflow from my
+commands** prepares a candidate for review; it does not submit a scientific run.
+
+For an existing repository, choose **A published workflow** and provide its
+exact release or commit. For a notebook with local modules, use
+[the notebook preparation route](../analysis/external-notebooks.md#turn-a-notebook-into-a-workflow).
+Once the reviewed workflow is added to the project, users select data and
+scientific settings in [RCC Analysis](../analysis/rcc-analysis.md).
+
+The remaining sections explain the contract and implementation for authors
+who maintain the resulting Snakemake, Nextflow or shell workflow.
+
 ## Choose the smallest useful improvement
 
 | Current situation | Next step |
 |---|---|
 | One short command used once | Record it in the project README with software version and inputs. |
+| A working method that colleagues need to run in Analysis | Prepare it with **Add a workflow**, then review the generated source and scientific interface. |
 | Several commands that must run in order | Put them in a strict shell script and submit it with `sbatch`. |
 | Steps have named input and output files | Use Snakemake. |
 | The team adopts an existing Nextflow or nf-core pipeline | Use managed `rcc-nextflow`. |
@@ -199,7 +217,7 @@ a pinned Apptainer runtime, restart behavior, and a short README. The project
 team still reviews the scientific method, parameters, reference data, and
 interpretation.
 
-## Completion gate
+## Check the workflow before team use
 
 The conversion is ready for team use when:
 

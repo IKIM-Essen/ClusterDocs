@@ -22,15 +22,24 @@ class SimplifiedOnboardingTests(unittest.TestCase):
             self.assertIn(relative, mkdocs)
             self.assertIn(relative, builder)
 
+    def test_first_result_is_browser_first_with_optional_ssh(self):
         light = (DOCS / "getting-started/index.md").read_text(encoding="utf-8")
-        self.assertIn("Expedition Light is the required first-use path", light)
-        self.assertIn("full RCC Expedition is optional deeper training", light)
-        self.assertIn("Path A — command-line access (current)", light)
-        self.assertIn("Path B — browser-first research (not yet released)", light)
-        self.assertLess(
-            light.index("Path A — command-line access (current)"),
-            light.index("Path B — browser-first research (not yet released)"),
+        normalized = " ".join(light.replace("**", "").split())
+        self.assertIn("You do not need an SSH key or cluster commands", normalized)
+        self.assertIn("is optional deeper training", normalized)
+        steps = (
+            "## 1. Sign in and choose your project",
+            "## 2. Open Files and choose a small input",
+            "## 3. Choose Notebook or Workflow in RCC Analysis",
+            "## 4. Find and check the result",
+            "## Add SSH and VS Code when your work needs them",
         )
+        positions = [light.index(step) for step in steps]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("project owner or RCC support", normalized)
+        self.assertIn("End an interactive notebook session when you finish", normalized)
+        self.assertIn("Closing its browser tab is not the same as releasing", normalized)
+        self.assertNotIn("not yet released", normalized.lower())
 
     def test_platform_guides_preserve_the_two_host_boundary(self):
         canonical_copy = (
@@ -88,7 +97,7 @@ class SimplifiedOnboardingTests(unittest.TestCase):
             "Groups do have benefits—but a different purpose",
             "Organise storage for a large science team",
             "/homes/<user>",
-            "/groups/<primary-group>",
+            "/groups/<group>",
             "/projects/<project>",
             "project-internal convention",
         ):
@@ -105,7 +114,8 @@ class SimplifiedOnboardingTests(unittest.TestCase):
             "Use `ssh {{ ssh_target_alias }}`",
             "Keep `ForwardAgent no`",
             "Slurm is the normal execution path",
-            "Managed Nextflow-to-Slurm is **validating**",
+            "pinned `rcc-nextflow` launcher",
+            "reviewed workflows through RCC Analysis",
             "Migration checklist for an existing user",
         ):
             self.assertIn(phrase, normalized)

@@ -1,3 +1,6 @@
+import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -19,11 +22,14 @@ class AISafeSampleCourseTests(unittest.TestCase):
             "real data and real analysis outputs stayed inside",
             "--input and --output",
             "three-point completion check",
-            "there is no form and no case-by-case approval",
-            "use inside rcc",
+            "keep the real data in rcc throughout this exercise",
+            "fully invented example files",
             "coding agent",
         ):
             self.assertIn(phrase, text)
+        self.assertIn("../classes/examples/coding-agent-sample/readme.md", text)
+        self.assertNotIn("click **make coding example**", text)
+        self.assertNotIn("rcc performs the detailed fixture checks automatically", text)
 
     def test_course_has_a_high_resolution_explanatory_figure(self):
         page = (ROOT / "docs/course/class-18-coding-agents.md").read_text()
@@ -32,22 +38,48 @@ class AISafeSampleCourseTests(unittest.TestCase):
         self.assertTrue(asset.is_file())
         self.assertGreater(asset.stat().st_size, 100_000)
 
-    def test_overview_leads_with_the_two_safe_routes(self):
+    def test_overview_explains_the_data_and_execution_routes(self):
         text = (ROOT / "docs/concepts/how-rcc-works.md").read_text().lower()
         text = text.replace("**", "")
         text = " ".join(text.split())
         for phrase in (
-            "off-site coding agents must not receive rcc research data",
-            "must not paste, upload, or otherwise make real or pseudonymised",
-            "does not authorize it to receive rcc data",
-            "a user cannot create the required legal basis",
-            "route a: use a coding agent inside rcc",
-            "route b: give an off-site coding agent synthetic data only",
-            "the documented manual method is available now",
-            "real inputs, revealing error messages, and real outputs do not go back",
+            "where inference runs",
+            "where code and tools execute",
+            "which data the session may read",
+            "off-site coding agents must not receive real or pseudonymised rcc research data",
+            "work with real data inside rcc",
+            "use synthetic data with an off-site coding agent",
+            "keep real outputs, revealing errors and screenshots inside the project",
         ):
             self.assertIn(phrase, text)
-        self.assertNotIn("approved coding agent", text)
+
+    def test_model_access_does_not_authorize_data_disclosure(self):
+        text = (ROOT / "docs/data/privacy-and-agents.md").read_text().lower()
+        text = " ".join(text.replace("**", "").split())
+        for phrase in (
+            "off-site coding agents must not receive real or pseudonymised rcc research data",
+            "do not send identifiable patient data to a shared rcc model unless the project is specifically cleared",
+            "authorization for the device, storage, model and purpose",
+            "their returned data can become context for that model",
+            "explicitly authorized by the responsible institution for the exact service and purpose",
+        ):
+            self.assertIn(phrase, text)
+
+    def test_client_guide_keeps_local_tools_and_expert_permissions_distinct(self):
+        text = (ROOT / "docs/analysis/local-and-rcc-ai.md").read_text().lower()
+        text = " ".join(text.replace("**", "").split())
+        for phrase in (
+            "doctor --check-glm",
+            "--local-model",
+            "--glm-model",
+            "--copy-password",
+            "text generation model",
+            "ordinary project tools still run on the mac",
+            "expert returns advice with its tools disabled",
+            "use the native opencode console for `/rcc-expert`",
+            "does not expose mcp, plugins, web search or web fetch",
+        ):
+            self.assertIn(phrase, text)
 
     def test_example_bundle_is_explicitly_synthetic(self):
         bundle = ROOT / "docs/classes/examples/coding-agent-sample"
@@ -61,6 +93,37 @@ class AISafeSampleCourseTests(unittest.TestCase):
         narration = (ROOT / "narration/RCC_AI_Synthetic_Example_Video_Narration.md").read_text()
         for scene in range(1, 7):
             self.assertIn(f"## Scene {scene}:", narration)
+
+    def test_review_transcripts_preserve_narration_and_the_learner_catalogue(self):
+        path = ROOT / "build/build_workspace_media.py"
+        spec = importlib.util.spec_from_file_location("workspace_media_for_test", path)
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        manifest = json.loads((ROOT / "media/current-workspace/scenes.json").read_text())
+        builder.validate_scripts(manifest)
+        catalogue = ROOT / "docs/learning/videos.md"
+        original_catalogue = catalogue.read_bytes()
+        originals = {
+            lesson["script"]: (ROOT / lesson["script"]).read_bytes()
+            for lesson in manifest["lessons"]
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "review"
+            destination = builder.write_transcripts(manifest, output)
+            self.assertEqual(output / "transcripts.md", destination)
+            transcript = destination.read_text()
+            for lesson in manifest["lessons"]:
+                for scene in lesson["scenes"]:
+                    self.assertIn(scene["narration"], transcript)
+            with self.assertRaisesRegex(SystemExit, "outside the published docs tree"):
+                builder.write_transcripts(manifest, ROOT / "docs/learning")
+            destination.unlink()
+            destination.symlink_to(catalogue)
+            with self.assertRaisesRegex(SystemExit, "must not point into"):
+                builder.write_transcripts(manifest, output)
+        self.assertEqual(original_catalogue, catalogue.read_bytes())
+        for script, content in originals.items():
+            self.assertEqual(content, (ROOT / script).read_bytes())
 
 
 if __name__ == "__main__":

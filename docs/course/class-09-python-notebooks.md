@@ -3,68 +3,73 @@
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 4 min video</p>
   <h2>Watch the class first</h2>
-  <p>Safe Jupyter access, large-data patterns, Python tools, reproducibility, and responsible AI exploration. The video shows the current SSH-tunnel workflow; the written guidance below also records the planned RCC Analysis Notebook path.</p>
+  <p>Safe Jupyter access, large-data patterns, Python tools, reproducibility, and responsible AI exploration. The video illustrates the optional SSH-tunnel route. Follow the browser steps below for RCC Analysis Notebook.</p>
   <video controls preload="metadata" playsinline poster="../../assets/video-posters/class9.png" src="{{ media_base_url }}/RCC_Onboarding_Class_9_Video_Enhanced.mp4?v=345e66d3">
     <track kind="captions" srclang="en" label="English captions" src="../../assets/captions/RCC_Onboarding_Class_9_Captions.vtt" default>
     Your browser does not support embedded video.
   </video>
 </section>
 
-This class teaches safe interactive Python analysis on RCC. A notebook is useful
-for inspection, statistics, figures, and prototyping. It is **not** the place to
-hide an overnight production workflow, reserve resources indefinitely, or repeat
-the same manual analysis across a large cohort.
-
-## Product transition: Jupyter becomes the primary browser interface
-
-RCC is moving toward **RCC Analysis -> Notebook** as the normal interactive
-analysis experience. That planned path starts Jupyter inside a bounded Slurm
-allocation and brokers the browser connection for you.
-
-When released, a normal notebook user should not need to:
-
-- enroll an SSH key;
-- select a worker hostname;
-- submit `sbatch` manually;
-- create an SSH tunnel;
-- copy a Jupyter token; or
-- expose a notebook port.
-
-Until RCC announces that RCC Analysis Notebook is released, the
-manual Slurm + SSH-tunnel procedure below remains the supported current path.
-After browser notebooks are released, the manual route remains useful as an
-advanced/fallback technique rather than the default onboarding experience.
+Use **RCC Analysis → Notebook** for interactive Python analysis. A notebook
+helps you inspect data, calculate statistics, create figures and prototype a
+method. Repeated, long-running or unattended work belongs in Workflow.
 
 ## Learning goals
 
 After this class, you can:
 
-- explain why a Jupyter kernel is a real scheduled workload;
-- use the current Slurm/tunnel notebook path safely;
-- understand the planned browser-first RCC Analysis Notebook path;
-- inspect a large dataset by sampling and summarising instead of loading
-  everything blindly;
-- choose between pandas, Polars, DuckDB, Arrow, NumPy, SciPy, and Matplotlib;
-- measure memory/runtime and use GPUs only when measurement supports them; and
-- move repeated or expensive work from a notebook into a governed workflow.
+- open, reopen and stop a browser notebook in an authorized project;
+- select a compatible registered scientific kernel;
+- bring a notebook with its local modules and dependency declarations;
+- inspect a large dataset by sampling and summarizing;
+- save a reproducible notebook, table and figure;
+- measure memory/runtime and choose appropriate analysis tools; and
+- move repeated work into a workflow.
 
 ## Before you start
 
-For the **current manual notebook path**, complete the Class 1 SSH gate and the
-Class 5 Slurm gate. You need a working SSH client, a valid RCC account, and the
-ability to submit one small Slurm job.
+You need an RCC account, browser sign-in and membership of an eligible project.
+Open **Files** and select or upload your input data. The browser route does not
+require SSH enrollment, worker selection, scheduler commands or a tunnel.
 
-For the **future browser-first path**, the goal is different: an authorized RCC
-account/project and browser authentication will be sufficient, and SSH will be optional.
+## Open and save a notebook
 
-## The RCC notebook rule
+1. Open **Analysis → Notebook** and confirm the project.
+2. Choose **Open notebook**, then **Open JupyterLab** when the session is ready.
+3. Open an existing `.ipynb` or create a notebook with a registered Python
+   kernel that contains the required packages.
+4. Inspect the code and inputs; run a small subset first.
+5. Save the notebook and its tables/figures in the project.
+6. Reopen the saved files through Files and use **Stop notebook** when finished.
 
-A notebook kernel is a normal process. It consumes CPU, memory, local scratch,
-and sometimes a GPU. Therefore substantial notebook computation must run in a
-bounded Slurm allocation whether RCC creates that allocation for you or you
-submit it manually.
+A running session can be reopened after leaving the page. Stopping or expiry
+ends live processes and in-memory state, so save before the time limit shown
+under **About notebook resources**. RCC creates the bounded Slurm allocation;
+a notebook kernel still consumes real CPU, RAM and scratch resources.
 
-### Current manual path
+### Existing code, packages and plots
+
+Keep imported notebooks, sibling `.py` modules, configuration and small data
+files in their original folder structure. Review the source before execution.
+Use [external notebooks and software](../analysis/external-notebooks.md) for
+tutorial copies, dependency preparation, graphics and native workflow
+conversion.
+
+Notebook computation has no internet access. Prepare packages, data, models and
+browser graphics assets before running. Select an available registered kernel;
+a package in another environment is not automatically available here. Do not
+run internet installation cells or modify the managed runtime.
+
+For a fixed project record, create a template or evidence snapshot through the
+Notebook page's instructions. A snapshot retains the saved notebook and
+selected environment, but does not prove that earlier cells ran with it or that
+the outputs were reproduced. Restart the kernel and run from the beginning
+when checking the method.
+
+## Optional: manage Jupyter through Slurm and SSH
+
+Use this route when you need to manage your own bounded session. Complete the
+Class 1 SSH and Class 5 Slurm exercises first. From the course checkout:
 
 ```bash
 cp -a examples/interactive-workflows/jupyter my-jupyter-session
@@ -72,47 +77,19 @@ cd my-jupyter-session
 sbatch jupyter.sbatch
 ```
 
-Read the job output file. It shows the worker, selected loopback port, and tunnel
-command. Open only the local address shown by the tunnel. Do not bind a notebook
-to a public interface and do not disable the token.
+Read the job output for the allocated worker, loopback port, token and tunnel
+command. Run that tunnel on your workstation, open its local `127.0.0.1`
+address, and stop the job with `scancel <jobid>` when finished. Keep the token
+enabled and the listener bound to loopback.
 
-The current connection sequence is:
+The screenshots below show the classic Jupyter interface used by this manual
+route. Their hostnames, usernames, paths, ports and tokens are examples.
+Do not reuse those values; use your own current job details. Never include a
+notebook token in a support screenshot.
 
-1. submit the Jupyter job;
-2. wait for the job to report worker, loopback port, token, and tunnel;
-3. run that tunnel command on your workstation;
-4. open the local `127.0.0.1` address; and
-5. stop the Slurm job with `scancel <jobid>` when finished.
+![Classic Jupyter file view through a local loopback tunnel](../assets/jupyter-home.png)
 
-### Planned RCC Analysis Notebook path
-
-```text
-Files: choose/upload project data
-        -> RCC Analysis: Notebook
-        -> choose project + modest notebook profile
-        -> Open notebook
-        -> save durable work in the project
-        -> stop notebook / automatic idle reclamation
-```
-
-The Slurm allocation still exists, but RCC owns the scheduler and browser-attach
-details.
-
-## What the current local notebook view looks like
-
-These screenshots come from the earlier ClusterDocs Jupyter walkthrough. They
-show the classic Notebook interface rather than the future RCC Analysis browser
-shell, but they preserve useful visual checks for the current manual route: the
-browser address is local `127.0.0.1`, and code executes in the remote allocated
-environment.
-
-![Historical classic Jupyter file view reached through a local 127.0.0.1 tunnel](../assets/jupyter-home.png)
-
-![Historical Jupyter notebook showing remote-host and Python-environment checks](../assets/jupyter-notebook.png)
-
-Do not reuse those values: former worker hostnames, home paths, usernames, ports,
-or tokens from screenshots. Never publish a notebook token or include it in a
-support screenshot.
+![Classic Jupyter notebook showing environment checks](../assets/jupyter-notebook.png)
 
 ## Large-data pattern
 
@@ -124,8 +101,8 @@ Use this sequence before writing a full analysis:
 4. Summarise groups before plotting.
 5. Check memory and runtime.
 6. Save a small reproducible notebook.
-7. Decide whether the full-scale work belongs in RCC Analysis Workflow / a
-   current Slurm workflow instead of the notebook.
+7. Decide whether the full-scale work belongs in RCC Analysis Workflow or an
+   authored Slurm workflow instead of the notebook.
 
 For tabular data, prefer columnar or chunked access. CSV is portable, but slow
 for repeated analysis. Parquet, Arrow, DuckDB, or an indexed database table are
@@ -178,7 +155,7 @@ Use GPUs only when the framework and measured workload benefit. A GPU is not a
 selection, Parquet, Arrow, DuckDB, Polars, and chunked processing before
 introducing distributed computation.
 
-## Resource patterns RCC should discourage
+## Keep notebook resources useful
 
 Interactive notebooks are especially prone to accidental over-requesting. Avoid:
 
@@ -206,29 +183,28 @@ without inspecting notebook content, filenames, commands, or research data.
 - Put package versions in `environment.yml` or another reviewed environment definition.
 - Use project membership rather than sharing another user account.
 - Save durable outputs in project storage.
-- Stop the current manual Slurm notebook job when finished; future browser
-  notebooks should also be subject to idle reclamation.
+- Stop the notebook when finished; for a manually submitted session, cancel
+  its Slurm job. Save project files before the session ends.
 
-## Completion gate
+## Completion exercise
 
-Run the local structure check before using the example on RCC:
+Using synthetic data:
+
+1. Open a project notebook through **Analysis → Notebook**.
+2. Select the compatible registered kernel and run a small analysis.
+3. Save a notebook, a summary table and a figure in the project.
+4. Restart the kernel and run from the beginning to check the saved method.
+5. Retrieve the saved result in Files and stop the notebook session.
+6. Explain which part should become a Workflow when repeated across samples.
+
+For the optional command-line examples, validate the example structure first:
 
 ```bash
 python3 exercises/interactive/validate-interactive-examples.py
 ```
 
-For the current manual route, start one Jupyter job and confirm:
-
-1. the notebook binds to `127.0.0.1`;
-2. you can connect through the SSH tunnel; and
-3. you can stop the job with `scancel`.
-
-Do not run more than one notebook job for this class.
-
-When RCC Analysis Notebook is released, the acceptance gate changes: a user with
-no SSH key enrolled must be able to open a project notebook from the browser,
-produce a small durable result, stop/reconnect safely, and retrieve the result in
-Files without facilitator shell intervention.
+Then start one manual Jupyter job, connect through its loopback SSH tunnel and
+stop it with `scancel`. Do not run more than one notebook job for this exercise.
 
 ## Self-check questions
 

@@ -5,18 +5,11 @@ research data. A **primary group** says where a user belongs; a **project**
 brings selected users together so they can exchange data across group
 boundaries.
 
-> **Service status:** RCC workers, project storage, and project Unix groups are
-> **ready now**; RCC support creates projects and memberships on request. The
-> RCC Admin self-service portal is **not yet released**. Existing instrument
-> Samba shares are **in service**, and RCC sets up each new share on request.
-> Project vhosts, Ardia integration, and RCC-to-Coscine transfer are **not yet
-> released**.
-
 ## A simple way to remember it
 
 - **Account = your badge.** Every person signs in with their own account.
-- **Primary group = your home department.** Every user has exactly one; an
-  external collaborator's primary group is `collab`.
+- **Primary group = your organizational home.** Your account records your
+  main clinic, institute, or working-group affiliation.
 - **Project = the shared project room.** Named people can enter even when their
   primary groups are different. A user may belong to several project rooms.
 
@@ -49,7 +42,7 @@ ownership, purpose, services, storage, retention, and handover explicit.
 |---|---|---|
 | User | Every person has an individual account. | Attribution, authentication, and auditability. |
 | Primary group | Every user has exactly one primary group. | The user's main organizational affiliation and group-level working area. |
-| External user | An external user's primary group is `collab`. | A neutral affiliation for collaborators who do not belong to an internal RCC group. |
+| External user | The account records the affiliation assigned during enrollment, such as `collab`. | External collaborators still need explicit project membership. |
 | Project | A user may join one or more approved projects. | A governed space where selected users from different primary groups can exchange data. |
 
 The primary group and project memberships are independent. Sharing a primary
@@ -72,15 +65,28 @@ A typical example (using the DS group as an illustration, **not a claim about yo
   ds-archive/                  archive maintenance area
 ```
 
-The name of your actual area may differ, especially for groups that have older folder names. You will only see or enter the folders your membership permits. Ask your group lead or RCC support for your group's current approved paths.
+The name of your actual area may differ, especially for groups that have older
+folder names. A visible folder name does not mean you can enter it; directory
+access follows your current permissions. Ask your group lead or RCC support for your group's current approved paths.
 
-**Your account still has just one Unix primary group.** For example, the person in the DS group retains primary group `ds`. RCC can also grant that person supplementary Unix groups such as `ds-students`, or a separate research project's group. Staff supervising students may have both `ds-staff` and `ds-students` access. Archive membership is an additional permission, not a fourth kind of person.
+**Organizational affiliation and Unix groups are different records.** Your
+organizational primary group does not have to be the primary Unix group shown
+by `id`. RCC grants access through the appropriate Unix groups, directory
+permissions, and service permissions. For example, a person affiliated with DS
+may have `ds-students` access and belong to a separate research project. Staff
+supervising students may have both `ds-staff` and `ds-students` access. Archive
+membership is an additional permission, not a fourth kind of person.
 
 Your primary group is not a grant to see everything belonging to that organization. A restricted student, staff, or guest area has its *own* Unix group and directory permissions. When you leave a group or a project, RCC updates membership under the appropriate approved workflow.
 
 ### Why files normally stay shareable without you changing permissions
 
-RCC configures group-owned working directories with the Unix **setgid** bit. It makes a newly created file inherit the *folder's* Unix group, even when the creator has several groups. Alongside RCC's ordinary collaborative `umask 0002`, this normally means new files can be edited by the intended group without everyone learning `chmod` and `chgrp`.
+RCC configures shared working directories with the Unix **setgid** bit. It
+makes a newly created file inherit the *folder's* Unix group, even when the
+creator has several groups. The directory's agreed creation permissions or
+default ACL determine whether collaborators can edit the new file. Setgid
+alone does not grant group write access, and a deliberately restricted folder
+can have narrower permissions.
 
 You can inspect your current login and a shared folder without changing anything:
 
@@ -101,23 +107,23 @@ Use your subgroup's working area for ongoing **organizational** tasks and materi
 
 An archive *working area* is not automatically a frozen or retained scientific archive. Ask the project lead for the approved retention and archival process.
 
-### Your group's rollout
+### For group leads: keep membership and working areas current
 
-RCC introduces the revised group/project experience **one primary group at a time**. Your group's leads review who belongs, who should have staff/student/guest area access, which old groups are really projects, and which people need another organizational home. Until that review is completed and the relevant features are accepted, your existing Unix groups and ordinary access remain in place; there is no cluster-wide forced conversion.
+Review the account roster and access with your authorized delegates. Confirm
+who belongs to the group, which staff/student/guest areas each person needs,
+and who needs the additional archive-maintenance permission. Research
+collaborations have their own project membership even when everyone belongs
+to the same group.
 
-### For group leads: what the onboarding meeting decides
+Use the reviewed account and membership actions in My RCC for changes within
+your authority. Ask RCC support to resolve a wrong organizational affiliation,
+unclear legacy group, or data move. Review the affected people and directories
+before confirming a change, and check its outcome afterwards. A request still
+awaiting approval has not changed access.
 
-RCC will bring an up-to-date membership overview and review it with you. We will ask five practical questions:
-
-1. **Who belongs here?** Confirm current people and identify accounts that have moved, left, are guests, or belong to another primary group.
-2. **Who can see which working area?** Classify staff, students and guests, and name anyone who additionally needs archive or another restricted area.
-3. **Which older groups are actually research projects?** Keep their existing members and data access while reviewing who will lead each project and where its project data should live.
-4. **Which access must be restricted?** Confirm that a guest cannot read staff files, and that future shared files inherit the correct Unix group automatically.
-5. **Which new RCC features should the group use?** Agree a phased rollout rather than changing every person's work routine at once.
-
-The meeting records decisions; RCC staff apply changes only after checking their effects. You need not understand LDAP group entries, numeric Unix GIDs, or `chmod` to take part.
-
-If the membership list is wrong, ask the group lead or RCC support to correct it using the reviewed membership editor. **Do not change another user's account or move data yourself as a substitute for the review.** A saved review decision does not necessarily mean LDAP membership or directory access has changed yet.
+Do not change another person's account or reorganize their data as a shortcut.
+For an access problem, provide the affected account, approved path, and error
+without sending restricted file contents.
 
 For further detail on directory permissions and sharing, see [How to share data safely](data-sharing.md).
 
@@ -157,13 +163,13 @@ A project is more than a folder. It is the common boundary for:
 - shared project storage and data-transfer access;
 - an approved Samba share used by a registered Lab-network instrument or
   acquisition computer;
-- a future optional protected vhost when the service is released; and
-- the decision to prepare an approved archive set for the future Coscine flow.
+- an approved project application or protected vhost where enabled; and
+- the decision to prepare a retained dataset for the governed Coscine flow.
 
-Each future vhost will belong to one project and check individual identity plus
-project membership. Do not plan one catch-all vhost for unrelated projects.
-Coscine archival is a later, reviewed lifecycle step; the RCC-to-Coscine route
-is not yet released and is not a live self-service transfer.
+Each protected project vhost belongs to one project and checks individual
+identity plus project membership. Do not combine unrelated projects behind
+one access boundary. Coscine archival is a reviewed lifecycle step with its
+own eligibility, transfer verification, and acceptance requirements.
 
 ## Organise storage for a large science team
 
@@ -190,7 +196,7 @@ A large project can stay understandable with a documented internal layout:
 
 This is a project-internal convention, not a new RCC top-level namespace. Keep
 the user-visible shared roots limited to `/homes/<user>`,
-`/groups/<primary-group>`, and `/projects/<project>`. Job-local `/local` is for
+`/groups/<group>`, and `/projects/<project>`. Job-local `/local` is for
 temporary compute work and is not another collaborative storage tier.
 
 For every large project:

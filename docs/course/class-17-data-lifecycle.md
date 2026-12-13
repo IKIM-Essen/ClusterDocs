@@ -1,13 +1,9 @@
 # Class 17: manage the research data lifecycle
 
-> **Service status — not yet released:** RCC-to-Coscine transfer is a planned
-> archive workflow. This class prepares data and control decisions; it is not
-> an operational transfer procedure.
-
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 6 min video</p>
   <h2>Watch the class first</h2>
-  <p>From classification and project storage through analysis, review, retention, and planned archival in Coscine. Watch the complete lesson, then use the written page below for copyable commands, exercises, and reference details.</p>
+  <p>From classification and project storage through analysis, review, retention, and verified archival in Coscine. Watch the complete lesson, then use the written page below for copyable commands, exercises, and reference details.</p>
   <video controls preload="metadata" playsinline poster="../../assets/video-posters/class17.png" src="{{ media_base_url }}/RCC_Onboarding_Class_17_Video_Enhanced.mp4?v=10661da2">
     <track kind="captions" srclang="en" label="English captions" src="../../assets/captions/RCC_Onboarding_Class_17_Captions.vtt" default>
     Your browser does not support embedded video.
@@ -39,8 +35,7 @@ After this class, you should be able to:
 - assign an owner, retention basis, access model, and review date;
 - prepare data and metadata for reuse or archiving;
 - explain when Coscine may be an appropriate archive option;
-- follow the planned RCC-project-to-Coscine flow without treating it as a live
-  self-service transfer; and
+- follow the RCC-project-to-Coscine flow for an approved archive set; and
 - require verification and acceptance before removing an RCC copy.
 
 ## 1. The lifecycle is a set of decisions
@@ -71,10 +66,9 @@ At every stage, record:
 - the retention period or review date; and
 - the event that permits archival or deletion.
 
-For this course, Coscine is the planned endpoint for an eligible retained
-archive set. It is not the destination for every temporary file, failed run, or
-unreviewed project directory, and it is not available until the project and
-transfer route have been approved.
+For this course, Coscine is the archive endpoint for an eligible retained
+set. It is not the destination for every temporary file, failed run, or
+unreviewed project directory, and each project needs an approved destination and transfer route.
 
 ## 2. Classify before moving
 
@@ -133,7 +127,7 @@ From a performance and operational perspective:
 - high-I/O intermediates should be staged to job-local storage and removed
   after required results return to the project.
 
-The intended placement is therefore:
+Use this placement:
 
 | Lifecycle point | Storage role |
 |---|---|
@@ -155,6 +149,22 @@ An archive is not:
 Keep at least one recorded authoritative copy throughout a migration. If the
 project requires backup or disaster recovery, document that separately from
 archival retention.
+
+### Retain the Analysis record
+
+Save working notebooks, figures and tables in the project. A finished-notebook
+snapshot preserves saved content and its selected environment; it does not
+establish that every cell executed with that environment. Keep the observed
+run and quality-check record when the result needs reproduction.
+
+For Workflow, retain the input identities, exact workflow and environment,
+scientific settings, reference versions, logs and outputs. A new run or study
+release has its own identity. Preserve earlier versions used in a paper, and
+keep exclusions and inconclusive results needed to interpret the study.
+
+[RCC Analysis](../analysis/rcc-analysis.md) provides the browser run/results
+route; the [seqdata walkthrough](../analysis/seqdata.md) shows how the same
+record includes evidence states and scientific interpretation limits.
 
 ## 4. Build the minimum archive package
 
@@ -190,7 +200,7 @@ data and metadata, while others represent or retain metadata about data held
 elsewhere. Confirm the selected resource type, allocation, protection level,
 retention period, and institutional approval before transfer.
 
-Coscine is the planned final lifecycle point for an eligible completed or
+Coscine is an archive destination for an eligible completed or
 stable research dataset that needs:
 
 - an accountable project and membership model;
@@ -204,10 +214,9 @@ rules, export controls, and repository requirements still apply. Complete
 [Class 13: biomedical data privacy](class-13-biomedical-data-privacy.md) and
 obtain the project-specific approvals before moving governed data.
 
-The RCC integration is **planned, not yet a live self-service service**. Do not
-stage the archive through a home directory. Follow
-the [planned RCC project to Coscine archive flow](../data/rcc-project-to-coscine.md)
-and wait for the RCC team to confirm the supported transfer route.
+Follow [the RCC project to Coscine archive flow](../data/rcc-project-to-coscine.md)
+using the project's approved destination and transfer route. Keep the archive
+package in project storage; do not stage it through a personal home directory.
 
 For current Coscine behavior and resource-specific limitations, consult the
 official [Coscine archiving documentation](https://docs.coscine.de/en/resources/archiving/).
@@ -257,7 +266,7 @@ small dataset:
 5. state the governance basis and retention or review date;
 6. separate job-local intermediates from durable project records;
 7. create a manifest and checksums for the Coscine archive set;
-8. walk through the planned Coscine flow without transferring real data; and
+8. rehearse the Coscine transfer and verification with approved synthetic data; and
 9. write the acceptance evidence required before any RCC cleanup.
 
 ## Take-home rule
@@ -273,7 +282,8 @@ classes, authoritative copy, owner, governance basis, retention decision,
 metadata, verification evidence, destination acceptance, and permitted RCC
 cleanup action. The plan must trace instrument data through project storage and
 job-local analysis to Coscine, explain why home storage is excluded, and state
-that the RCC-to-Coscine flow is planned and requires service confirmation.
+the project-specific authorization and verification required before transfer
+and cleanup.
 
 Continue with [Class 18: use a coding agent without sharing your real
 data](class-18-coding-agents.md).

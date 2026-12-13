@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 import unittest
+
+import yaml
 from pathlib import Path
 
 
@@ -11,14 +13,15 @@ GUIDE = DOCS / "connecting" / "pikvm-headscale.md"
 
 
 class HeadscalePiKVMDocsTests(unittest.TestCase):
-    def test_replacement_boundary_and_release_status_are_explicit(self):
+    def test_institutional_control_and_encrypted_connection_are_explicit(self):
         text = re.sub(r"\s+", " ", GUIDE.read_text(encoding="utf-8").lower())
         for phrase in (
-            "service status: not yet released",
             "headscale replaces the hosted tailscale control plane",
             "tailscale-compatible client",
             "no personal tailscale saas account",
             "already encrypted traffic",
+            "named administrators and approved devices",
+            "does not provide general access",
         ):
             self.assertIn(phrase, text)
 
@@ -40,15 +43,25 @@ class HeadscalePiKVMDocsTests(unittest.TestCase):
         ):
             self.assertIsNone(re.search(pattern, corpus, flags=re.IGNORECASE), pattern)
 
+    def test_lost_device_and_connection_failure_have_a_recovery_route(self):
+        text = re.sub(r"\s+", " ", GUIDE.read_text(encoding="utf-8").lower())
+        self.assertIn("report a lost or untrusted computer immediately", text)
+        self.assertIn("revoke its access", text)
+        self.assertIn("do not change network routes, disable pikvm authentication", text)
+        self.assertNotIn("not yet released", text)
+
     def test_navigation_builder_and_public_status_include_the_guide(self):
         self.assertIn("connecting/pikvm-headscale.md", (ROOT / "mkdocs.yml").read_text())
         self.assertIn(
             "connecting/pikvm-headscale.md",
             (ROOT / "tools/build_site.py").read_text(),
         )
-        config = (ROOT / "config/public.yml").read_text()
-        self.assertIn("lab_remote_access_name: RCC Headscale", config)
-        self.assertIn("headscale_pikvm_access: not_yet_released", config)
+        config = yaml.safe_load((ROOT / "config/public.yml").read_text())
+        self.assertEqual(config["lab_remote_access_name"], "RCC Headscale")
+        self.assertIn(
+            config["feature_status"]["headscale_pikvm_access"],
+            {"ready_now", "in_service", "on_request", "in_service_on_request"},
+        )
 
     def test_publication_lint_limits_pikvm_to_reviewed_guides(self):
         lint = (ROOT / "tools/publication_lint.py").read_text()

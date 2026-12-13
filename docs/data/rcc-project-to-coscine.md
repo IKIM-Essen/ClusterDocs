@@ -1,19 +1,17 @@
-# Planned RCC project to Coscine archive flow
+# RCC project to Coscine archive flow
 
-> **Service status — not yet released.** This page describes intended control
-> points. It is not a live self-service transfer procedure, and it does not
-> authorize users to copy governed RCC data to Coscine.
-
-Use this flow when a project is considering Coscine for a stable archive set.
-The RCC team must confirm when the supported transfer mechanism, eligibility
-rules, and operational ownership are available.
+Use this flow to deposit a stable, approved dataset from an RCC project into
+an eligible Coscine resource. The project lead submits the archive request;
+a separately authorized RCC approver reviews it before transfer. Coscine
+storage, access, allocation, and retention must match the dataset's approved
+purpose.
 
 A project with managed DataLad may optionally bind the proposed archive set to
 an immutable DataLad dataset revision before the archive handoff. DataLad does
 not itself authorize or perform Coscine publication. See
 [Managed DataLad on RCC](datalad-managed-service.md).
 
-## Intended flow
+## Archive handoff
 
 ```text
 instrument or facility produces authoritative data
@@ -33,6 +31,10 @@ instrument or facility produces authoritative data
 ```
 
 ## 1. Request and scope
+
+Open the project's archive request in My RCC. If the action is not available
+to your role, ask the project owner or authorized proxy to prepare it. Keep the
+source dataset unchanged while the request is reviewed.
 
 The project owner supplies:
 
@@ -61,7 +63,8 @@ Before transfer, the responsible governance and service owners confirm:
   than metadata or links alone;
 - its protection level and access model match the project;
 - allocation and retention are sufficient;
-- project membership is correct and attributable; and
+- RCC and Coscine membership are correct and attributable, including the
+  required Coscine Project Owner role; and
 - the proposed archive does not conflict with another required repository or
   records-retention process.
 
@@ -82,19 +85,25 @@ Exclude caches, job-local scratch, failed-run output, secrets, and undocumented
 duplicates. Preserve enough code, parameters, environment information, and
 documentation to interpret validated results.
 
-## 4. Transfer control point
+## 4. Submit, approve, and transfer
 
-The exact RCC-to-Coscine mechanism remains to be implemented and documented.
-Until the service is announced:
+Review the source set, metadata, destination, and requested retention. Submit
+the request for the separate RCC approval. Keep the request and transfer
+reference so that progress, failures, and acceptance remain tied to this
+specific deposit.
 
-- do not guess an endpoint or copy credentials into scripts;
-- do not launch unattended bulk transfers from login nodes;
-- do not bypass project or Coscine approval; and
-- do not describe a manual experiment as the supported production flow.
+After approval, follow the transfer state in the supported RCC archive flow.
+It records transfer events and supports recovery through the managed queue.
+Do not start a parallel manual copy or place Coscine tokens in scripts,
+notebooks, metadata, or support messages.
 
-When available, the supported mechanism must use bounded retries, attributable
-credentials, protected logs, resumable behavior where appropriate, and a
-transfer report suitable for verification.
+Approval applies to the reviewed dataset and metadata. If the source set or
+important metadata changes, revise the request and obtain the required review
+before continuing. Do not treat a changed dataset as the same approved archive.
+
+If a transfer stalls or fails, preserve the RCC source and report the transfer
+reference and sanitized error. Resume through the supported flow so that
+already transferred content and verification remain attributable.
 
 ## 5. Verify and accept
 
@@ -107,13 +116,17 @@ Compare source and destination using:
 - representative format-open tests; and
 - an access test performed by an authorised project member.
 
-Record the transfer identifier, time, tool or service version, source snapshot,
-destination project and resource, verification result, exceptions, and the
-people accepting responsibility for the archive.
+Record the transfer identifier, time, source snapshot, destination project and
+resource, verification result, exceptions, and the people accepting
+responsibility for the archive. Keep the manifest, checksums, metadata, and
+transfer report with the project's provenance records.
 
 ## 6. Archive state and RCC disposition
 
 Applying Coscine's archive state and cleaning RCC are separate decisions.
+An archive state is not a promise of indefinite retention, a public-release
+approval, or proof that the selected resource stores the data rather than
+metadata and links.
 Follow the current official
 [Coscine archiving documentation](https://docs.coscine.de/en/resources/archiving/)
 for the selected resource.

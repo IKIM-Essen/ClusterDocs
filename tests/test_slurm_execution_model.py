@@ -20,6 +20,21 @@ class SlurmExecutionModelTests(unittest.TestCase):
         self.assertIn("--nodes=1", text)
         self.assertIn("does not make that node exclusive", text)
 
+    def test_spare_capacity_keeps_distinct_requeue_contracts(self):
+        shared = " ".join((ROOT / "docs/reference/how-shared-compute-works.md").read_text().split())
+        opportunistic = " ".join((ROOT / "docs/reference/opportunistic-capacity.md").read_text().split())
+        for required in ("group_borrow", "at most four hours", "can be requeued",
+                         "at most two hours", "**not preempted**", "protected QOS"):
+            with self.subTest(required=required):
+                self.assertIn(required, shared)
+        for required in ("requests no GPU", "at most two hours", "--no-requeue",
+                         "non-preemptive", "starts the batch job again",
+                         "durable inputs"):
+            with self.subTest(required=required):
+                self.assertIn(required, opportunistic)
+        self.assertNotIn("not yet enabled", shared)
+        self.assertNotIn("not yet active", opportunistic)
+
     def test_short_training_jobs_use_short_queue(self):
         for script in (ROOT / "exercises" / "slurm").glob("*/job.sbatch"):
             self.assertIn("#SBATCH --partition=cpu_short", script.read_text())

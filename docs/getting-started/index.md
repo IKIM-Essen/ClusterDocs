@@ -1,130 +1,117 @@
 # RCC Expedition Light: your first 15 minutes
 
-This is the shortest route from a new computer to a safe RCC shell. You do not
-need to understand the cluster before you begin.
+Start in your browser: sign in, choose the project that owns the work, use Files
+to select an input, and open RCC Analysis. You do not need an SSH key or cluster
+commands for this first result.
 
-Need an account first? Self-service enrollment is **not yet released**; until
-it is, RCC support creates accounts on request (see
-[Request an RCC account](../reference/access-ssh-vscode.md#request-an-rcc-account)).
-The planned flow is described in
-[Request and activate an RCC account](account-enrollment.md).
+Need an account first? Follow
+[Request and activate an RCC account](account-enrollment.md). Each researcher
+uses an individual account; the project owner or authorized approver grants
+project membership separately.
 
-Expedition Light is the required first-use path for new users. It deliberately
-stops after safe access, the basic host and storage model, VS Code, and a small
-Slurm check. The full RCC Expedition is optional deeper training and introduces
-containers, Snakemake, and Nextflow later.
+## 1. Sign in and choose your project
 
-RCC is also preparing a browser-first experience for researchers who do not need
-the command line. There are therefore two starting paths; today only Path A is
-available.
+Open the [RCC home page](https://rcc.ikim.uk-essen.de/) and sign in. Use **My RCC**
+to check your account and project membership, then select the project for your
+work. With one eligible project, RCC can use it directly; with several, check
+the selected project before uploading data or starting analysis.
 
-## Path A — command-line access (current)
+If the expected project or action is missing, ask the project owner or RCC
+support to check membership and the services enabled for that project. Do not
+use another project just because it is visible.
 
-Use this path now. It gives you SSH, VS Code Remote SSH, direct Slurm commands,
-workflow development, and automation.
+## 2. Open Files and choose a small input
+
+Open **Files** for the selected project. Choose an existing approved input or
+upload a small, non-sensitive example to the project's agreed input location.
+Check the destination, filename, and completed transfer before proceeding.
+
+Files presents the projects and folders your account may use. It does not
+expose every server path or grant access to other projects. For substantial
+research-data transfers, follow the verification steps in
+[Storage and transfer](../reference/storage-transfer.md).
+
+## 3. Choose Notebook or Workflow in RCC Analysis
+
+| What you want to do | Choose |
+|---|---|
+| Explore data, write Python or R, inspect a table, or make a figure | **Notebook** |
+| Run a reviewed, repeatable analysis over one or many inputs | **Workflow** |
+
+For a notebook, open the project session, select the input, and save your
+notebook and useful output to the project. RCC provides the scheduled compute
+session; you do not need to choose a physical worker or create an SSH tunnel.
+
+For a workflow, select an available workflow, choose the approved input and
+parameters, review the run request, and submit it. Follow the run's progress
+and result links. You can return to a submitted workflow without keeping the
+browser tab open.
+
+Read [RCC Analysis](../analysis/rcc-analysis.md) for session controls, workflow
+results, and recovery after a failed run.
+
+## 4. Find and check the result
+
+Return to **Files** and the result location in the same project. Open a small
+output to check it, and keep the notebook or workflow run information needed
+to reproduce it. Download only data whose project rules allow it to leave RCC.
+
+End an interactive notebook session when you finish. Closing its browser tab
+is not the same as releasing its compute allocation.
+
+You have completed the first-use path when you can identify the project,
+find its input, run a small analysis, and locate the saved result again.
+
+## Where your work belongs
+
+| What you have | Where it belongs |
+|---|---|
+| Personal settings and small private working files | `/homes/<user>/` |
+| Organizational documents and small shared group resources | An approved area under `/groups/<group>/` |
+| Bulk research inputs, shared analysis, and durable results | `/projects/<project>/` |
+| Temporary, high-I/O files for one job | Job-local `/local` or the supplied temporary directory |
+
+Files and RCC Analysis present authorized projects directly; browser users do
+not need to type these cluster paths. The paths help when discussing storage
+with your team or using the command line.
+
+Your **primary group** records your organizational affiliation. A **project**
+records the approved research purpose, team, data, services, and lifecycle.
+Add collaborators to the project rather than changing their primary group.
+
+A durable storage location is not automatically a backup or archive. Check the
+project's retention and recovery arrangements, and keep source data until a
+transfer has been verified and accepted.
+
+## Add SSH and VS Code when your work needs them
+
+Use the command-line path for workflow development, direct Slurm work, local
+VS Code Remote SSH, or automation that requires it.
 
 | Computer | Follow this checklist |
 |---|---|
 | Current macOS | [Set up RCC on a Mac](macos.md) |
 | Windows 11 | [Set up RCC on Windows](windows.md) |
 
-Both checklists use the SSH client already supplied by the operating system.
-Do not install a separate terminal, Linux virtual machine, or SSH program unless
-the checklist shows that the built-in client is missing.
+Both checklists use the SSH client supplied by the operating system. Once
+terminal access works, follow [Use VS Code with RCC](vscode.md).
 
-After terminal SSH works, follow [Use VS Code with RCC](vscode.md) for the
-recommended day-to-day editor, terminal, Git, and remote-file interface.
-
-## Path B — browser-first research (not yet released)
-
-> **Service status — not yet released:** RCC Home, Files, and RCC Analysis
-> Notebook/Workflow are not yet available. Use Path A until RCC announces them.
-
-The intended journey is:
-
-```text
-RCC Home
-   -> Files: upload or choose project data
-   -> RCC Analysis: Notebook for interactive exploration
-        or RCC Analysis: Workflow for repeatable analysis
-   -> Files: inspect/download results
-```
-
-Once released, a browser-only account will be able to work without an SSH
-public key. RCC web authentication and project membership remain the authority;
-the browser service submits compute through the governed RCC/Slurm path on your
-behalf.
-
-## What most researchers should remember
-
-1. **Your RCC account is your identity.** SSH is how you use RCC today; once
-   the browser services are released, browser-only work will not require an
-   SSH key.
-2. **Files will be the browser data entry/exit surface** (not yet released).
-   Durable project inputs and results belong in the project.
-3. **RCC Analysis Notebook is for exploration.** It is planned as Jupyter in a
-   bounded Slurm allocation without manual tunnels or worker selection.
-4. **RCC Analysis Workflow is for repeatable work.** Long, repeated, unattended,
-   or highly parallel analysis belongs in a governed workflow rather than an
-   oversized notebook session.
-5. **Slurm workers still do the computation.** Browser-first changes how you ask
-   for compute, not where compute runs.
-
-## The command-line connection model
-
-The command-line connection model is:
-
-```text
-Mac or Windows
-  -> jump host (automatic forwarding; no working shell)
-  -> shell host (prepare and control work)
-  -> Slurm allocation (perform computation)
-```
-
-You normally type only `ssh {{ ssh_target_alias }}`. The `ProxyJump` line in
-your SSH configuration takes care of the middle step.
-
-[Read the jump-host and shell-host explanation](../concepts/jump-shell-compute.md)
-if you need the full command-line mental model.
-
-## Where your work belongs
-
-| What you have | Where it belongs |
-|---|---|
-| Personal settings and small private files | `/homes/<user>/` |
-| Material only for your organizational group | `/groups/<primary-group>/` |
-| Shared research data, code, and durable results | `/projects/<project>/` |
-| Temporary, high-I/O files for one job | Job-local `/local` or `$TMPDIR` |
-
-Once released, Files and RCC Analysis should present authorized projects
-directly, so browser users will not need to type these paths. The paths remain useful
-reference for developers and reproducibility documentation.
-
-Your **primary group** records your organizational home. A **project** is the
-research collaboration: it has the approved members, data, services, purpose,
-and lifecycle. Add collaborators to the project; do not move them into another
-primary group merely to share data.
+The connection crosses a forwarding-only jump host to the shell host. Prepare
+and control work on the shell host; Slurm allocations perform the computation.
+Normally you type `ssh {{ ssh_target_alias }}` and your approved `ProxyJump`
+configuration handles the gateway. Read the
+[jump-host and shell-host explanation](../concepts/jump-shell-compute.md)
+for the complete model.
 
 ## Turn exploration into reliable analysis
 
-Do not keep an important analysis only in notebook state or shell history.
-When interactive work becomes repeated, long-running, many-sample, or
-provenance-critical, turn it into an RCC Analysis Workflow (when released) or
-use the current [script-to-workflow guide](../paths/from-shell-scripts.md).
+Save useful work as code and explicit inputs, outputs, parameters, and runtime
+versions. Move repeated, long-running, many-sample, or unattended work into a
+workflow. Keep interactive sessions modest, and request larger resources when
+measurements show that the analysis needs them.
 
-The resource rule is simple: **interactive notebooks should be modest and
-attended; repeatable/scalable work should become workflows.** Requesting more
-CPU, memory, GPU, or time is not a substitute for measuring what the analysis
-actually uses.
-
-## You are ready when
-
-- terminal SSH reaches the configured RCC target;
-- VS Code reaches the same target if you use it;
-- you know which project owns the work;
-- a small Slurm test completes; and
-- repeated analysis is recorded as code/workflow rather than remembered commands.
-
-If you prefer guided, offline training, use
-[RCC Expedition](../rcc-expedition.md). Returning users from the original IKIM
-cluster should also read [what changed](what-changed.md).
+Continue with [RCC services](../concepts/rcc-services.md) to choose the right
+surface, or [Convert scripts into a repeatable workflow](../paths/from-shell-scripts.md)
+when you already have analysis commands. [RCC Expedition](../rcc-expedition.md)
+is optional deeper training. Returning IKIM cluster users should also read
+[what changed](what-changed.md).

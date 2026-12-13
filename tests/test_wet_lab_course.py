@@ -30,13 +30,17 @@ class WetLabCourseTests(unittest.TestCase):
             "general direct internet connectivity",
             "explicitly approved server endpoints",
             "http proxy",
+            "analysis → notebook",
+            "analysis → workflow",
+            "! -path ./checksums.sha256",
+            "biological samples, sequencing runs and clinical episodes",
         ]:
             self.assertIn(phrase, page)
 
     def test_navigation_keeps_class_numbering(self):
         mkdocs = (ROOT / "mkdocs.yml").read_text()
         builder = (ROOT / "tools/build_site.py").read_text()
-        self.assertIn("Class 16 - Wet-lab instrument data", mkdocs)
+        self.assertIn("Class 16 · Wet-lab instrument data", mkdocs)
         self.assertIn("Class 16 · Wet-lab instrument data", builder)
 
     def test_endpoint_page_uses_stable_login_and_shellhost_services(self):
@@ -55,10 +59,12 @@ class WetLabCourseTests(unittest.TestCase):
 
     def test_existing_mount_guides_give_direct_user_instructions(self):
         for name in ["legacy-storage-windows.md", "legacy-storage-macos.md"]:
-            page = (ROOT / "docs/data" / name).read_text().lower()
-            self.assertIn("setting up access now? skip this page", page)
+            page = " ".join((ROOT / "docs/data" / name).read_text().lower().split())
+            self.assertIn("optional historical reference", page)
+            self.assertIn("rcc files", page)
             self.assertIn("do not copy", page)
-            self.assertIn("connection settings you were given", page)
+            self.assertIn("current rcc configuration", page)
+            self.assertIn("supplied by rcc", page)
             self.assertIn("do not use it for", page)
 
 

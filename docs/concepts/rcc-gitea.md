@@ -1,16 +1,8 @@
 # RCC Gitea: source control inside RCC
 
-> **Release boundary:** The RCC-to-Coscine archive path mentioned below is
-> **not yet released**; Gitea access does not enable or authorize it.
-
 RCC Gitea is the RCC-managed source-control and software-artifact service. Use it
 for project code, workflow source, reviewable infrastructure changes, and other
 software assets that belong in version control.
-
-> **Rollout status:** RCC already uses Gitea as infrastructure, while the newer
-> RCC-authenticated general user access plane and its service-plane migration are
-> still rollout-gated. This page documents the stable user contract; it does not
-> claim that every access path described below is already enabled for every user.
 
 ## What belongs in Gitea
 
@@ -34,9 +26,10 @@ not in Git history.
 
 ## Browser sign-in
 
-The intended browser access uses the normal RCC authentication boundary. That
-means a user signs in as their RCC identity rather than maintaining a second
-independent Gitea password identity for routine browser use.
+Open Gitea from RCC Home and sign in with your RCC identity through the normal
+RCC authentication boundary. Use the repository or organization to which you
+have been granted access. If an expected repository is missing, ask its owner
+to check your repository permissions.
 
 Authentication answers **who are you?** Repository authorization is still
 separate.
@@ -68,15 +61,16 @@ For normal human Git CLI use, follow the **approved RCC SSH route** published by
 RCC. The stable service identity should be used rather than a physical host name
 or a transitional backend name.
 
-Do not copy an operator bootstrap configuration that mentions an internal host
-into long-lived user documentation or scripts.
+Use the approved clone address for your repository. If a saved address no
+longer works, check the current service instructions before changing SSH trust
+settings or trying another server.
 
 Register only your own public SSH key with your account. Do not share one Git
 identity across several researchers.
 
 ## Browser access is not an API credential
 
-A browser SSO session is intended for interactive human use. Do not assume a
+A browser SSO session is for interactive human use. Do not assume a
 browser cookie can be reused as a machine API or OCI credential.
 
 Automation should use a separately issued, least-privilege token or service
@@ -123,18 +117,16 @@ rotation/recovery procedure.
 | publication/archive custody | approved repository/Coscine path |
 | secrets | RCC-approved secret/credential store, never Git |
 
-## What ClusterDocs intentionally does not expose
+## If a Git operation fails
 
-This user guide does not document:
+Check that the repository URL, RCC account, and repository permissions are
+correct. For SSH, use the public key registered for your own account. Report
+a persistent failure with the sanitized command and error, without a private
+key, token, or repository data.
 
-- the transitional physical Gitea host;
-- Nomad placement internals;
-- service UID/GID values;
-- CAS secret-handoff transactions; or
-- bootstrap single-writer recovery details.
-
-Those are operator implementation details. Users should depend on stable RCC
-service identities and the documented authentication/authorization contract.
+Stop on an unexpected host-identity warning and use the
+[SSH recovery guidance](../reference/access-ssh-vscode.md). Do not disable host
+verification or copy another person's key to make a push succeed.
 
 For the wider developer journey, see the
 [Software development path](../paths/software-development.md).

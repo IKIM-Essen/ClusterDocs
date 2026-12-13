@@ -1,16 +1,20 @@
-# Class 5: Slurm acceptance patterns
+# Class 5: practical Slurm jobs
 
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 3 min video</p>
   <h2>Watch the class first</h2>
-  <p>Slurm execution modes, everyday commands, bounded acceptance patterns, GPU selection, and safe scheduler use. Watch the complete lesson, then use the written page below for copyable commands, exercises, and reference details.</p>
+  <p>Slurm execution modes, everyday commands, bounded job examples, GPU selection, and safe scheduler use. Watch the complete lesson, then use the written page below for copyable commands, exercises, and reference details.</p>
   <video controls preload="metadata" playsinline poster="../../assets/video-posters/class5.png" src="{{ media_base_url }}/RCC_Onboarding_Class_5_Video_Enhanced.mp4?v=67c02998">
     <track kind="captions" srclang="en" label="English captions" src="../../assets/captions/RCC_Onboarding_Class_5_Captions.vtt" default>
     Your browser does not support embedded video.
   </video>
 </section>
 
-This class adapts the same three patterns used by RCC software acceptance testing, but scales them down for one learner and one tiny job at a time.
+RCC Analysis creates Slurm jobs for browser notebooks and workflows. Start
+with [Analysis](../analysis/rcc-analysis.md) when you want to run a prepared
+method without choosing scheduler settings. This class teaches direct Slurm
+for custom scripts, workflow development and troubleshooting, using one small
+job at a time.
 
 ## Three execution modes
 
@@ -119,8 +123,9 @@ The exact list can change as hardware is accepted. Copy the type exactly as
 published by Slurm and ClusterDocs; do not guess a marketing abbreviation.
 
 RCC also defines an `ai_top_atom` platform queue with typed GPU `gb10`
-and feature `gpu_arch_blackwell`; it currently has no schedulable nodes. That queue exists because the ARM64
-Grace-Blackwell platform uses a different exclusive-user policy. It is a
+and feature `gpu_arch_blackwell`. Use the queue only when Slurm lists eligible
+capacity and your project has access. The ARM64 Grace-Blackwell platform uses
+a different exclusive-user policy. It is a
 policy exception, not the pattern for future Blackwell GPU servers.
 
 ### Request any standard GPU
@@ -193,7 +198,7 @@ than one exact model:
 #SBATCH --constraint=gpu_arch_ampere
 ```
 
-A future standard Blackwell server with the normal RCC GPU policy would use:
+For standard Blackwell hardware listed in `gpu_nodes`, use:
 
 ```bash
 #SBATCH --partition=gpu_nodes

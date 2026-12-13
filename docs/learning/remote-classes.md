@@ -2,7 +2,8 @@
 
 Choose the lesson that matches your next task. Start with one client and one
 small example, then learn a workflow system when you need to repeat the work.
-These are official provider resources checked on **13 December 2026**.
+The resources below come from the tool providers and established training
+organizations.
 
 The self-paced resources below are free to read or use as described by their
 providers. Hosted workshops can have separate registration terms. Practise
@@ -22,8 +23,22 @@ for research data and scheduled computation.
 
 Posit describes its product courses, labs and live virtual workshops as free
 in its [June 2026 Academy announcement](https://posit.co/blog/announcing-expanded-posit-academy).
-Its separate Apprenticeships programme has a different format; do not assume
-that every Posit training offer has the same access terms.
+Its separate Apprenticeships programme has a different format; check the
+provider's access terms for that programme.
+
+## Learn the coding client and model controls
+
+| Goal | Official resource | RCC next step |
+|---|---|---|
+| Use OpenCode's browser workspace | [OpenCode web guide](https://opencode.ai/docs/cli/web/) | Start and reopen the RCC-managed local session with [the RCC guide](../analysis/local-and-rcc-ai.md) |
+| Understand model and project settings | [OpenCode configuration](https://opencode.ai/docs/config/) | Keep the local model and explicit RCC expert connection separate from project tool permissions |
+| Connect T3 to OpenCode | [T3 OpenCode provider guide](https://github.com/pingdotgg/t3code/blob/v0.1.16/docs/user/providers-opencode.md) and [permission modes](https://github.com/pingdotgg/t3code/blob/v0.1.16/docs/user/permission-modes.md) | Use the RCC handoff, select the local model and Supervised mode, and use the native OpenCode console for `/rcc-expert` |
+| Understand local-model memory needs | [Ollama context length](https://docs.ollama.com/context-length) | Start with the small Mac profile and increase the model or context deliberately |
+
+Generic AI tutorials can use external model providers. Practise with public
+code and invented examples, and follow
+[RCC's data boundary](../data/privacy-and-agents.md) before attaching research
+material. A provider tutorial does not change the project's processing rules.
 
 ## Build the scientific and workflow foundations
 
@@ -34,7 +49,7 @@ that every Posit training offer has the same access terms.
 | Organise tabular data and analyse it with R or Python | [Data Carpentry: Ecology lessons](https://datacarpentry.org/lessons/#ecology) | Free lesson materials | Apply the same structure to a synthetic sample table |
 | Organise a sequencing project and assess reads | [Data Carpentry: Genomics lessons](https://datacarpentry.org/lessons/#genomics) | Free lesson materials | Use the established shell and sequence-data lessons before a larger workflow |
 | Turn commands into dependency-driven steps | [Snakemake tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) | Free, self-paced hands-on tutorial | Continue with [RCC Class 6](../course/class-06-snakemake.md) for site-specific execution |
-| Learn processes, channels, modules and containers | [Hello Nextflow](https://training.nextflow.io/latest/hello_nextflow/) | Free exercises and chapter videos | Compare tutorial requirements with your pinned environment; [RCC Class 7](../course/class-07-nextflow.md) records the current site status |
+| Learn processes, channels, modules and containers | [Hello Nextflow](https://training.nextflow.io/latest/hello_nextflow/) | Free exercises and chapter videos | Compare tutorial requirements with your pinned environment; use [RCC Class 7](../course/class-07-nextflow.md) for site execution |
 | Understand metagenomics and microbial ecology | [EMBL-EBI: Exploring microbial ecosystems](https://www.ebi.ac.uk/training/online/courses/exploring-microbial-ecosystems/) | Free, on-demand collection with activities and videos | Connect the concepts to your research question before interpreting environmental or health-related samples |
 
 The EMBL-EBI collection is a conceptual introduction, not a version-specific

@@ -1,17 +1,19 @@
 # Class 1: safe access to RCC
 
-> **New workstation or first RCC experience?**
+> **New to RCC?** Start with [RCC Expedition Light](../getting-started/index.md)
+> for your first browser result: account, project, Files, and RCC Analysis.
+> Browser-only work does not require SSH, VS Code, or the command-line exercises
+> in this class.
 >
-> Complete [RCC Expedition Light](../getting-started/index.md) for the
-> required first-use path. Use [RCC Expedition](../rcc-expedition.md) for a
-> self-contained local course covering
-> workstation security/patching, SSH/Linux basics, the research/clinical
-> network boundary, Slurm, storage, data transfer, and reproducible workflows.
->
-> The course is **datensparsam** and does not report learner progress to RCC.
-> This page remains the conventional step-by-step reference tutorial.
+> Use this class when your work needs a terminal, local VS Code Remote SSH, or
+> direct Slurm commands. [RCC Expedition](../rcc-expedition.md) offers optional,
+> self-contained training in workstation security, SSH/Linux, the
+> research/clinical network boundary, Slurm, storage, and reproducible
+> workflows. The course is **datensparsam** and does not report learner progress
+> to RCC.
 
-Before configuring SSH, read the one-page explanation of the
+Before configuring SSH, activate your own account, request the appropriate
+project membership, and read the one-page explanation of the
 [jump host, shell host, and Slurm workers](../concepts/jump-shell-compute.md).
 
 <section class="course-video-hero" id="watch-first">
@@ -34,8 +36,8 @@ By the end of this class you can:
 - identify a suitable RCC public key without displaying the private key;
 - validate the RCC SSH configuration before connecting;
 - make one controlled login test;
-- install VS Code and the Remote - SSH extension as the recommended interface
-  for most coding and analysis preparation;
+- use local VS Code and the Remote - SSH extension for code development and
+  analysis preparation;
 - open a narrowly scoped remote project and configure safe search exclusions;
 - transfer a file with `scp` or `sftp` to the shell host without sharing an account.
 
@@ -54,8 +56,8 @@ Do not email private keys, copy a colleague's key, register one key for several 
 Your RCC username is one human identity, but RCC can authenticate that identity
 in different ways:
 
-- **web services** use the RCC sign-in/SSO flow and may use a password, passkey,
-  or another enrolled factor;
+- **web services** use the sign-in methods offered by RCC for your account;
+  follow that page's credential and authenticator instructions;
 - **SSH and VS Code Remote SSH** use your registered SSH public key;
 - **account recovery or sensitive account actions** may use separate step-up or
   recovery credentials.
@@ -154,8 +156,8 @@ The test uses strict host-key checking, disables password prompts, permits one c
 
 The same readiness script checks whether VS Code and the Microsoft Remote - SSH extension are present. Terminal SSH must work before VS Code is tested.
 
-For most users, this is the normal day-to-day interface after the connection
-test passes. Open the code repository or smallest useful project subdirectory,
+For command-line development, VS Code provides an editor, terminal, and Git
+interface after the connection test passes. Open the code repository or smallest useful project subdirectory,
 not an entire home, group, or project-storage tree. VS Code does not create a
 Slurm allocation: use its terminal to submit and inspect jobs, not to run a
 sustained analysis directly.
@@ -168,14 +170,17 @@ contains copyable settings and the restored ClusterDocs performance advice.
 
 ## Web data transfer
 
-Inside the hospital network, use your individual RCC username and normal RCC
-sign-in flow. External access may require an additional factor. Do not solve
-access problems by using a shared project account.
+Use [RCC Files](../concepts/rcc-files.md) for ordinary browser project upload
+and download. Sign in with your individual RCC account, check the selected
+project and destination, and verify the completed transfer. Follow an extra
+authentication prompt when RCC requests it. No SSH key is required for this
+browser route.
 
-Transfer files with `scp`, `sftp`, or `rsync` to the shell host; the jump host
-only forwards the connection. The browser-based RCC Files portal is **not yet
-released**. Confirm the project and destination before uploading. Read
-[Storage and transfer](../reference/storage-transfer.md) for the commands.
+For command-line transfers, use `scp`, `sftp`, or `rsync` to the shell host.
+The jump host only forwards the connection and stores no research files.
+Read [Storage and transfer](../reference/storage-transfer.md) for the commands,
+checksums, and recovery after a partial transfer. Project membership and
+permission to release data apply in both interfaces.
 
 > **Reference companion:** Use [Account access, SSH, and VS Code](../reference/access-ssh-vscode.md)
 > for account-request details, diagnostics, Remote SSH, and light SSHFS mounts.
@@ -211,6 +216,8 @@ protocols.
 </details>
 
 ## Completion gate
+
+For this optional SSH and VS Code class:
 
 - The local readiness gate reports SSH and configuration as ready.
 - A single live test succeeds.

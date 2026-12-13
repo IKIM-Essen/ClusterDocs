@@ -3,12 +3,6 @@
 This is the short version for anyone who creates, transfers, analyses, or
 archives research data on RCC.
 
-> **Service status:** RCC workers are **ready now**. Existing instrument Samba
-> shares are **in service**; RCC sets up each new share on request.
-> Ardia integration, project vhosts, and RCC-to-Coscine transfer are **not yet
-> released**. This page marks their intended place in the lifecycle; it does
-> not activate them.
-
 ## First understand people and projects
 
 Every person uses an individual RCC account and has exactly one **primary
@@ -19,20 +13,20 @@ primary groups into one shared research workspace.
 In plain language, your primary group says where you belong; project membership
 says which collaborative data you may use. Instrument data and shared analysis
 inputs and results belong to the project, not to one person's home directory.
-Future project vhosts and later archive decisions will use the same project
-boundary after those services are released.
+Project applications, data transfers, and archive decisions use the same
+project boundary, with their own permissions and review requirements.
 
 ## The whole path
 
 ```text
 registered Lab-network instrument
-    -> approved project Samba share [ready]
-       or future Ardia integration [not yet released]
+    -> approved project Samba share
+       or the facility's approved Ardia integration/export
     -> approved RCC project/incoming
     -> job-local analysis workspace
     -> approved RCC project/results
     -> reviewed and frozen archive set
-    -> future verified Coscine archive [not yet released]
+    -> verified and accepted Coscine archive, when selected
     -> recorded RCC retention or deletion
 ```
 
@@ -40,8 +34,8 @@ The most important rule is simple:
 
 > Research data belongs to a governed project, not a user's home directory.
 > Temporary high-I/O work belongs on job-local storage. An approved, documented
-> final set can move to Coscine after the transfer service is released and the
-> destination is verified.
+> final set can move to an approved Coscine resource. Verify the destination
+> and record acceptance before deciding what to retain on RCC.
 
 ## 1. Start with the project
 
@@ -57,7 +51,7 @@ Before moving instrument data, identify:
 - who will verify the transfer.
 
 Instrument data must land in the named project area. Do **not** put it in
-`/home/<user>`, even temporarily as the routine transfer path.
+`/homes/<user>`, even temporarily as the routine transfer path.
 
 ### Consider the Lab network for the device
 
@@ -81,9 +75,9 @@ on an instrument or Windows acquisition computer. Behind the scenes it is
 restricted to the approved project. RCC provides the exact connection; do not
 reuse another project's share or put the data in a personal folder. Wait for a
 run or supported export to complete before transfer unless RCC and the facility
-have approved a purpose-built continuous-ingestion workflow. **Ardia
-integration is not yet released**; its future mass-spectrometry flow will use a
-vendor-supported integration or export path.
+have approved a purpose-built continuous-ingestion workflow. For **Ardia**,
+use the vendor-supported integration or export path agreed with RCC and the
+facility.
 
 Project storage matters for governance and legal compliance because it connects
 the data to an approved purpose, an accountable owner, managed membership, and
@@ -94,7 +88,7 @@ collaborators change roles or leave.
 Project storage also matters for performance. Home storage is intended for
 personal configuration, small source files, and limited working material—not
 large recurring transfers or instrument trees containing hundreds of thousands
-of files. Those workloads can exhaust personal quota and create filesystem
+of files. Those workloads can consume shared home capacity and create filesystem
 metadata load that affects interactive use.
 
 ## 2. Protect acquisition and verify ingestion
@@ -153,15 +147,15 @@ Do not archive the entire project tree merely because selection is difficult.
 Create a deliberate, reviewable archive set containing data, documentation,
 metadata, provenance, checksums, and the retention decision.
 
-## 5. Prepare for a future verified Coscine archive
+## 5. Transfer an eligible retained dataset to Coscine
 
-Coscine is the planned final lifecycle point for an eligible retained dataset.
-The RCC-to-Coscine integration is **not yet released; it is planned and not yet
-a live self-service transfer**. Project approval, Coscine eligibility, a
-suitable resource type, and an announced supported transfer route must be
-confirmed before real data moves.
+Use the RCC-to-Coscine archive flow when Coscine is the approved destination
+for your retained dataset. Confirm project approval, Coscine eligibility, the
+resource type, storage allocation, access, and retention before transfer.
+A Coscine resource is not automatically suitable for every project or data
+class.
 
-After the service is released, the intended archive handoff is:
+The archive handoff is:
 
 1. the project owner proposes a frozen archive set;
 2. governance and destination eligibility are reviewed;
@@ -200,7 +194,7 @@ disposition decision are all recorded.
 - [ ] Temporary high-I/O computation used job-local storage and required results
       returned to the project.
 - [ ] The archive set is intentional, documented, checksummed, and approved.
-- [ ] After service release, Coscine contains what the project expects, and an
+- [ ] The chosen Coscine resource contains what the project expects, and an
       authorised person tested access.
 - [ ] Archive acceptance and the RCC retention or deletion decision are recorded.
 
@@ -208,4 +202,4 @@ For training and the full rationale, read
 [Class 16: wet-lab instrument data](../course/class-16-wet-lab-data-workflows.md)
 and [Class 17: research data lifecycle](../course/class-17-data-lifecycle.md).
 For operational control points, use the
-[planned RCC project to Coscine flow](rcc-project-to-coscine.md).
+[RCC project to Coscine flow](rcc-project-to-coscine.md).

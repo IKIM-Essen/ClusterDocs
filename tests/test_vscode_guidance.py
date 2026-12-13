@@ -11,13 +11,21 @@ class VSCodeGuidanceTests(unittest.TestCase):
         start = (ROOT / "docs/getting-started/index.md").read_text().lower()
         development = (ROOT / "docs/paths/software-development.md").read_text().lower()
 
-        self.assertIn("browser-first research", overview)
-        self.assertIn("advanced command-line/developer access", overview)
-        self.assertIn("ssh is how you use rcc today", start)
-        self.assertNotIn("ssh is optional", start)
+        for target in (
+            "getting-started/index.md",
+            "analysis/rcc-analysis.md",
+            "paths/software-development.md",
+        ):
+            self.assertIn(target, overview)
+        self.assertIn("start in your browser", start)
+        self.assertIn("do not need an ssh key", start)
+        self.assertIn("add ssh and vs code when your work needs them", start)
+        self.assertIn("forwarding-only jump host", start)
+        self.assertIn("slurm allocations perform the computation", start)
         self.assertIn("vs code with remote - ssh", development)
         for phrase in ["slurm", "search", "file watching"]:
             self.assertIn(phrase, development)
+        self.assertIn("../analysis/local-and-rcc-ai.md", development)
 
     def test_reference_keeps_performance_and_security_boundaries(self):
         page = (ROOT / "docs/reference/access-ssh-vscode.md").read_text().lower()

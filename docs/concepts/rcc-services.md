@@ -1,208 +1,138 @@
 # RCC services: where should I go?
 
-RCC is one research-computing environment with several user-facing surfaces. The
-same RCC identity and project authorization follow you between them; choosing a
-surface does not create a second account or a second copy of your project.
+RCC connects your account, projects, data, and analysis. Start at the
+[RCC home page](https://rcc.ikim.uk-essen.de/), sign in with your RCC identity,
+and choose the project that owns the work. The same project rules apply in
+every interface.
 
-> **Release status matters (October 2026).** Today the supported routes are
-> SSH through the jump host to the shell host, VS Code Remote SSH, Slurm on RCC
-> workers, and this documentation site. The RCC browser services below — Home,
-> Files, Admin / My RCC, the Assistant, and RCC Analysis (Notebook and
-> Workflow) — are **not yet released**; their earlier internal pilot was
-> withdrawn and RCC is re-establishing them in a staged rollout. A service
-> described in ClusterDocs is not automatically released. Follow the status
-> note on each service page.
+## Choose a service
 
-## The short version
+| Service | Use it to... |
+|---|---|
+| **Home** | Find RCC services and continue your work |
+| **My RCC** | Check your account, project membership, security settings, and authorized requests |
+| **Files** | Upload, browse, select, and download approved project data |
+| **RCC Analysis: Notebook** | Explore data interactively in Python or R |
+| **RCC Analysis: Workflow** | Run repeatable, scalable analysis and inspect its results |
+| **Assistant** | Find guidance, understand an error, or prepare a supported request |
+| **SSH / local VS Code** | Develop code, use a terminal, or submit Slurm work directly |
+| **Documentation** | Learn a workflow or look up a procedure |
 
-| Service | Use it when you want to... | Current documentation status |
-|---|---|---|
-| **SSH / VS Code** | work in a shell or editor and submit Slurm jobs | **ready now** |
-| **Documentation** | learn RCC and look up procedures | **ready now** (this site) |
-| **Home** | find RCC services and account entry points | **not yet released** |
-| **Files** | upload, browse, or download approved project data in a browser | **not yet released**; use `scp`, `sftp`, or `rsync` to the shell host |
-| **RCC Analysis** | explore data in a notebook or run a repeatable governed workflow | **not yet released** |
-| **Assistant** | ask for explanations or bounded RCC help | **not yet released** |
-| **Admin / My RCC** | manage your account, project membership, and authorized project actions | **not yet released**; RCC support handles requests |
+Services and actions depend on your project membership, project type, and
+permissions. If an expected action is missing, check the selected project and
+ask the project owner or RCC support to resolve it.
 
-Open OnDemand is retired from the current RCC product model. Do not use old OOD
-screenshots or bookmarks as current connection instructions.
+For your first result, follow [Your first 15 minutes](../getting-started/index.md).
+Browser-only Files and Analysis work does not require an SSH public key.
+Open OnDemand is retired; use the current Home links instead of old bookmarks.
 
-## Files: the browser data entry and exit point
+## Files: project data in and results out
 
-When released, use **Files** when the task is primarily about project data:
+Use **Files** to upload an input, browse an authorized project folder, select
+data for analysis, or download a result. The ordinary browser journey is:
 
-- upload an input file;
-- inspect project-facing folders;
-- download a result; or
-- move a bounded amount of data without opening a shell.
+1. Select the project and input in **Files**.
+2. Open **RCC Analysis** and choose Notebook or Workflow.
+3. Find the saved result in the same project through **Files**.
 
-The intended browser-first journey is:
+Files exposes approved project data, not the entire server filesystem. A
+successful sign-in does not replace project membership or permission to
+release data. For large or automated transfers, choose a suitable route from
+[Storage and transfer](../reference/storage-transfer.md).
 
-```text
-Files -> RCC Analysis -> Files
-          |       |
-          |       +-> Workflows: repeatable/scalable analysis
-          +----------> Notebooks: interactive exploration
-```
+Read [RCC Files](rcc-files.md) for missing-project checks and transfer guidance.
 
-Files is not a general server filesystem browser and it does not replace project
-membership or data-release approval. Read
-[RCC Files: browse and transfer project data](rcc-files.md).
+## RCC Analysis: two ways to compute
 
-## RCC Analysis: one product, two ways to compute
+### Notebook
 
-RCC Analysis is the planned user-facing compute product. It has two primary modes.
+Use **Notebook** for interactive exploration, figures, Python/R analysis,
+inspection of intermediate results, and bounded development. RCC provides the
+browser Jupyter environment and its Slurm allocation. You do not need to
+create a tunnel, choose a worker, or expose a network port.
 
-### Notebooks
+Save notebooks and useful outputs to the project. End the session when you are
+done; closing a tab does not by itself release its allocation.
 
-Use **Notebooks** for interactive exploration, figures, Python/R analysis,
-inspection of intermediate results, and bounded development. The planned default
-is a browser Jupyter environment backed by a Slurm allocation. The user should
-not have to create an SSH tunnel, choose a worker, expose a port, or know Slurm
-syntax merely to open a notebook.
+### Workflow
 
-### Workflows
+Use **Workflow** for repeated, many-sample, long-running, or unattended
+analysis. Choose a reviewed workflow, supply approved inputs and parameters,
+review the request, and follow the run through its results and logs. RCC runs
+scheduled tasks through the governed execution path.
 
-Use **Workflows** when the analysis should be repeatable, scalable, governed, or
-run without keeping an interactive browser session open. RCC chooses the
-operational execution plan and runs reviewed Nextflow/Snakemake tasks through
-Slurm where appropriate.
+Move a successful interactive analysis into a workflow when it needs to be
+repeated or scaled. Read
+[RCC Analysis: notebooks and governed workflows](../analysis/rcc-analysis.md)
+for the detailed steps.
 
-A useful rule is:
+### Use resources deliberately
 
-```text
-explore / inspect / prototype -> Analysis: Notebook
-repeat / scale / reproduce    -> Analysis: Workflow
-```
+Keep notebook allocations modest, avoid idle sessions and unused GPUs, and
+use measurements to choose CPU, memory, and time requirements. Repeated
+high-I/O temporary work belongs on job-local scratch when supported; required
+results must return to the project before the job ends.
 
-Moving from a notebook to a workflow should feel like changing mode inside one
-analysis product, not switching to a different cluster product.
+RCC can use aggregate utilization evidence to recommend a better execution
+profile. Scientific results and interpretation still need the project team's
+review.
 
-Read [RCC Analysis: notebooks and governed workflows](../analysis/rcc-analysis.md).
-RCC Analysis is documented before activation and is not yet a live user service.
+## My RCC: your account and project actions
 
-## What happened to “RCC Workbench”?
+Use **My RCC** for account security, optional SSH public keys, project
+membership, and the requests your role permits. Project owners and authorized
+proxies use the same project model for membership and service requests.
+Finding an action in the interface does not grant permission to execute it.
 
-**Workbench remains an internal/advanced execution term, not a primary user
-product.** It is the session-broker and interactive-compute machinery that can
-place a notebook or advanced development environment on Slurm and attach the
-browser safely.
-
-For most researchers the visible action should be **Open notebook**, not “start
-a Workbench session” or “open a web shell”. A browser shell may remain an
-advanced interface for developers, but it should not dominate the normal
-data-analysis path. RCC does not plan a browser-based VS Code IDE; use local
-VS Code with Remote - SSH.
-
-Read [Workbench execution layer](workbench-interfaces.md) only when you need the
-advanced architecture and session-boundary explanation.
-
-## Resource use is part of the product
-
-A browser interface must not make inefficient computation easier to ignore.
-RCC Analysis should steer work toward the right mode:
-
-- keep interactive notebook allocations modest and reclaim idle sessions;
-- do not reserve GPUs merely because they are available;
-- move long or repeated work out of a notebook and into a workflow;
-- avoid oversized CPU/RAM requests unsupported by measurement;
-- batch tiny tasks when scheduler overhead dominates; and
-- use job-local scratch when repeated shared-storage I/O would be wasteful.
-
-RCC may use privacy-minimized accounting evidence to recommend a better resource
-profile. Scientific data, commands, filenames, and notebook contents are not
-required to decide that a job requested far more CPU, RAM, GPU, or idle time than
-it used.
-
-## Assistant: explain and help, not bypass policy
-
-The RCC Assistant is **not yet released**. When enabled, it may explain documentation, help interpret failures, or support
-bounded actions when those capabilities are enabled. It does not gain a second
-identity, project access, or scheduler authority simply because the request is
-made in natural language.
-
-For coding-agent boundaries, read [RCC-internal coding agents](agents-and-mcp.md)
-and [coding agents and your data](how-rcc-works.md).
-
-## Admin / My RCC: identity and project governance
-
-Admin / My RCC is **not yet released**; until it is, RCC support handles
-account and membership requests. When released, use the account/project surface
-for actions such as account security, project membership, and project-service
-requests that your role is authorized to make. Finding an action in the
-interface does not mean every user may execute it.
-
-Once the browser services are released, a browser-only RCC account will not need
-an SSH public key. Until then, SSH through the jump host is the supported way to
-use RCC, so register an SSH public key with your account.
-
-Read [Projects and supported actions](projects-and-capabilities.md) and
+Read [Projects and supported actions](projects-and-capabilities.md),
+[Delegated governance](delegated-governance.md), and
 [How RCC authentication fits together](../reference/authentication-lifecycle.md).
 
-## Supporting project/developer services
+## Assistant: guidance and supported help
 
-### Gitea: source code and software artifacts
+Use the RCC Assistant to find documentation, interpret common failures, or
+prepare a supported request. Give it the project context and a sanitized error
+or example. Review generated analysis code and scientific assumptions.
 
-Use RCC Gitea for code, workflow source, documentation, tests, and reviewed
-software artifacts. Repository permissions remain separate from project data
-membership, and secrets/research datasets do not belong in Git history.
+An assistant or coding agent acts through the permissions and supported actions
+available to your account. Natural-language requests do not create project
+membership, administrator access, or permission to release data.
 
-Read [RCC Gitea: source control inside RCC](rcc-gitea.md).
+Read [RCC-internal coding agents](agents-and-mcp.md) and
+[Guardians and AI-assisted support](../support/guardians-and-ai-assistant.md).
 
-### Managed DataLad: versioned large-dataset state
+## Supporting services
 
-When enabled for a project, DataLad can bind dataset history/identity to an
-RCC-managed storage provider without putting large content into ordinary Git.
-DataLad service enablement does not imply public sharing or Coscine archival.
+| Service | Purpose and boundary |
+|---|---|
+| **Gitea** | Code, workflow source, documentation, tests, and approved software artifacts; repository permissions are separate from data membership |
+| **Managed DataLad** | Versioned dataset state and large-file content for projects with the service enabled; archive and sharing approval remain separate |
+| **Remote Files** | Native access from an enrolled Mac to Home and authorized Groups areas; bulk project datasets use project services |
+| **Mac backup** | An additional encrypted Time Machine destination when enabled for your device; distinct from mounted Home/Groups folders |
+| **Usage** | Approximate capacity and storage reporting for authorized administrators and approvers |
+| **Coscine archive** | A reviewed, verified deposit of an approved retained dataset; no automatic deletion of the RCC source |
 
-Read [Managed DataLad on RCC](../data/datalad-managed-service.md).
+See [Gitea](rcc-gitea.md), [DataLad](../data/datalad-managed-service.md),
+[Mac files and backups](../data/macos-rcc-backup.md),
+[Usage reporting](../reference/usage-accounting.md), and
+[RCC project to Coscine](../data/rcc-project-to-coscine.md).
 
-### Usage: approximate capacity/storage governance
+## Two boundaries apply everywhere
 
-Authorized RCC administrators/approvers may have a read-only Usage view showing
-capacity, waiting demand, storage growth, inodes, and pressure signals. It is
-approximate operational evidence, not billing or an entitlement system.
+**Authentication identifies you; authorization controls your access.** Browser
+sign-in, SSH keys, and device credentials are different access methods. None
+independently grants project or administrator rights.
 
-Read [RCC Usage reporting](../reference/usage-accounting.md).
+**Project type controls the data-handling model.** Regular projects use their
+approved compute and transfer services. Controlled Data projects use a separate
+protected execution and reviewed output-release path. Ordinary Files,
+notebooks, SSH, or DataLad do not provide that protected boundary. Read
+[Regular and Controlled Data projects](project-types.md).
 
-## Two concepts follow you across every surface
+## What “Workbench” means
 
-### Your authentication method is not your authorization
-
-RCC may use SSO/passkeys for web sign-in and SSH public keys for command-line
-access. Those credentials prove who you are; they do not independently grant
-project or administrator rights.
-
-Read [How RCC authentication fits together](../reference/authentication-lifecycle.md).
-
-### Project type changes the data-movement model
-
-Current projects use the Regular project model. RCC also defines a future
-Controlled Data Project type in which protected data cannot simply leave through
-ordinary user transfer paths and results require a governed release boundary.
-Controlled Data project runtime admission is not yet released.
-
-Read [Regular and Controlled Data projects](project-types.md).
-
-## One project, several interfaces
-
-Changing interface does not change authorization:
-
-```text
-RCC identity
-    + project membership / delegated role
-    + project type / data and service policy
-              |
-              +--> Files
-              +--> RCC Analysis
-              |       +--> Notebook
-              |       +--> Workflow
-              +--> SSH / VS Code (current supported path)
-              +--> Assistant
-              +--> Admin
-              +--> Gitea / DataLad when separately entitled
-```
-
-The interface changes **how you ask**. It does not change **what you are allowed
-to access or do**.
+Workbench is the execution layer behind managed interactive sessions. Most
+researchers use **Analysis → Notebook** without managing that layer directly.
+For advanced session details, see [Workbench execution layer](workbench-interfaces.md).
+For an editor, use local VS Code with Remote SSH; RCC does not provide a
+browser-based VS Code IDE.

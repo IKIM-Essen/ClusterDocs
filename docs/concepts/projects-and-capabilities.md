@@ -13,16 +13,29 @@ project decides which data you can use and where the results belong.
 You can say:
 
 ```text
-Run this workflow with 8 CPUs and 32 GB of memory.
+Run this workflow for the selected project inputs.
 Save the results and logs in my project.
 ```
 
-You should not need to choose a physical worker or manually start cluster
-services. RCC handles those infrastructure details.
+Choose the workflow, inputs, and scientific parameters; RCC handles
+physical-worker placement and service operation. You do not need to choose a
+worker or start cluster services yourself.
 
-Other supported requests may include creating a project database, transferring
-approved data, or preparing an archive. Availability depends on the current RCC
-service status.
+Other supported requests include approved data transfers, project services,
+and archive preparation. The actions available to you depend on the project's
+enabled services, project type, and your role.
+
+## Use the right project
+
+Check the selected project before uploading data, starting a run, or requesting
+a service. Use My RCC to review your membership and the actions available to
+you. If an action is missing, ask the project owner or authorized proxy; do not
+switch to an unrelated project to gain access.
+
+Review the proposed input, output location, scope, and any approval request.
+Keep the request or run reference and check its outcome. A submitted request
+is not the same as a completed operation. If it fails, preserve the input and
+existing results and use the recorded error to ask for help.
 
 ## Finding an action does not grant access
 
@@ -40,5 +53,5 @@ action.
 | Capability | An RCC-supported action with permission checks and a recorded result |
 | Managed service | A service RCC operates for an approved project |
 
-Important actions should record who requested them, for which project, what RCC
+Important actions record who requested them, for which project, what RCC
 allowed, and whether the action succeeded.

@@ -3,7 +3,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs" / "resources" / "how-it-all-works.md"
-FIGURE = ROOT / "docs" / "assets" / "lab-network-flow.svg"
+FIGURE = ROOT / "source" / "previous-guides" / "lab-network-flow.svg"
 
 
 class LabNetworkGuideTests(unittest.TestCase):
@@ -21,9 +21,13 @@ class LabNetworkGuideTests(unittest.TestCase):
         ):
             self.assertIn(phrase, text)
 
-    def test_figure_is_present_and_linked(self):
+    def test_data_flow_has_current_text_and_legacy_figure_is_preserved(self):
         self.assertTrue(FIGURE.is_file())
-        self.assertIn("lab-network-flow.svg", GUIDE.read_text())
+        self.assertFalse((ROOT / "docs/assets/lab-network-flow.svg").exists())
+        text = GUIDE.read_text()
+        self.assertNotIn("lab-network-flow.svg", text)
+        for stage in ("Acquire", "Transfer", "Analyze", "Share or retain"):
+            self.assertIn(stage, text)
 
     def test_security_model_explains_direct_and_proxy_access(self):
         text = GUIDE.read_text().lower()
@@ -60,7 +64,6 @@ class LabNetworkGuideTests(unittest.TestCase):
             "no public port forwarding",
             "headscale replaces the hosted tailscale control plane",
             "tailscale-compatible client",
-            "not yet released",
             "already encrypted traffic",
         ):
             self.assertIn(phrase, text)

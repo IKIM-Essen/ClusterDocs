@@ -1,9 +1,5 @@
 # Class 11: Shiny applications on RCC
 
-> **Service status:** RCC workers and tunnelled Shiny development are **ready
-> now**. Project vhost hosting is **not yet released**; the production material
-> below is preparation only.
-
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 2 min video</p>
   <h2>Watch the class first</h2>
@@ -17,8 +13,14 @@
 Shiny is useful when a project needs an interactive browser view for plots, parameters, and curated results. On RCC there are two separate modes:
 
 1. **Development or demonstration:** Shiny runs in a Slurm allocation and you connect through an SSH tunnel.
-2. **Future service for other users:** after project vhosts are released, the
-   application must go through the governed process described in Class 8.
+2. **Project service:** publish a maintained application through the governed
+   [project-vhost process](class-08-vhosts.md), with the project access rules
+   and a defined deployment version.
+
+For personal exploration, start with an R notebook in
+[RCC Analysis](../analysis/rcc-analysis.md). A Shiny app is useful when the
+team needs an application interface. Installing its R packages in a notebook
+does not create a service route or permission to expose a worker port.
 
 ## Learning goals
 
@@ -42,7 +44,13 @@ sbatch shiny.sbatch
 
 Read the job output and use the SSH tunnel shown there. The Shiny process binds to `127.0.0.1` on the worker. This is a development pattern only. It is not a public service and it is not a replacement for the vhost process.
 
-## Planning for a future production service
+## Publish a project service
+
+Describe Shiny's browser interaction and session requirements in the request.
+The shared `/apps/` sandbox does not provide unrestricted application cookies,
+browser storage or authenticated JavaScript calls. The service review decides
+whether a separately reviewed origin is required; a working local tunnel does
+not establish that the shared route supports the app.
 
 A production Shiny service needs:
 

@@ -10,6 +10,55 @@ requests, or biomedical-data protection.
 > statistical analysis, and [Class 12](../course/class-12-notebook-to-service.md)
 > before turning a model into a shared service.
 
+## Use coding assistance and shared inference
+
+Use [Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) to configure
+OpenCode or connect T3 to a local OpenCode session. A small local model handles
+short explanations and modest changes; a larger local model or an explicit
+RCC expert consultation can help with a more demanding question.
+
+Keep three choices separate:
+
+| Choice | What it determines |
+|---|---|
+| Model provider and exact identifier | Where prompts and supplied context are processed |
+| Coding or notebook session | Where files are read, code is changed and commands execute |
+| Project and tool authorization | Which inputs, operations and outputs are permitted |
+
+Selecting an RCC model from a laptop leaves the coding tools on the laptop.
+Use an authorized RCC Analysis session for data that must remain in the
+project environment. A shared model can serve several people, but each person
+uses their own identity and credentials. Access to the model does not establish
+clearance to send identifiable patient data to it.
+
+### Call the shared model from an RCC notebook or job
+
+Use the model endpoint, CA trust and exact model identifier supplied for your
+site and session. The model catalogue is authoritative; avoid copying a model
+name from another site's example or a planning document.
+
+The RCC `rcc-model-login.py` helper obtains a short-lived credential for the
+calling user's cluster identity. Its generated environment supplies
+`OPENAI_BASE_URL`, `OPENAI_API_KEY` and `SSL_CERT_FILE` for a compatible client.
+Keep the environment file in the session's private runtime location and refresh
+the login when the credential expires. Never commit it, print the token into a
+notebook, or reuse another person's environment file.
+
+Launch the Python client or notebook process from the shell containing that
+environment, or use the session's configured startup hook. Sourcing an
+environment file in a notebook shell cell does not update an already-running
+Python kernel. Keep TLS verification enabled; a trust failure needs the correct
+site CA, not a bypass.
+
+Shared serving applies the site's per-user and total request limits. If the
+service reports a capacity limit, follow its retry guidance and bound parallel
+requests. You do not need a separate GPU allocation merely to use shared
+inference; data preparation, training and other substantial analysis still
+need their appropriate Slurm resources.
+
+For project data rules, read
+[Before sharing data with a coding agent](../data/privacy-and-agents.md).
+
 ## Choose the technique from the question
 
 | Research goal | Useful starting techniques | Important check |

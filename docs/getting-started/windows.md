@@ -1,8 +1,17 @@
 # Set up RCC on Windows 11
 
-This checklist uses PowerShell and the Microsoft OpenSSH Client. Allow about
-15 minutes after your RCC account and approved connection settings are
-available.
+Choose the tools that fit your work. You can use RCC Files and Analysis in a
+browser, then add a local editor or terminal for development.
+
+| I want to… | Start here |
+|---|---|
+| Open project data and start an analysis | [RCC Files](../concepts/rcc-files.md) and [RCC Analysis](../analysis/rcc-analysis.md) in the browser |
+| Set up VS Code, Positron, T3 or RStudio preferences | [Client defaults](client-setup.md), using its PowerShell commands |
+| Edit remote code and use a terminal | The SSH checklist below, then [VS Code](vscode.md) |
+| Work with a coding agent near project data | OpenCode in your authorized [RCC Analysis session](../analysis/rcc-analysis.md) |
+
+The SSH checklist uses PowerShell and the Microsoft OpenSSH Client. Have your
+RCC account, registered public key and site connection instructions ready.
 
 For application preferences, use the separate
 [client defaults setup](client-setup.md), which has a PowerShell entry point
@@ -110,14 +119,28 @@ host key or disable host-key checking.
 
 ## 5. Add VS Code only after PowerShell works
 
-For most users, VS Code with Microsoft's Remote - SSH extension is the easiest
-day-to-day editor. Follow the dedicated
+VS Code with Microsoft's Remote - SSH extension provides an editor, terminal
+and Git tools for remote development. Follow the dedicated
 [VS Code with RCC](vscode.md) section and select `{{ ssh_target_alias }}` as the
 destination. VS Code uses the same configuration and cannot repair an SSH
 connection that fails in PowerShell.
 
 Use the shell host to edit code, use Git, submit jobs, inspect logs, and access
 authorized shared files. Submit computation through Slurm.
+
+## Choose the model destination separately
+
+Client defaults configure application preferences. A coding provider, model
+connection and project data access each have their own settings. For T3,
+choose **Supervised** permissions for the thread and inspect both its model
+picker and background text-generation setting before attaching files.
+
+[Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) explains the
+distinction between model inference, file and command tools, and project data.
+Its local installer and T3 handoff commands are for the Apple Silicon Mac kit;
+use your site's Windows client instructions or the RCC browser session for
+your selected provider. You do not need WSL or a Mac installer to use OpenCode
+in RCC Analysis.
 
 ## If you want the guided course
 

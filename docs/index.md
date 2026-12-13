@@ -1,129 +1,94 @@
 # Your RCC research workspace
 
-Welcome to RCC guidance for medical professionals, biomedical researchers,
-research software developers, and technical project staff.
-
-RCC is designed for two access styles:
-
-- **advanced command-line/developer access**, using SSH, VS Code, and direct
-  Slurm tools — this is **how you use RCC today**; and
-- **browser-first research**, centered on Files and the planned RCC Analysis
-  Notebook/Workflow experience — **not yet released**.
-
-Start with [RCC Expedition Light](getting-started/index.md), the required
-first-use path, to set up SSH access on Windows 11 or macOS. If you prefer a
-guided local course, use [RCC Expedition](rcc-expedition.md).
-
-The course is designed so that a new user can progress without needing an
-administrator beside them. Each class has a small practical exercise and a gate
-that checks readiness without exposing credentials or generating significant
-cluster load.
-
-## Set up once, then start your research
-
-Choose your institution's exported client profile, preview the proposed
-defaults, and apply the settings you want to use. The same mechanism supports
-macOS and Windows, with site-owned configuration for Essen and a prepared
-Munich profile. Existing personal settings take precedence.
+RCC brings project data, notebooks, scientific workflows and local AI into one
+research environment. Start in your browser, select your project and choose the
+work you want to do. Use your own editor and the command line when they help.
 
 <section class="setup-grid" aria-label="Start with the task you need">
-  <a class="setup-card" href="getting-started/client-setup.md"><span class="setup-step">01 / CONFIGURE</span><strong>Set up your computer</strong><span>VS Code, Positron, T3 and RStudio. Preview changes, apply defaults, and keep a rollback receipt.</span></a>
-  <a class="setup-card" href="learning/current-workspace.md"><span class="setup-step">02 / LEARN</span><strong>Find your next step</strong><span>Short, current lessons connect your local tools to the RCC project and compute model.</span></a>
-  <a class="setup-card" href="learning/remote-classes.md"><span class="setup-step">03 / PRACTISE</span><strong>Join a remote class</strong><span>Official tutorials and teaching material for Python, R, notebooks, workflows and genomics.</span></a>
+  <a class="setup-card" href="getting-started/index.md"><span class="setup-step">01 / START</span><strong>Open your project</strong><span>Sign in, find your data and run a small example in your first 15 minutes.</span></a>
+  <a class="setup-card" href="analysis/rcc-analysis.md"><span class="setup-step">02 / ANALYSE</span><strong>Run a notebook or workflow</strong><span>Explore interactively or repeat a versioned analysis with Snakemake, Nextflow, Python or R.</span></a>
+  <a class="setup-card" href="analysis/local-and-rcc-ai.md"><span class="setup-step">03 / USE AI</span><strong>Choose a local or RCC model</strong><span>Understand where inference, tools and research data run before starting an AI-assisted task.</span></a>
 </section>
 
-> **Preview:** the client setup guide and refreshed workspace presentation are
-> review candidates. The site profile determines available services; the
-> examples below do not change RCC service release status. See the
-> [video update and narration status](learning/videos.md).
+## From a research question to a result
 
-<section class="expedition-callout" aria-labelledby="expedition-title">
-  <p class="expedition-kicker">Start here</p>
-  <h2 id="expedition-title">Set up safe RCC access in 15 minutes</h2>
-  <p>Today you use RCC through SSH, VS Code, and Slurm. A browser-first experience (Files → RCC Analysis Notebook or Workflow → Files) is planned but not yet released.</p>
-  <div class="expedition-actions">
-    <a class="expedition-primary" href="getting-started/index.md">Start Expedition Light →</a>
-    <a href="analysis/rcc-analysis.md">See planned RCC Analysis</a>
-    <a href="rcc-expedition.md">Open RCC Expedition</a>
-  </div>
-  <p class="expedition-privacy">Datensparsam by design: no learner account, analytics, telemetry, central progress database, or supervisor dashboard.</p>
-</section>
+1. **Choose the project.** Your membership determines the data and actions you
+   can use. Check the project name before uploading or running anything.
+2. **Open Files.** Find an existing dataset or transfer an approved input.
+   Keep the shared project copy as the reference for your collaborators.
+3. **Open Analysis.** Choose **Notebook** to explore and visualise, or
+   **Workflow** to repeat, scale and record an analysis. RCC schedules the
+   computation and shows its progress.
+4. **Inspect the result.** Review quality-control output, warnings and scientific
+   assumptions. Save results and their provenance back to the project.
+5. **Share or archive deliberately.** Give colleagues project access, publish a
+   reviewed result or prepare an archive in Coscine.
 
-## RCC in plain language
-
-Think of RCC as a set of project workrooms rather than one large shared disk.
-For definitions used throughout the documentation, see the
+Read [RCC in brief](tldr.md) for the complete working model, use the
+[service guide](concepts/rcc-services.md) to find a task, or look up a term in the
 [RCC terminology reference](reference/terminology.md).
 
-Your primary group records where you belong; it is not how cross-department
-research data is shared. The project is the access and collaboration boundary.
-Start with the [complete plain-language TL;DR](tldr.md) for the important limits
-and links.
+<section class="expedition-callout" aria-labelledby="expedition-title">
+  <p class="expedition-kicker">Your first visit</p>
+  <h2 id="expedition-title">Start with one small example</h2>
+  <p>You can use Files and Analysis without installing SSH or an editor. The guided introduction takes you from sign-in to a result you can inspect.</p>
+  <div class="expedition-actions">
+    <a class="expedition-primary" href="getting-started/index.md">Start your first 15 minutes →</a>
+    <a href="getting-started/account-enrollment.md">Request an account</a>
+    <a href="getting-started/client-setup.md">Set up your computer</a>
+  </div>
+  <p class="expedition-privacy">Prefer a self-paced local exercise? <a href="rcc-expedition.md">RCC Expedition</a> keeps learning progress on your own computer.</p>
+</section>
 
-The underlying compute model remains Slurm-backed, but users should not all have
-to interact with the scheduler directly. The planned (not yet released)
-user-facing model is:
+## Follow the seqdata research example
 
-```text
-Files -> RCC Analysis
-           |      |
-           |      +-> Workflow: repeat / scale / reproduce
-           +--------> Notebook: explore / visualize / prototype
-        -> Files: durable results
-```
+The [seqdata walkthrough](analysis/seqdata.md) connects wastewater and freshwater
+time series, environmental and clinical isolates, and approved patient evidence.
+It shows why research needs more than a notebook: traceable ingestion, sample
+metadata, reproducible workflows, genomic comparisons, visualisation and a
+record of what the evidence can support.
 
-The interactive session machinery previously described as **RCC Workbench** is
-now treated as an implementation/advanced execution layer behind Analysis
-Notebook mode rather than a separate primary research product.
+The example follows two distinct catchments. **KLEM is downstream of the
+hospital; Dinslaken is another catchment.** WWTP influent samples are 24-hour
+composites. Some hospital wastewater samples are grabs; freshwater is a
+separate sample type. These distinctions stay visible throughout the analysis.
+Teaching exercises use synthetic data. Shared lineages or correlated detections
+are evidence to investigate, not proof of transmission or a patient diagnosis.
 
-RCC supports statistics, visualization, Python and R data science, machine
-learning, GPU-accelerated AI, and distributed data processing. These techniques
-remain part of a reproducible research workflow: computation runs through
-Slurm, data stays within its project governance, and model evaluation includes
-validation, uncertainty, bias, and scientific limitations.
-
-Not sure which surface to use? Read
-[RCC services: where should I go?](concepts/rcc-services.md). It also records
-which newer browser surfaces are documented before release.
-
-## Choose your path
+## Work with your existing tools
 
 <section class="path-grid" aria-label="Choose an RCC learning path">
   <article class="path-card analysis-path">
     <span class="path-number">01</span>
-    <p class="path-label">Data analysis</p>
-    <h3>Move from research data to a reproducible result</h3>
-    <p>Use notebooks for bounded exploration and governed workflows for repeated or scalable analysis; learn Python, R, statistics, AI, efficient I/O, GPUs, validation, and result sharing.</p>
+    <p class="path-label">Research analysis</p>
+    <h3>Bring a notebook, dataset or workflow</h3>
+    <p>Use Python, R, JupyterLab, Snakemake and Nextflow with project data and managed CPU or GPU resources. Start with a small example, then scale the same recorded analysis.</p>
     <a class="path-action" href="paths/data-analysis.md">Follow the data analysis path →</a>
   </article>
   <article class="path-card development-path">
     <span class="path-number">02</span>
-    <p class="path-label">Software development</p>
-    <h3>Build reviewable workflows and protected services</h3>
-    <p>Use advanced SSH/VS Code tools when needed; learn Git, Snakemake, Slurm, Conda, Apptainer, Python/R applications, Shiny, APIs, and governed deployment.</p>
-    <a class="path-action" href="paths/software-development.md">Follow the software development path →</a>
+    <p class="path-label">Development and AI</p>
+    <h3>Use the editor and model that fit the task</h3>
+    <p>Configure VS Code, Positron, RStudio, OpenCode or T3 from your institution's profile. Keep code, environments and tool permissions reviewable.</p>
+    <a class="path-action" href="paths/software-development.md">Follow the development path →</a>
   </article>
 </section>
 
-## Shared foundation
+An external notebook starts with [source import and environment preparation](analysis/external-notebooks.md).
+A small model can run on your Mac; a larger model can serve requests from RCC.
+[Model selection and tool access](analysis/local-and-rcc-ai.md) are separate
+choices: choosing an RCC model does not itself move your files or submit a job.
 
-- Need an RCC account? Self-service enrollment is **not yet released**; RCC
-  support creates accounts on request. The planned flow is in
-  [Request and activate an RCC account](getting-started/account-enrollment.md).
-- Need the complete short version first? Read the
-  [ClusterDocs NG TL;DR](tldr.md).
-- Unsure which RCC surface to use? Start with the
-  [RCC service map](concepts/rcc-services.md).
-- Planning browser-based analysis? Read
-  [RCC Analysis: notebooks and governed workflows](analysis/rcc-analysis.md).
-- Need SSH/VS Code or direct Slurm? Those remain available as advanced/current
-  paths in the [reference](reference/index.md).
-- Use the [course overview](course/index.md) when you want the complete eighteen-class sequence.
-- Working with human biomedical data: complete [Class 13](course/class-13-biomedical-data-privacy.md) before transfer or analysis.
-- Connecting a laboratory instrument or acquisition workstation: see
-  [how the lab network and RCC fit together](resources/how-it-all-works.md).
-- Moving data from an instrument into analysis: complete
-  [Class 16](course/class-16-wet-lab-data-workflows.md).
-- Planning retention, Coscine archiving (not yet released), or defensible cleanup: complete
-  [Class 17](course/class-17-data-lifecycle.md).
-- Questions or feedback: [meet the RCC team and find the best contact route](team.md).
+## Learn, troubleshoot and publish
+
+- [Short workspace lessons](learning/current-workspace.md) cover common tasks.
+- [The course](course/index.md) and [official tutorials](learning/remote-classes.md)
+  provide guided practice for beginners and experienced researchers.
+- [The day-to-day reference](reference/index.md) covers storage, access,
+  scheduling, software and troubleshooting.
+- [Biomedical data admission](security/rcc-biomedical-data-admission.md)
+  explains the project requirements before sensitive data enters RCC.
+- [Publication guidance](reference/publications-and-rcc-credit.md) explains how
+  to record the methods and acknowledge RCC's contribution.
+- [RCC support](support/guardians-and-ai-assistant.md) helps with access and
+  technical failures. Include a job ID or support code and a sanitised error.
