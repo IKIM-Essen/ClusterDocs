@@ -92,6 +92,6 @@ private data and rollout evidence out of user examples.
 
 When changing a guide, update both navigation definitions when needed, check
 its linked example and environment contract, and run the existing validator.
-The [publication runbook](meta/PUBLICATION_RUNBOOK.md) retains the existing
-media procedure. Site operators use the site's established source-promotion
-path; a passing content build is not live service acceptance.
+The [publication runbook](meta/PUBLICATION_RUNBOOK.md) describes the current
+site-owned RCC publication path and preserves the earlier media procedure
+separately. A passing content build is not live service acceptance.

@@ -1,4 +1,61 @@
-# ClusterDocs NG GitHub Pages publication runbook
+# RCC documentation publication runbook
+
+## Current RCC origin and completed-rollout edition
+
+The researcher-facing documentation is served at
+<https://rcc.ikim.uk-essen.de/docs/>. The Essen site repository owns its source
+pin, generated pages, site overlay and publication manifest. Updating this
+repository or merging a documentation PR does not update that live site.
+
+For the completed-rollout edition, keep publication behind the corresponding
+service rollout, as requested by Folker. The present-tense feature descriptions
+and `documentation_edition: completed_rollout` identify the writing target;
+they do not certify live acceptance. Keep the existing preview review and
+service-owner receipts attached to the source change. No new release gate is
+introduced here.
+
+The current site-owned procedure is recorded in
+`rcc-site-essen/web/clusterdocs.source.yml`:
+
+1. Select the reviewed ClusterDocs source commit and run
+   `python tools/validate_repo.py` with `ci/requirements.txt`.
+2. In the site checkout, refresh the existing machine-class overlay through
+   `scripts/render-machine-classes.py`. Build with that site's
+   `web/clusterdocs-overlay` and the `builder_*` options from its source file.
+   Preserve the site's name, light/dark setting, legal links, Analysis link
+   setting and status-badge setting. The overlay adds local pages without
+   replacing the shared guides.
+3. Check the generated links and review the built pages at desktop and mobile
+   widths. Check navigation, local search, long tables/code, the external
+   notebook and local-AI guides, and the seqdata example. Keep unverified media
+   omitted; written documentation does not depend on releasing old recordings.
+4. Prepare the replacement `web/clusterdocs` tree and sorted `SHA256SUMS`
+   using the site's existing procedure. Update its source commit, file count,
+   overlay digest and manifest digest, and the existing
+   `web_rcc_docs_manifest_sha256` pin together. Use the existing site review and
+   promotion route for those changes; retain the previous source and generated
+   tree for rollback.
+5. The existing RCC web playbook publishes only when
+   `web_rcc_docs_publication_enabled` is enabled and the pinned manifest and
+   every generated file match. The site owner verifies the served revision and
+   the user journeys after publication. A successful local build does not
+   establish that this deployment happened.
+
+The source file remains authoritative for exact build options. Do not copy an
+older option set from this runbook or use the legacy workflow below to bypass
+the site-owned route. Retain the source/manifest identities and publication
+receipt on the existing site change, without creating a separate approval
+queue.
+
+## Retained legacy GitHub Pages and media procedure
+
+The remainder preserves the earlier GitHub Pages/media handoff for its
+original artifacts and review records. It is not the publication route for the
+current RCC-origin documentation. In particular, its `docs-site` branch,
+`gh-pages` push, `site_status: production` and 17-video release requirements
+must not be treated as prerequisites for a text-only site-owned RCC build.
+Media publication still requires its own correct source, review and reachable
+serving location; no media status is changed by a documentation release.
 
 This replaces the content of the existing GitHub Pages site while keeping media
 deployment, online verification, link activation, and site publication as
