@@ -21,6 +21,9 @@ class EfficientLocalIOClassTests(unittest.TestCase):
         page = (ROOT / "docs/course/class-14-efficient-io.md").read_text()
         job = (ROOT / "docs/classes/examples/local-io-demo.sh").read_text()
         expected = "/local/work/${USER}/slurm-job-${SLURM_JOB_ID}"
+        self.assertIn("RCC Analysis", page)
+        self.assertIn("staging and result collection", page)
+        self.assertIn("save durable work in the", page)
         self.assertIn("SLURM_TMPDIR", page)
         self.assertIn("SLURM_TMPDIR", job)
         self.assertIn(expected, page)
@@ -37,8 +40,8 @@ class EfficientLocalIOClassTests(unittest.TestCase):
         mkdocs = (ROOT / "mkdocs.yml").read_text()
         builder = (ROOT / "tools/build_site.py").read_text()
         self.assertNotIn("Advanced classes:", mkdocs)
-        self.assertIn("('Course','Class 14 · Efficient local I/O'", builder)
-        self.assertIn("('Course','Class 15 · Storage architecture'", builder)
+        self.assertRegex(builder, r"\('Course',\s*'Class 14 · Efficient local I/O',\s*'course/class-14-efficient-io\.md'\)")
+        self.assertRegex(builder, r"\('Course',\s*'Class 15 · Storage architecture',\s*'course/class-15-storage-architecture\.md'\)")
 
 
 if __name__ == "__main__":

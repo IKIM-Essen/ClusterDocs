@@ -1,14 +1,8 @@
-# Learn the current RCC workspace
+# Learn your RCC workspace
 
 Start with a small, reproducible task. These short lessons connect your local
 tools, your RCC project and the compute that runs your analysis. Each lesson
 has a practical outcome and a longer class to continue with.
-
-> **Current service boundary:** the released access path remains SSH, VS Code
-> and Slurm. Browser Files and Analysis workflows are preparation until your
-> site confirms their release. The refreshed documentation presentation is a
-> source preview of the Research Workspace design, not proof of a deployed
-> application interface.
 
 ## 1. Meet your research workspace
 
@@ -18,6 +12,11 @@ Your computer runs the editor and connection clients. RCC project storage
 holds the approved shared research material. Compute workers run bounded jobs
 through Slurm. A project defines the collaboration boundary; the site and the
 project determine access and supported services.
+
+Start in Files to find a practice input, choose Analysis to prepare and run the
+work, then return to Files to inspect the result. Use a notebook for exploration
+or OpenCode for coding assistance. Your browser is the interface; the selected
+RCC session supplies the execution environment.
 
 Choose one research question and one small practice dataset. Record the
 question, the input version, the software environment and the intended result.
@@ -64,8 +63,8 @@ tutorials or coding-agent conversations.
 Move the repeated steps into a script or workflow once you know what the
 analysis should do. Use a small test before increasing the workload. On RCC,
 submit computation through Slurm and keep durable outputs in approved project
-storage. The planned browser journey is Files → Analysis → Files; use the
-released SSH and Slurm path until your site's browser workflow is available.
+storage. The browser journey is Files → Analysis → Files. You can also prepare
+the same reproducible work through SSH and your chosen editor.
 
 **Try it:** describe a result that can be regenerated from a clean environment.
 List the exact inputs, software versions, command or workflow and expected
@@ -78,29 +77,55 @@ Continue with [Class 2: reproducible workflows](../course/class-02-workflows.md)
 
 ## 4. Choose a coding client and an approved model
 
-**Outcome:** identify the request destination before using an assistant.
+**Outcome:** identify the model destination, tool location and allowed data.
 
 An editor preference is not a model connection. VS Code, Positron, T3 and
-OpenCode have different provider and runtime controls. Keep the provider, model
-identifier and endpoint visible while you test a small invented task. A
-successful response confirms that one connection works; it does not establish
-that the destination is approved for every dataset.
+OpenCode have different provider and runtime controls. Follow
+[Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) to start the
+small model on an M3 MacBook Air, use a larger installed model on a larger Mac,
+or explicitly consult the shared RCC expert. T3 connects to the same local
+OpenCode process through its OpenCode provider.
+
+Check the provider, exact model identifier and request destination. Then check
+where the agent's file and command tools run. A local session stays on the
+computer when its model runs in RCC. Use an authorized RCC project session
+when protected files must remain in RCC.
 
 Review generated code, run a small synthetic test and then plan any RCC job.
 Keep approval-required execution where the client supports it and the site
 profile recommends it. Select a different model deliberately; changing an
 application preference does not move a running conversation between servers.
 
-**Try it:** ask the configured client to calculate the mean of an invented
-three-row table. Check the answer and explain where the request was processed.
-Then review [the coding-agent data guide](../data/privacy-and-agents.md).
+**Try it:** ask the local model to calculate the mean of an invented three-row
+table. Check the answer yourself. In the native OpenCode console, use
+`/rcc-expert` to ask the configured RCC expert to review the calculation.
+Explain which context went to RCC and why this did not move local file tools
+there. Then review [the coding-agent data guide](../data/privacy-and-agents.md).
 
 Continue with [Class 18](../course/class-18-coding-agents.md) and
-[RCC-internal coding agents](../concepts/agents-and-mcp.md).
+[Coding agents and MCP](../concepts/agents-and-mcp.md).
+
+## 5. Check sources and tools
+
+**Outcome:** use evidence without expanding the task's data access.
+
+Ask the RCC Assistant for the documented way to perform a task and open the
+cited guidance. For a job question, compare its read-only job information with
+the relevant log and resource request. For a public scientific question, use
+the configured web tools with public search terms and the Assistant's explicit
+web-egress consent.
+
+A document tool can extract one selected page for an authorized project. Check
+the numbers and units against the source before using them. MCP connects such
+tools and context; it does not select a model or confer project membership.
+
+**Try it:** ask for a cited explanation of a failed synthetic job. Identify
+which facts came from the log, which came from documentation and which are
+suggested next steps. Keep any real project details inside RCC.
 
 ## Watch, read and practise
 
-The [video update page](videos.md) provides the complete new scripts and review
-state. The [remote learning catalogue](remote-classes.md) connects these short
+The [video and lesson guide](videos.md) links the written exercises and official
+video resources. The [remote learning catalogue](remote-classes.md) connects these short
 lessons to longer official tutorials. The existing
 [eighteen-class RCC course](../course/index.md) remains the detailed path.

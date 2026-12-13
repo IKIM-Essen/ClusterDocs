@@ -4,10 +4,9 @@ Use this decision guide with
 [Class 16: wet-lab instrument data](../course/class-16-wet-lab-data-workflows.md)
 and the current [storage and transfer reference](../reference/storage-transfer.md).
 
-> **Service status:** existing instrument Samba shares are **in service**; RCC
-> sets up each new share for an approved project and registered device on
-> request (not self-service). Ardia integration and RCC-to-Coscine
-> transfer are **not yet released**.
+Instrument Samba shares and managed ingestion routes are configured for an
+approved project and registered device. Request the route through your project
+or facility lead; use the endpoint and credentials supplied for that device.
 
 ## Start with six questions
 
@@ -21,7 +20,7 @@ and the current [storage and transfer reference](../reference/storage-transfer.m
 RCC accepts only data covered by the applicable project approval and RCC data
 policy. Primary identifying fields are not permitted.
 
-The destination must be the named project area—not `/home/<user>` or another
+The destination must be the named project area—not `/homes/<user>` or another
 personal directory. Project storage keeps ownership, membership, retention,
 and eventual Coscine archiving connected to the project. Home storage is not a
 governed instrument-data landing area and is not designed for large recurring
@@ -31,12 +30,12 @@ The lifecycle continues after ingestion:
 
 ```text
 instrument -> RCC project -> job-local analysis -> RCC project results
-           -> future verified Coscine archive [not yet released]
+           -> verified and accepted Coscine archive, when selected
            -> recorded RCC disposition
 ```
 
 See [Class 17: research data lifecycle](../course/class-17-data-lifecycle.md)
-and the [planned RCC project to Coscine flow](rcc-project-to-coscine.md).
+and the [RCC project to Coscine flow](rcc-project-to-coscine.md).
 
 ## Lab network option
 
@@ -71,14 +70,16 @@ registered instrument -> project Samba share -> RCC project/incoming
 RCC supplies the exact share, server, credentials, and allowed device. Do not
 guess those values, reuse another project's share, or use a personal home
 directory. A Samba share is an ingestion path, not a place to run analysis over
-the network. **Ardia integration is not yet released.** Its future route will
-use the vendor-supported integration or export path agreed with RCC and the
-facility.
+the network. For **Ardia**, use the vendor-supported integration or export
+path agreed with RCC and the facility. Preserve the authoritative acquisition
+record and verify that the export is complete before accepting the handoff.
 
 ## Browser or managed portal
 
-Suitable for users who do not need command-line tools, modest file counts,
-occasional transfer, and audited or resumable workflows where supported.
+Use [RCC Files](../concepts/rcc-files.md) for ordinary interactive uploads to an
+authorized project when the source and data rules permit browser transfer.
+For large or recurring facility datasets, arrange a managed direct transfer
+rather than copying through a personal computer.
 
 ## SFTP
 
@@ -116,8 +117,20 @@ Automation must define:
 Suitable for opening a report, editing a small spreadsheet, or browsing a
 selected project directory.
 
-Not suitable for active acquisition, many-small-file datasets, multi-terabyte
-copies, or computation.
+General desktop mounts are not suitable for active acquisition,
+many-small-file datasets, multi-terabyte copies, or computation. An approved
+instrument Samba ingestion share is a separately configured acquisition
+route. Remote Files Home and Groups shares are for personal and organizational
+working files; they do not expose ordinary project storage.
+
+## Verify before releasing the source
+
+Identify the completed run or export, record file count and total bytes, and
+create checksums or the accepted transfer report. Verify the destination and
+have the responsible project or facility member accept the handoff. Preserve
+the original until that acceptance and the source retention decision are
+recorded. If a copy fails, identify partial files before resuming; do not
+restart competing transfers into the same destination.
 
 ## Avoid using a laptop as a router
 

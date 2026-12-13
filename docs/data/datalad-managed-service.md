@@ -1,17 +1,13 @@
 # Managed DataLad on RCC
 
-> **Release boundary:** The RCC-to-Coscine transfer path described below is
-> **not yet released**. DataLad enablement does not activate that archive path.
-
 DataLad is RCC's managed project service for reproducible datasets and large-file
 content. It combines Git/DataLad dataset history with an RCC-approved storage
 provider so researchers can record **which dataset state** an analysis used
 without forcing large research files into ordinary Git history.
 
-> **Availability:** DataLad is a project service, not a universal property of
-> every RCC project. Provider selection, backend acceptance, and project
-> entitlement are separate states. Do not assume DataLad is active for a project
-> until RCC shows it as enabled/accepted.
+DataLad is enabled separately for each eligible project. Check the project's
+service state in My RCC and follow its dataset access instructions. A provider
+selection or pending request alone does not grant storage or access.
 
 ## What problem DataLad solves
 
@@ -46,19 +42,17 @@ or other large binary trees directly into Git.
 
 ## RCC manages the provider
 
-RCC defines reviewed DataLad storage-provider profiles. Current source supports
-provider concepts including:
+RCC manages reviewed storage-provider profiles. The available profile for your
+project can use:
 
 - **RIA/POSIX** — DataLad/RIA-style backend storage;
 - **S3 annex** — object-native git-annex content in an RCC-managed S3 bucket;
 - **hybrid** — a reviewed combination where the deployment supports it.
 
-A project selects one reviewed provider as desired state. That selection alone
-does not create a bucket, credential, dataset, or entitlement. RCC separately
-accepts the provider backend and enables the project service.
-
-This separation prevents a UI choice from silently creating new storage or
-credential authority.
+Use the provider enabled for your project. A requested provider change needs
+its own review and completion; it does not immediately create a bucket,
+credential, dataset, or access right. Ask RCC to arrange a provider migration
+rather than changing storage URLs or credentials yourself.
 
 ## S3-annex is not a normal user S3 bucket
 
@@ -83,8 +77,8 @@ bucket contract.
 The RCC project is the authorization/governance boundary. Inside it, several
 DataLad datasets may exist, each with its own dataset identity/history.
 
-Dataset UUIDs and revisions are dataset metadata; they do not become new LDAP
-projects or new user accounts.
+Dataset UUIDs and revisions identify dataset state. They do not create new RCC
+projects, accounts, or permissions.
 
 ## DataLad does not grant project access
 
@@ -125,7 +119,7 @@ path.
 Enabling DataLad must not be interpreted as automatic archive submission or
 publication. The archive decision remains separately reviewed.
 
-See [RCC project to Coscine](rcc-project-to-coscine.md) for the planned archive
+See [RCC project to Coscine](rcc-project-to-coscine.md) for the archive
 path and [Class 17](../course/class-17-data-lifecycle.md) for the research-data
 lifecycle.
 
@@ -135,15 +129,19 @@ When DataLad is enabled, retain enough information to identify the dataset state
 used by an analysis, for example the dataset identity/revision and any relevant
 sibling/provider state that the approved RCC tooling exposes.
 
-Do not copy backend credentials into analysis scripts merely to make a dataset
-portable. RCC should provide the governed storage/authentication path.
+Use the project's supported storage and authentication path. Do not copy
+backend credentials into analysis scripts merely to make a dataset portable.
+A recorded dataset revision is not proof that every referenced content object
+is present locally or has been preserved in a separate archive. Verify the
+content needed for the analysis or handoff.
 
-## What ClusterDocs intentionally hides
+## If dataset content is unavailable
 
-Normal user documentation does not need the root S3 mutation actor, Nomad
-control-job topology, bucket-bootstrap receipts, or credential-handoff state
-machine. Those are operator controls that protect the managed service.
+Check the project, dataset revision, and service permissions before retrying.
+Keep the dataset history and report the missing-content or transfer error to
+the project owner or RCC. Do not replace missing data with an untracked copy,
+weaken a bucket's access policy, or delete history to repair an access problem.
 
-The stable user contract is: **dataset identity/history is DataLad metadata;
-content lives on an accepted RCC provider; project authorization remains
-separate; archival remains separate.**
+Keep dataset identity and revisions with analysis provenance. Continue to
+verify transfers and follow the project's backup, retention, and archive
+process independently of DataLad versioning.

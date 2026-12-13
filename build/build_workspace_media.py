@@ -83,49 +83,36 @@ def validate_audio(manifest: dict, audio_dir: Path, provenance_path: Path) -> No
                 raise SystemExit(f"Narration file does not match provenance: {scene['audio_file']}")
 
 
-def write_transcripts(manifest: dict) -> None:
-    text = """# Video updates and transcripts
+def write_transcripts(manifest: dict, output: Path) -> Path:
+    """Keep narration review artifacts separate from the learner catalogue."""
+    output = output.resolve()
+    published_docs = (ROOT / "docs").resolve()
+    if output == published_docs or published_docs in output.parents:
+        raise SystemExit("Review transcript output must be outside the published docs tree")
+    destination = output / "transcripts.md"
+    if destination.resolve().is_relative_to(published_docs):
+        raise SystemExit("Review transcript output must not point into the published docs tree")
+    text = """# Research Workspace narration review
 
-The new short lessons cover the research workspace, macOS and Windows client
-setup, reproducible analysis, and coding clients. The complete scripts are
-available below while recordings are reviewed. The review bundle contains
-illustrated narration previews using the documentation's Research Workspace
-palette. They are teaching diagrams and command examples, not application
-screenshots or evidence of deployed RCC interfaces.
+These transcripts reproduce the narration in the scene manifest. They belong
+to the media review bundle and can differ from the current learner pages.
+They do not establish that a recording, application or service is released.
+Use the written RCC lessons for current user instructions.
 
-## Recording and publication status
-
-| Material | Current status | What you can use now |
-|---|---|---|
-| Four new short lessons | Review candidates; voice, captions and content require listening and viewing approval | Written lessons and complete transcripts below |
-| Existing Classes 1–17 | Seventeen baseline recordings prepared; the previous media destination needs replacement and verification | Written class pages, exercises and captions |
-| Class 15 storage video | Narration changed after the earlier recording; rerender required | Current written storage lesson |
-| Class 18 coding agents | Written and illustrated lesson available; no released class recording | The complete written lesson and exercise |
-
-The published site keeps video players disabled until the media location is
-verified. A silent visual preview, if provided, is labelled as silent. A
-candidate with a new synthetic narrator is labelled for voice review. Neither
-label represents acceptance against the established narration baseline.
-
-The existing baseline uses the British English Daniel voice, pronunciation
-editing, noise-band cleanup, de-essing, compression and loudness processing.
-New recordings must retain clear speech, readable commands, accurate captions
-and the same scientific teaching outcomes. Technical measurements support a
-listening review; they do not replace one.
-
-Start with the [short written lessons](current-workspace.md), the
-[client setup guide](../getting-started/client-setup.md), or the
-[remote classes and tutorials](remote-classes.md). The
-[eighteen-class course](../course/index.md) remains the detailed reference.
+The original narration and media provenance remain unchanged. Review source
+wording, voice, captions and visuals together before publishing a recording.
 
 ## Complete transcripts
 
 """
     for lesson in manifest["lessons"]:
         text += f"### {lesson['title']}\n\n"
+        text += f"Narration source: `{lesson['script']}`\n\n"
         for scene in lesson["scenes"]:
             text += f"**{scene['number']}. {scene['title']}**\n\n{scene['narration']}\n\n"
-    (ROOT / "docs/learning/videos.md").write_text(text)
+    output.mkdir(parents=True, exist_ok=True)
+    destination.write_text(text, encoding="utf-8")
+    return destination
 
 
 def caption_files(lesson: dict, durations: list[float], output: Path) -> None:
@@ -376,14 +363,15 @@ def main() -> None:
     parser.add_argument("--visual-preview", action="store_true")
     parser.add_argument("--visual-source", choices=("browser", "illustrated"), default="browser")
     parser.add_argument("--daniel", action="store_true", help="Use the existing macOS Daniel synthesis chain")
-    parser.add_argument("--transcripts-only", action="store_true")
+    parser.add_argument("--transcripts-only", action="store_true",
+                        help="Write narration transcripts under --output, outside the published docs tree")
     parser.add_argument("--lesson", action="append")
     parser.add_argument("--chromium", default=shutil.which("chromium"))
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text())
     validate_scripts(manifest)
     if args.transcripts_only:
-        write_transcripts(manifest)
+        print(write_transcripts(manifest, args.output))
         return
     if sum((bool(args.audio_dir), args.visual_preview, args.daniel)) != 1:
         parser.error("Choose exactly one: --audio-dir, --daniel, or --visual-preview")

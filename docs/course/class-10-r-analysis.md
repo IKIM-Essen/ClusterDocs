@@ -10,27 +10,45 @@
   </video>
 </section>
 
-This class teaches the same RCC pattern for R: use interactive sessions to inspect, visualise, and explain; use Slurm jobs for expensive computation.
+Use **RCC Analysis → Notebook** with a registered R kernel to inspect,
+visualize and explain project data. Move repeated or expensive computation to
+**Workflow**. R code, data and figures remain ordinary project files.
 
-For most users, VS Code with Remote - SSH is the suggested front end for R
-scripts, notebooks, environment files, and Slurm submissions. Install only the
-R extensions you need in the remote window, and keep data, package libraries,
-and generated results out of workspace-wide search and file watching.
+Workflow authors can also use local VS Code over SSH for R scripts and batch
+jobs. Open the code directory and exclude data, package libraries and generated
+results from workspace-wide search and file watching.
 
 ## Learning goals
 
 After this class, you can:
 
-- run R in a controlled Conda environment;
-- use an R kernel in JupyterLab when needed;
+- select a registered R environment in JupyterLab;
+- distinguish notebook environment preparation from command-line Conda use;
 - analyse larger tables with `data.table`, DuckDB, Arrow, and `dplyr` patterns;
 - build figures with `ggplot2`;
 - separate exploratory notebooks from batch analysis;
 - prepare R code that can be rerun by a colleague.
 
-## Recommended R workflow
+## Start an R notebook
 
-Start from the provided example:
+1. Select the project and input files in **Files**.
+2. Open **Analysis → Notebook → Open notebook**, then **Open JupyterLab**.
+3. Open the R notebook and select a compatible registered R kernel.
+4. Run a small calculation, save the notebook and its outputs in the project,
+   then restart the kernel and rerun to check for hidden state.
+5. Stop the session when finished.
+
+The kernel's prepared environment supplies R and its packages. Internet
+`install.packages()` and Bioconductor downloads do not run inside the
+network-isolated notebook. Keep `DESCRIPTION`, package locks and helper scripts
+with the source and use the
+[environment preparation route](../analysis/external-notebooks.md#prepare-a-missing-environment)
+for missing software. An R package does not automatically supply a browser
+widget or a Shiny service.
+
+## Optional: R batch analysis
+
+For command-line work, start from the provided example:
 
 ```bash
 cp -a examples/interactive-workflows/r my-r-analysis
@@ -38,7 +56,9 @@ cd my-r-analysis
 sbatch r.sbatch
 ```
 
-For an interactive R notebook, use the Jupyter example from Class 9. The environment already includes an R kernel.
+For a manually managed interactive R notebook, use the Jupyter example from
+[Class 9](class-09-python-notebooks.md) with its declared R environment. This
+advanced route uses a Slurm job and SSH tunnel.
 
 ## Handling larger tables
 
@@ -63,7 +83,12 @@ Good starting points:
 
 ## Reproducibility
 
-For teaching and small examples, the course uses Conda environments because they are easy to reproduce in Slurm jobs. For larger R projects, you may also use `renv`, but do not keep active package libraries with many small files on shared storage while computing. Restore packages into local job storage or use a reviewed container.
+Browser notebooks use registered R kernels prepared from reviewed software
+inputs. The optional batch examples declare a Conda environment. Retain the
+exact environment and package versions with the method. Larger R projects may
+also use `renv` as a dependency record; prepare or restore dependencies through
+the supported route before isolated computation. Keep active libraries with
+many small files on local job storage or in a reviewed container.
 
 ## Copyable example
 
@@ -100,7 +125,11 @@ Run:
 python3 exercises/interactive/validate-interactive-examples.py
 ```
 
-Then submit the R batch job once and verify that the result file was written. The gate is complete when you can explain how the same code could be moved from notebook exploration into the batch script.
+For the browser exercise, open the synthetic R notebook, run it with a
+compatible kernel, save its figure and table, and retrieve them in Files.
+For the command-line exercise, submit the R batch job once and verify its
+result. Explain how the same method becomes a declared, repeatable Workflow
+without changing its scientific choices.
 
 ## Self-check questions
 

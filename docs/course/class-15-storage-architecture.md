@@ -10,10 +10,6 @@
   </video>
 </section>
 
-> **Video note:** this video was recorded before section 2a, *Access boundary:
-> backend S3 is not user S3*, was added. Where they differ, the written page is
-> authoritative until the video is re-rendered.
-
 This optional class explains the RCC data path:
 
 ```text
@@ -90,20 +86,22 @@ Normal RCC project access is the JuiceFS-backed POSIX namespace under
 membership, file ownership, mode bits, directory permissions and JuiceFS
 filesystem metadata.
 
-Direct S3 is a separate, optional RCC project capability. It is **not yet
-released** for users. When RCC grants it to a project, RCC will supply a
-separately scoped S3 identity/policy and credential or temporary session.
+Direct S3 is a separate, optional RCC project capability. When it is granted
+to a project, RCC supplies a separately scoped S3 identity/policy and credential
+or temporary session.
 Project membership or access to `/projects/<project>` does not itself grant
 direct S3 access.
 
-A future OIDC/STS flow may issue direct-S3 credentials, but authentication does
-not make S3 evaluate POSIX permissions. Users must never treat the raw object
+Where the site uses OIDC/STS to issue direct-S3 credentials, authentication
+still does not make S3 evaluate POSIX permissions. Users must never treat the raw object
 namespace backing JuiceFS as an alternate S3 view of the same project files.
 
 ## 3. RCC network topology
 
-Storage and backend servers have connectivity of up to **100 Gb/s**. Typical
-compute clients have **10 Gb/s** links.
+Client links and storage backends have different capacities. The **10 Gb/s**
+and **100 Gb/s** links in the example below illustrate a possible bottleneck;
+they are not a current inventory or a promise for every RCC node. Use the
+[resource guide](../reference/resources.md) for the applicable site information.
 
 ```text
 compute process

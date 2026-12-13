@@ -39,9 +39,12 @@ class ReferenceGuideTests(unittest.TestCase):
     def test_user_group_and_project_model(self):
         text = (REF / "users-groups-projects.md").read_text().lower()
         self.assertIn("every user has exactly one primary group", text)
-        self.assertIn("external user's primary group is `collab`", text)
+        self.assertIn("affiliation assigned during enrollment", text)
+        self.assertIn("external collaborators still need explicit project membership", text)
         self.assertIn("users from different primary groups can exchange data", text)
         self.assertIn("explicit project membership", text)
+        self.assertIn("organizational affiliation and unix groups are different records", text)
+        self.assertIn("setgid alone does not grant group write access", " ".join(text.split()))
 
     def test_storage_docs_keep_posix_and_direct_s3_distinct(self):
         reference = (REF / "storage-transfer.md").read_text()
@@ -53,12 +56,14 @@ class ReferenceGuideTests(unittest.TestCase):
         self.assertIn("does **not** get direct S3", reference)
         self.assertIn("Direct S3 is a separate, optional RCC project capability", course)
         self.assertIn("do not automatically receive S3 credentials", narration)
-        self.assertIn("OIDC", reference)
-        self.assertIn("OIDC", course)
+        # The retained narration is historical media evidence, not the current
+        # entitlement contract. User pages specify the actual scoped capability.
         self.assertIn("OIDC", narration)
         self.assertNotIn("ordinary project access is S3", (reference + course + narration).lower())
-        for text in (reference, course, narration):
-            self.assertIn("not yet released", " ".join(text.lower().split()))
+        self.assertIn("with its own endpoint, authorization policy, and credential", reference)
+        self.assertIn("does not itself grant direct s3 access", " ".join(course.lower().split()))
+        self.assertIn("alternate route around the filesystem permission model", reference)
+        for text in (reference, course):
             self.assertNotIn("OIDC or STS can be used", text)
             self.assertNotIn("OIDC/STS may be the mechanism", text)
 

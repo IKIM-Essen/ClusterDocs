@@ -2,13 +2,6 @@
 
 Choose storage by lifecycle and access pattern, not only by free capacity.
 
-> **Service status:** RCC workers and SSH transfer (`scp`, `sftp`, `rsync`) to
-> the shell host are **ready now**. Existing instrument Samba shares are
-> **in service**; RCC sets up each new share for an approved project and
-> registered device on request. The RCC Files browser portal is **not yet released**.
-> RCC-to-Coscine archive transfer is **not yet released**; references to it are
-> lifecycle planning, not an operational transfer command.
-
 > **Related learning:** [Class 1](../course/class-01-safe-access.md) introduces
 > safe access and transfer, [Class 3](../course/class-03-performance.md) explains local
 > staging, and [Class 13](../course/class-13-biomedical-data-privacy.md) covers
@@ -25,12 +18,14 @@ storage, see [Users, groups, and projects](users-groups-projects.md).
 
 | Purpose | Location or service | Rule |
 |---|---|---|
-| Personal configuration and small source files | home storage | Not a shared project-data area |
-| Durable project input and final results | approved project storage | Shared among approved project members, including members from different primary groups |
-| Material shared only within a user's primary group | approved group storage | Not a substitute for a cross-group project |
+| Personal configuration and small private working files | `/homes/<user>/` | Keep bulk research data and durable team results in a project |
+| Bulk research inputs, shared analysis, and durable results | `/projects/<project>/` | Shared among approved project members, including members from different primary groups |
+| Organizational documents and small shared group resources | An approved area under `/groups/<group>/` | Access follows the area's group permissions; research datasets belong in a project |
 | High-I/O intermediates during a job | job-local scratch | Not backed up; copy required results back |
 | Reusable software environment | approved local Conda path or immutable container | Do not run metadata-heavy environments from shared storage |
-| Browser upload and download | RCC Files (**not yet released**) | Until it is released, use `scp`, `sftp`, or `rsync` to the shell host |
+| Browser project upload and download | RCC Files | Check the selected project and verify completed transfers |
+| Finder access to Home and Groups | RCC Remote Files | Enrolled Mac and separate SMB credential; ordinary project storage is not published here |
+| Retained dataset | Approved archive or repository, including the RCC-to-Coscine flow | Requires metadata, verification, acceptance, and a separate RCC retention decision |
 
 ## Research data belongs to a project, not a home directory
 
@@ -52,6 +47,23 @@ archive, follow [Class 17](../course/class-17-data-lifecycle.md).
 Project and group directories may be mounted on demand and may not be globally
 listable. Use the full path supplied for your project rather than probing for
 other names.
+
+## Storage, backup, and archive are separate
+
+Home, Groups, and Projects are working storage with different purposes. A
+mounted folder, synchronized copy, successful upload, or durable project path
+is not by itself proof of a recoverable backup. Check the recovery and
+retention arrangements for the exact data and project with its owner or RCC.
+Job-local scratch is temporary and is not backed up.
+
+[Remote Files and Mac backup](../data/macos-rcc-backup.md) provide separate
+Home/Groups access and an optional encrypted Time Machine destination. That
+Mac backup does not replace project storage or the project's archive plan.
+
+For an archive, preserve a deliberate, documented dataset and verify the
+receiving copy. Keep the RCC source until the archive owner accepts it and a
+separate retention or cleanup decision is recorded. See
+[RCC project to Coscine](../data/rcc-project-to-coscine.md).
 
 ## Stage work inside a Slurm job
 
@@ -77,18 +89,24 @@ survive job completion, reboot, maintenance, or cleanup.
 
 ## Pick a transfer method
 
+- Use [**RCC Files**](../concepts/rcc-files.md) for ordinary interactive project
+  upload and download. Browser users do not need an SSH key.
 - Use `scp`, `sftp`, or `rsync` to a **shell host** (`{{ ssh_target_alias }}`),
   routed through `login.ikim.uk-essen.de` with SSH `ProxyJump`. The jump host
   only forwards the connection; it is never the transfer endpoint and stores no
   files.
-- The browser-based **RCC Files** portal is **not yet released**. Do not use
-  old Files bookmarks until RCC announces the service.
 - For a large tree of small files, create one archive before transfer to reduce
   metadata operations, then verify it with a checksum.
-- Use an approved institutional bulk-transfer service when the SSH route is
-  unsuitable.
+- For large, recurring, or server-to-server transfers, use the approved managed
+  transfer route for the source and destination. Contact RCC when a recurring
+  or unusually large workload needs transfer planning.
+- Instrument Samba shares are configured for an approved project and registered
+  device. Use the supplied share and credentials; see
+  [Instrument-data transfer paths](../data/instrument-data-options.md).
 
-The important endpoint distinction is:
+### SSH transfer examples
+
+For the command-line route, the important endpoint distinction is:
 
 ```text
 workstation -> login.ikim.uk-essen.de -> shellhost -> /homes, /groups, /projects
@@ -125,6 +143,13 @@ If your approved SSH configuration already gives `shellhost` the setting
 shown here first so that it remains clear which machine is the jump host and
 which machine actually accesses the data.
 
+### Transfer an archive with a checksum
+
+For an approved source tree, create the archive and checksum on the source
+system before copying it. Replace the project and user placeholders in these
+examples with your approved values. On macOS, use `shasum -a 256` in place of
+`sha256sum` to create the checksum file.
+
 Example with an archive and checksum:
 
 ```bash
@@ -146,6 +171,19 @@ tar -tzf dataset.tar.gz | sed -n '1,20p'
 Inspect archive paths before extraction. Reject archives containing absolute
 paths or unexpected `..` components.
 
+## Verify every research-data handoff
+
+Record the completed source, file count, total bytes, and per-file or package
+checksums. Compare the received copy with that evidence, inspect representative
+files, and record who accepted the handoff. A command's success or a folder's
+appearance does not establish that the dataset is complete.
+
+If a transfer fails, keep the source and identify partial destination files
+before retrying or resuming. Do not run competing transfers into the same
+location or delete the original to free space before verification. Ask RCC for
+help when repeated failures, an unclear destination, or missing access prevent
+a verified handoff.
+
 ## Unsupported transfer patterns
 
 Do not transfer data directly to `login.ikim.uk-essen.de`, `login1`, or
@@ -166,13 +204,12 @@ an object client or API, and data commonly needs staging to job-local storage.
 Normal RCC project storage remains the JuiceFS-backed POSIX namespace under
 `/projects/<project>`. A project does **not** get direct S3 merely because it
 exists or because its files are ultimately stored on an S3-compatible backend.
-Direct S3 is **not yet released** for users. When it is, a project will get it
-only as an additional capability that RCC explicitly grants, with its own
-endpoint, authorization policy and credential or temporary session.
+Direct S3 is a separate capability that RCC grants explicitly to an eligible
+project, with its own endpoint, authorization policy, and credential or
+temporary session. Use only the access instructions issued for that capability.
 
-A future OIDC/STS flow may issue a short-lived S3 session, but that
-does not cause S3 to enforce the POSIX ownership/mode/directory semantics of the
-JuiceFS namespace. Do not use the raw object namespace beneath JuiceFS as an
+A short-lived S3 session does not make S3 enforce the POSIX
+ownership/mode/directory semantics of the JuiceFS namespace. Do not use the raw object namespace beneath JuiceFS as an
 alternate route around the filesystem permission model.
 
 Never place access keys in shell history, notebooks, Git, or shared

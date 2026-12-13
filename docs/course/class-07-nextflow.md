@@ -1,10 +1,10 @@
 # Class 7: Nextflow on RCC
 
-> **Service status — validating:** RCC is deploying the pinned `rcc-nextflow`
-> launcher and institutional Slurm configuration on its shellhosts. End-to-end
-> acceptance (Slurm, shared work directory, scratch, Apptainer, and `-resume`)
-> is not yet complete; treat runs as a pilot. Ordinary workers execute the submitted
-> tasks and do not host workflow controllers.
+Run a registered Nextflow workflow through
+[RCC Analysis](../analysis/rcc-analysis.md) to choose inputs and scientific
+settings in the browser. This class is the command-line route for workflow
+authors and advanced users. Use the managed `rcc-nextflow` launcher; ordinary
+workers execute the submitted tasks and do not host workflow controllers.
 
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 7 min video</p>
@@ -480,7 +480,7 @@ support request.
 
 ## 12. Decision checklist
 
-After the service is released and before a large run, confirm:
+Before a large command-line run, confirm:
 
 - one active Nextflow controller is running on an RCC shellhost
   inside `tmux`;
@@ -498,10 +498,10 @@ After the service is released and before a large run, confirm:
 
 ## Completion gate
 
-Before release, you have completed the preparation gate when you can explain:
+You have completed the class when you can explain:
 
-1. why the controller runs on an RCC shellhost, never an SSH
-   gateway or worker allocation;
+1. why the controller runs on an RCC shellhost or allocation-backed
+   interactive session, never an SSH gateway or ordinary compute job;
 2. why every scientific task goes through Slurm;
 3. why `NXF_WORK` stays on persistent shared project storage;
 4. when `/local` task scratch helps and how outputs return;
@@ -509,8 +509,9 @@ Before release, you have completed the preparation gate when you can explain:
 6. which revisions, parameters, reports, image digests, checksums, and Slurm
    IDs form retained provenance.
 
-After RCC releases `rcc-nextflow`, run the bounded synthetic example and verify
-that `-resume` reuses completed work.
+Run the bounded synthetic example and verify that `-resume` reuses completed
+work. Keep the work/cache state, pinned software, input identities and run
+records needed to make that reuse valid.
 
 ## Take-home rule
 

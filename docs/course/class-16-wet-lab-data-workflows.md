@@ -1,11 +1,5 @@
 # Class 16: from instrument to analysis for wet-lab teams
 
-> **Service status:** existing instrument Samba shares are **in service**; RCC
-> sets up each new share for an approved project and registered device on
-> request. Ardia-to-RCC integration and RCC-to-Coscine
-> transfer are **not yet released**; references to them describe the intended
-> future workflows.
-
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 5 min video</p>
   <h2>Watch the class first</h2>
@@ -37,12 +31,11 @@ The everyday model is:
 1. every operator uses an individual account and has one primary group;
 2. the approved project brings together everyone who may use the data, even
    when they work in different primary groups;
-3. a registered Lab-network instrument can deliver a completed run to that
-   project's ready Samba share, while the future Ardia route will use its
-   supported integration or export path;
-4. analysis runs through Slurm and durable results return to the project; and
-5. a reviewed final set may later be archived in Coscine through the planned
-   service.
+3. a registered Lab-network instrument delivers a completed run through its
+   configured project share or supported acquisition/export integration;
+4. the team opens the verified data in Files and uses Analysis Notebook or
+   Workflow, with durable results saved in the project; and
+5. a reviewed final set is archived through the approved Coscine route.
 
 Samba is simply the technology behind a Windows-style network folder. RCC
 provides the project-specific connection details; instrument operators should
@@ -133,9 +126,9 @@ plan experiment
 
 At every transition, somebody must know who owns the next step.
 
-This is the target lifecycle for data using the planned RCC-to-Coscine archive
-service. Coscine eligibility and the transfer route must still be confirmed for
-the specific project before real data moves.
+Follow [the RCC-to-Coscine archive procedure](../data/rcc-project-to-coscine.md)
+for eligible retained data. The project still needs an approved destination,
+access model and retention decision before a transfer.
 
 ### The RCC landing point is a project, not a home directory
 
@@ -272,10 +265,7 @@ Decide before the run:
 For long-running acquisition, use a facility-approved incremental ingestion
 process rather than repeated drag-and-drop copies.
 
-## 8. Mass spectrometry and future Ardia integration
-
-> **Not yet released:** RCC does not yet provide the Ardia integration described
-> here. This section is for planning a vendor-supported data flow.
+## 8. Mass spectrometry and Ardia handoff
 
 Ardia is part of the instrument and data-management environment, not merely a
 folder tree.
@@ -288,9 +278,10 @@ Before export, determine:
 - which processing method and software version created derived results;
 - whether files must remain together.
 
-Possible RCC handoffs include supported vendor-native exports, mzML or another
-facility-approved open format, result tables, spectral libraries, QC reports,
-and manifests.
+Use the facility-configured integration or supported export route. Its handoff
+may include vendor-native exports, mzML or another facility-approved open
+format, result tables, spectral libraries, QC reports and manifests. Retain the
+set required by the method, with its source and processing versions.
 
 Do not copy an internal Ardia database or application directory as if it were a
 normal project folder. Use an Ardia-supported export or integration path.
@@ -338,7 +329,20 @@ RCC is not automatically appropriate for live instrument control, diagnostic
 workflows, unsupported vendor databases, or data with primary identifying
 fields.
 
-## 11. A safe handoff package
+## 11. Open verified data in Analysis
+
+After transfer verification, open **Files** and select the receiving project.
+Keep the sample sheet, instrument metadata and raw/authoritative data together.
+Use **Analysis → Notebook** to inspect a small subset, or **Analysis → Workflow**
+to select the prepared method and its scientific parameters. Results return to
+a separate project run folder and can be reopened in Files.
+
+For sequencing studies, the [seqdata walkthrough](../analysis/seqdata.md)
+connects wastewater/freshwater measurements with isolate evidence. Preserve
+biological samples, sequencing runs and clinical episodes as distinct records;
+ordinary sample labels do not establish clinical status or project permission.
+
+## 12. A safe handoff package
 
 ```text
 RUN/
@@ -356,10 +360,10 @@ creation time.
 Generate checksums only after acquisition is complete:
 
 ```bash
-find RUN -type f -print0 | sort -z | xargs -0 sha256sum -- > RUN/CHECKSUMS.sha256
+(cd RUN && find . -type f ! -path ./CHECKSUMS.sha256 -print0 | sort -z | xargs -0 sha256sum -- > CHECKSUMS.sha256)
 ```
 
-## 12. Verification
+## 13. Verification
 
 Verify that:
 
@@ -374,7 +378,7 @@ Verify that:
 
 Only then should deletion be considered under the facility retention policy.
 
-## 13. Windows and macOS
+## 14. Windows and macOS
 
 Start with a browser portal, approved SFTP client, facility-managed ingestion,
 or automated server-to-server transfer.
@@ -390,7 +394,7 @@ Do not copy their server names or port numbers. After RCC has supplied and
 tested the connection settings to use now, use SSHFS only for small files and
 occasional editing—not bulk instrument transfer or computation.
 
-## 14. Practical exercise
+## 15. Practical exercise
 
 Using synthetic or non-sensitive data:
 
@@ -401,7 +405,8 @@ Using synthetic or non-sensitive data:
 5. transfer to an approved test destination;
 6. verify the copy;
 7. classify raw, derived, temporary, and durable files;
-8. describe the next analysis step.
+8. select the corresponding Notebook or Workflow route in Analysis and
+   identify where its durable results belong.
 
 ## Take-home rule
 
@@ -413,4 +418,4 @@ Using synthetic or non-sensitive data:
 
 Using synthetic or non-sensitive data, produce a handoff plan that identifies
 the authoritative source, approved destination, transfer method, verification
-evidence, retention owner, and next Slurm or service-based analysis step.
+evidence, retention owner and next Analysis Notebook or Workflow step.

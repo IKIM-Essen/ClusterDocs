@@ -94,3 +94,14 @@ summary { color:var(--ink); }
   html { scroll-behavior:auto; }
   * { transition:none!important; }
 }
+
+@media (prefers-color-scheme:dark) {
+  :root[data-rcc-color-scheme="system"] { --surface-sunken:#20242a; --focus-ring:rgba(143,180,236,.3); }
+  :root[data-rcc-color-scheme="system"] .setup-card:hover { background:var(--surface-sunken); }
+}
+@media (max-width:760px) {
+  .topbar-inner { flex-wrap:wrap; }
+  .topbar-actions { flex:1 1 100%; flex-wrap:wrap; gap:.65rem; }
+  .topbar-actions .site-search { flex:1 1 100%; width:100%; }
+  .topbar-actions .brand-logo { display:none; }
+}

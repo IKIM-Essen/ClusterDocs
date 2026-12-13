@@ -1,18 +1,18 @@
 # Set up your research clients
 
-Use one site profile to fill in sensible application defaults on macOS or
-Windows. Preview the changes first, apply the selected clients, and retain the
-transaction identifier for status or rollback. Existing personal settings
-take precedence.
+Use your site's client profile to set up VS Code, Positron, T3 and RStudio on
+macOS or Windows. Preview the changes, apply them to the clients you use, and
+keep the transaction identifier so you can inspect or undo the change.
+Existing personal settings take precedence.
 
-> **Review preview, 13 December 2026:** this guide accompanies the new
-> client-defaults component. Native macOS and Windows acceptance is still
-> required. Ask your site for its reviewed export; the presence of a profile
-> does not mean every service mentioned by that site is available.
+For coding assistance, continue with
+[Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) after configuring
+your preferences. That guide covers OpenCode, the T3 connection and choosing
+where a model processes your request.
 
 ## 1. Obtain the tool and your site profile
 
-Use the reviewed client defaults tool bundle supplied by your site. It contains
+Use the client defaults tool bundle supplied by your site. It contains
 `rcc-client-setup.py`, its required sibling module `rcc_client_defaults.py`,
 and the optional `Setup-Clients.command` and
 `Setup-Clients.ps1` launchers. Python 3.10 or later is required. Install your chosen
@@ -24,11 +24,11 @@ Ask for the **exported client-defaults profile**, usually named
 It contains application preferences, a site identifier and revision, and
 documentation links. Keep the profile next to the tool for these examples.
 
-| Site | Configuration owner | What to use |
-|---|---|---|
-| Essen | `rcc-site-essen` | The reviewed Essen export supplied by the site |
-| Munich | `rcc-site-munich` | The prepared Munich export when the local team has reviewed it |
-| Another institution | Its own site repository | An export using the same client-defaults schema |
+| Site | What to use |
+|---|---|
+| Essen | The Essen client profile supplied through the local support route |
+| Munich | The Munich client profile supplied through the local support route |
+| Another institution | Its local export using the same client-defaults schema |
 
 The setup tool operates on the exported profile. Researchers do not need a
 copy of a private site repository. Profiles and setup bundles must be free of
@@ -52,8 +52,8 @@ The output is a JSON plan. Check the site identifier, profile revision, client
 selection, destination files and proposed changes. A preview is read-only.
 Keep the `plan_sha256` value if you want apply to verify that it is still the
 exact plan you reviewed.
-Reviewing a plan does not install applications or verify access to a model or
-cluster service.
+Application installation, SSH access and model connections have their own
+setup steps.
 
 To select only the clients you use, repeat `--client`:
 
@@ -64,7 +64,7 @@ python3 rcc-client-setup.py preview --profile client-defaults.json \
 
 For a help desk preparing both platforms, `preview --platform macos` or
 `preview --platform windows` shows that platform's plan. Apply operates on the
-computer's actual platform; a Windows preview is not a native Windows test.
+computer's actual platform.
 
 ## 3. Apply and keep the receipt
 
@@ -84,7 +84,7 @@ py -3 .\rcc-client-setup.py apply --profile .\client-defaults.json `
 ```
 
 The supplied launchers accept the same arguments. From their directory, use
-`./Setup-Clients.command preview --profile client-defaults.json` on a Mac or
+`bash Setup-Clients.command preview --profile client-defaults.json` on a Mac or
 `.\Setup-Clients.ps1 preview --profile .\client-defaults.json` in PowerShell.
 Follow institutional execution policy if PowerShell blocks a script; do not
 disable that policy merely to run the launcher.
@@ -96,15 +96,15 @@ refuses, preview again and review the new plan before applying.
 
 The tool fills missing preference keys, keeps existing values and preserves
 comments in VS Code and Positron JSONC files. It writes a private backup and
-receipt for changed files. Running the same plan again should not repeatedly
-change the files.
+receipt for changed files. Applying the same completed setup again makes no
+further change.
 Receipts are stored under `~/.rcc/client-defaults/transactions/` in your user
 directory.
 
 Copy the transaction identifier reported by apply. Reopen each application and
-check its own settings page before starting work. Settings written to disk
-still need native application acceptance; an application may normalize its
-preferences on exit.
+check its settings page before starting work. Keep backups private: they can
+contain personal settings from before the change and do not belong in support
+tickets.
 
 ## What each client receives
 
@@ -112,24 +112,32 @@ preferences on exit.
 |---|---|---|
 | VS Code | Shared editor preferences from the site profile | User Settings, then the separate approved Remote SSH connection |
 | Positron | Shared editor and research preferences from the site profile | User Settings and your selected Python or R interpreter |
-| T3 | Supported application preferences, including approval-required runtime mode when the profile supplies it | Runtime preference and the provider you intend to use |
+| T3 | Approval-required runtime mode when that preference is absent | Choose **Supervised** for the thread and check its provider and background text-generation model |
 | RStudio | Reproducibility preferences such as not saving or restoring the workspace automatically | Global Options and a clean project session |
-| OpenCode and other connection clients | The existing site connection route | Follow the site's client-specific connection guide |
+| OpenCode | A recommendation to use its separate setup route | Follow [the OpenCode and T3 guide](../analysis/local-and-rcc-ai.md) |
 
 Only clients listed in the profile are selected by default. The profile does
 not install missing extensions, language runtimes or applications. SSH access,
 server trust and model-provider configuration follow their own site setup.
-This first version targets each editor's default user profile. Named or
+The setup targets each editor's default user profile. Named or
 portable editor profiles need their own client-specific setup.
+
+Search and file-watcher exclusions make large projects easier to navigate.
+They do not restrict what an application or coding agent is authorized to read.
 
 ### Local and remote models
 
-T3 application defaults and model selection are separate steps. Check the
-provider, model identifier and request destination in the client before using
-research material. A local Ollama endpoint and an RCC-hosted model represent
-different places where a request is processed. Use the model identifiers and
-connection method supplied by the site; this profile does not select GLM,
-Qwen or another server model automatically.
+Check the provider, exact model identifier and request destination before using
+research material. A local Ollama model processes the request on your computer;
+the shared RCC model processes it in RCC. In either case, the agent's file and
+command tools run where its session runs. Selecting an RCC model in a local
+OpenCode session keeps those tools on your computer.
+
+Use [the model guide](../analysis/local-and-rcc-ai.md) to start with the small
+Mac model, select a larger local model, or explicitly consult the shared RCC
+expert. T3 connects to the running OpenCode server through its **OpenCode**
+provider. The application defaults profile does not choose that provider or
+configure model credentials.
 
 For project data rules, start with
 [Before sharing data with a coding agent](../data/privacy-and-agents.md).

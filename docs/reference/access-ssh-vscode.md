@@ -1,50 +1,42 @@
 # Account access, SSH, and VS Code reference
 
-This guide collects the practical setup details from the earlier ClusterDocs
-site. Complete [Class 1](../course/class-01-safe-access.md) first so that the
-credential and host-verification rules are clear.
+Use this reference when you need command-line access, local VS Code Remote
+SSH, direct Slurm work, or scripted transfers. For a first browser result,
+start with [RCC Expedition Light](../getting-started/index.md): account,
+project, Files, and RCC Analysis. Browser-only work does not require an SSH
+key or this client setup.
 
 For a new workstation, the shorter
 [macOS](../getting-started/macos.md) and
-[Windows 11](../getting-started/windows.md) checklists reach the same safe
-configuration with fewer branches. The
+[Windows 11](../getting-started/windows.md) checklists reach the same SSH
+configuration with fewer branches. [Class 1](../course/class-01-safe-access.md)
+explains credentials and host verification, and the
 [jump-host and shell-host page](../concepts/jump-shell-compute.md) explains why
-the configuration contains two hosts even though users type one destination.
+the configuration contains two hosts even though you type one destination.
 
-> **Recommended for most users:** use **VS Code with Remote - SSH** as your
-> everyday interface for writing code, editing configuration, using Git,
-> reading logs, and preparing analyses. Use `scp`, `sftp`, or `rsync` to the
-> shell host for data movement, and submit computation through Slurm. Opening a remote VS Code
-> window does not create a compute allocation.
+Use **VS Code with Remote - SSH** for writing code, editing configuration,
+using Git, reading logs, and preparing analyses. Keep data transfers on the
+appropriate Files or native transfer route and computation in Slurm. Opening
+a remote VS Code window does not create a compute allocation.
 
 ## Request an RCC account
 
-**The RCC Admin self-service portal is not yet released.** Its browser
-enrollment and self-administration are being re-established in a restricted
-pilot; do not use old RCC Admin bookmarks. Until RCC announces the portal,
-accounts and project memberships are created on request: contact the team in
-the **IKIM Cluster channel on Mattermost** or through your project coordinator,
-and prepare the following for the responsible project coordinator and primary
-approver:
+Follow [Request and activate an RCC account](../getting-started/account-enrollment.md)
+to request your personal account with your institutional email and
+affiliation. Complete the sign-in setup offered by RCC, then use My RCC to
+review your account and project membership. Register a **public** SSH key only
+if you need the command-line route; never upload the private key.
 
-- first and last name;
-- institutional email address;
-- project or working group;
-- sponsor or project lead; and
-- the **public** SSH key, never the private key.
+If enrollment or recovery fails, contact your RCC approver or the team in the
+**IKIM Cluster channel on Mattermost**. Use the same account rather than
+requesting a duplicate, and keep activation codes and credentials out of the
+support message.
 
-The planned self-service flow, once released, is described in
-[Request and activate an RCC account](../getting-started/account-enrollment.md).
-
-Every researcher receives an individual account. Project membership replaces
-shared accounts and shared credentials.
-
-Every user also has exactly one primary group. Internal users are assigned to
-their organizational group; external users are assigned to `collab`. The
-primary group records affiliation, while explicit project memberships grant
-access to the shared spaces where users from different groups exchange data.
-See [Users, groups, and projects](users-groups-projects.md) for the complete
-model.
+Every researcher uses an individual account. Project membership replaces
+shared accounts and shared credentials. Your organizational **primary group**
+records where you belong; it is distinct from the Unix groups shown by `id`.
+Project membership grants the approved collaboration access, including across
+organizations. See [Users, groups, and projects](users-groups-projects.md).
 
 ## Create an SSH key
 
@@ -146,7 +138,7 @@ records merely to make the warning disappear. Close the client, compare the
 configuration and host identity with the current RCC instructions, and contact
 RCC support if they do not match.
 
-## Use VS Code Remote SSH as the main working interface
+## Use VS Code Remote SSH for development
 
 1. Install Visual Studio Code and Microsoft's **Remote - SSH** extension.
 2. Confirm terminal SSH works first.
@@ -265,12 +257,14 @@ tools from reading them.
 
 ### Analysis and notebooks
 
-VS Code is still the suggested front end for most Python and R users: edit the
-analysis, environment file, batch script, and notebook there. The execution
-rule does not change. Long or data-intensive Python and R programs run through
-Slurm. A Jupyter kernel also runs inside a bounded Slurm allocation and is
-reached through the documented loopback tunnel; do not let a notebook or an
-interactive editor kernel run sustained work on the submission host.
+Use [RCC Analysis](../analysis/rcc-analysis.md) for ordinary browser notebooks.
+It manages the scheduled session and browser connection. Use VS Code when you
+need its editor, debugger, Git tools, or workflow development features.
+
+Long or data-intensive Python and R programs run through Slurm. A Jupyter
+kernel also needs a bounded Slurm allocation. If you choose the advanced
+manual notebook route, use the documented loopback tunnel; do not let a
+notebook or interactive editor kernel run sustained work on the shell host.
 
 For debugging, reproduce the issue with a tiny input in a short allocation.
 Do not attach a debugger to another user's process or expose a debug port on a
@@ -284,8 +278,12 @@ not depend on a laptop connection remaining open.
 
 ## Mount a small remote folder
 
-Use `scp`, `sftp`, or `rsync` to the shell host for transfers; the browser
-RCC Files portal is not yet released. SSHFS is appropriate only for light interactive use such as editing a
+Use [RCC Files](../concepts/rcc-files.md) for ordinary browser project
+transfers, or `scp`, `sftp`, and `rsync` to the shell host for the command-line
+route. [Remote Files](../data/macos-rcc-backup.md) provides native Home and
+Groups access for an enrolled Mac; it does not publish ordinary project data.
+
+SSHFS is an advanced option for light interactive access such as editing a
 small document. It is not a bulk-transfer or analysis filesystem.
 
 After installing a maintained SSHFS implementation for your operating system,

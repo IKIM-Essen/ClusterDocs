@@ -1,40 +1,50 @@
 from pathlib import Path
-import os
-import subprocess
-import tempfile
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / "examples" / "account-setup"
+GUIDE = ROOT / "docs" / "reference" / "account-starter-setups.md"
 
 
 class AccountSetupTests(unittest.TestCase):
-    def test_shell_files_parse(self):
-        for path in KIT.rglob("*.sh"):
-            subprocess.run(["bash", "-n", str(path)], check=True)
+    def test_optional_patterns_do_not_reintroduce_the_removed_installer(self):
+        text = " ".join(GUIDE.read_text().split())
+        self.assertIn("configuration patterns, not an installer", text)
+        self.assertIn("Browser-only Files and Analysis work does not require them", text)
+        for obsolete in ("examples/account-setup", "install.sh", "rcc-conda-init"):
+            self.assertNotIn(obsolete, text)
 
-    def test_default_is_a_non_mutating_dry_run(self):
-        with tempfile.TemporaryDirectory() as home:
-            environment = os.environ.copy()
-            environment["HOME"] = home
-            environment.pop("XDG_CONFIG_HOME", None)
-            result = subprocess.run(
-                ["bash", str(KIT / "install.sh")],
-                check=True,
-                capture_output=True,
-                text=True,
-                env=environment,
-            )
-            self.assertIn("DRY-RUN", result.stdout)
-            self.assertFalse((Path(home) / ".config").exists())
+    def test_startup_changes_are_reviewed_and_preserve_project_permissions(self):
+        text = " ".join(GUIDE.read_text().split())
+        self.assertIn("Test one change in one interactive shell first", text)
+        self.assertIn("preserve any existing configuration", text)
+        self.assertIn("without an explicit review", text)
+        self.assertIn("Do not install a global `umask` override", text)
+        self.assertIn("project's intended sharing", text)
 
-    def test_examples_keep_safe_boundaries(self):
-        text = "\n".join(path.read_text() for path in KIT.rglob("*") if path.is_file())
+    def test_guidance_keeps_scheduled_private_development_boundaries(self):
+        text = " ".join(GUIDE.read_text().split())
+        for phrase in (
+            "through Slurm",
+            "CPU, memory, and time limits",
+            "127.0.0.1",
+            "A development tunnel is not a published service",
+            "governed publication route",
+            "environment declaration or lock file",
+        ):
+            self.assertIn(phrase, text)
         self.assertNotIn("0.0.0.0", text)
         self.assertNotIn("curl | bash", text)
-        self.assertIn("127.0.0.1", text)
-        self.assertIn("#SBATCH", text)
-        self.assertNotIn(">> $HOME/.bashrc", text)
+
+    def test_patterns_link_to_existing_setup_and_software_guides(self):
+        targets = re.findall(r"\[[^\]]+\]\(([^)#]+\.md)(?:#[^)]*)?\)", GUIDE.read_text())
+        self.assertTrue(targets)
+        for target in targets:
+            with self.subTest(target=target):
+                self.assertTrue((GUIDE.parent / target).is_file())
+        self.assertIn("software-workflows.md", targets)
+        self.assertIn("../course/class-11-shiny.md", targets)
+        self.assertIn("access-ssh-vscode.md", targets)
 
 
 if __name__ == "__main__":

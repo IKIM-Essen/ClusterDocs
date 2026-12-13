@@ -1,5 +1,8 @@
+import ast
 import unittest
 from pathlib import Path
+
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,8 +41,16 @@ class LegacyContentMigrationTests(unittest.TestCase):
         macos = (ROOT / "docs/data/legacy-storage-macos.md").read_text().lower()
         vscode = (ROOT / "docs/reference/access-ssh-vscode.md").read_text().lower()
         jupyter = (ROOT / "docs/course/class-09-python-notebooks.md").read_text().lower()
-        self.assertIn("setting up access now? skip this page", windows)
-        self.assertIn("setting up access now? skip this page", macos)
+        for page in (windows, macos):
+            self.assertIn("optional historical reference", page)
+            self.assertIn("do not copy values from these screenshots", page)
+            self.assertIn("do not copy the rest of an old setup", page)
+            self.assertIn("(../concepts/rcc-files.md)", page)
+            self.assertIn("(../reference/storage-transfer.md)", page)
+            self.assertIn("(instrument-data-options.md)", page)
+        self.assertIn("(../getting-started/windows.md)", windows)
+        self.assertIn("(../getting-started/macos.md)", macos)
+        self.assertIn("(macos-rcc-backup.md)", macos)
         self.assertIn("do not copy target names", vscode)
         self.assertIn("do not reuse those values", jupyter)
 
@@ -75,21 +86,41 @@ class LegacyContentMigrationTests(unittest.TestCase):
             self.assertIn(phrase, audit)
 
     def test_overall_tldr_covers_core_boundaries_and_navigation(self):
-        page = (ROOT / "docs/tldr.md").read_text().lower()
+        page = " ".join((ROOT / "docs/tldr.md").read_text().lower().split())
         for phrase in [
-            "clusterdocs ng tl;dr",
-            "ten rules that prevent most problems",
-            "approved project",
-            "job-local storage",
-            "biomedical-data boundary",
-            "lab network",
-            "verified coscine archive",
+            "project membership",
+            "job-local temporary storage",
+            "collect required results before the job ends",
+            "keep substantial computation off the login and shell hosts",
+            "keep direct identifiers and re-identification keys outside rcc",
+            "lab network provides specific service paths",
+            "checksums and verified transfer",
+            "archive acceptance and rcc cleanup are separate decisions",
         ]:
             self.assertIn(phrase, page)
-        mkdocs = (ROOT / "mkdocs.yml").read_text()
-        builder = (ROOT / "tools/build_site.py").read_text()
-        self.assertIn("ClusterDocs NG TL;DR: tldr.md", mkdocs)
-        self.assertIn("'ClusterDocs NG TL;DR','tldr.md'", builder)
+        self.assertIn("(security/rcc-biomedical-data-admission.md)", page)
+        self.assertIn("(reference/storage-transfer.md)", page)
+        self.assertIn("(data/rcc-project-to-coscine.md)", page)
+
+        def nav_paths(entries):
+            for entry in entries:
+                for value in entry.values():
+                    if isinstance(value, list):
+                        yield from nav_paths(value)
+                    else:
+                        yield value
+
+        mkdocs = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
+        self.assertEqual(1, list(nav_paths(mkdocs["nav"])).count("tldr.md"))
+        builder = ast.parse((ROOT / "tools/build_site.py").read_text())
+        nav = next(
+            ast.literal_eval(node.value)
+            for node in builder.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "NAV"
+                    for target in node.targets)
+        )
+        self.assertEqual(1, [path for _, _, path in nav].count("tldr.md"))
 
 
 if __name__ == "__main__":

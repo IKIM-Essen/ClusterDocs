@@ -1,8 +1,9 @@
 # Class 18: use a coding agent without sharing your real data
 
 You have data in RCC and want a **coding agent**—an AI tool that writes, tests,
-and revises code—to build the analysis. This class shows the simplest safe
-pattern for an **off-site coding agent**.
+and revises code—to build the analysis. This class shows how to give an
+**off-site coding agent** an invented example, review its code and run the real
+analysis inside RCC.
 
 > **RCC rule:** never make real or pseudonymised RCC research data available to
 > an off-site coding agent. Health and genetic data are specially protected
@@ -10,64 +11,42 @@ pattern for an **off-site coding agent**.
 > generic claim that a tool is “approved” is not authorization to disclose RCC
 > data. This class uses fully invented data only.
 
-> **Five-minute video proposed:** the matching narration and six-scene plan are
-> prepared for review. The written walkthrough below is complete and usable
-> now; no video is being presented as released yet.
-
 <figure>
   <img src="../assets/course/class18-coding-agent-flow.png" alt="A protected RCC environment sends an invented example to an external coding workspace; only code returns, and the real analysis remains inside RCC">
   <figcaption>The coding agent sees invented example data. The returned code is reviewed and runs against the real data only inside RCC.</figcaption>
 </figure>
 
-## The proposed fast path
+## Choose your coding route
 
-This should take three choices, not a privacy project:
+For real project data, use an authorized coding session inside
+[RCC Analysis](../analysis/rcc-analysis.md). Its model, tools and processing
+purpose must be covered by the project's rules.
 
-1. choose a file in your RCC project;
-2. describe the table, plot, or report you want; and
-3. click **Make coding example**.
+For public code or a fully invented example, you can use the
+[local OpenCode and T3 setup](../analysis/local-and-rcc-ai.md) or an off-site
+coding service. Check the selected model destination before attaching the
+example. Keep the real data in RCC throughout this exercise.
 
-RCC creates a ready-to-upload ZIP containing invented example data, the
-question, the expected output, and a bounded prompt. For ordinary tabular data,
-there is no form and no case-by-case approval.
+The coding agent needs enough structure to write general code: column types,
+the intended calculation and edge cases. It does not need the real people,
+measurements or filenames.
 
-If the format contains free text, images, genomic records, exact dates, or
-another pattern the generator cannot handle safely, it offers **Use inside
-RCC**. The user can continue with an approved RCC/local coding agent without
-exporting the data. Only unusual cases should need support.
+## 1. Make a small coding example
 
-## The whole idea in one picture
+Start with the [example files](../classes/examples/coding-agent-sample/README.md)
+and adapt the question to your task. Save the files in a separate
+`CODING_AGENT_REQUEST` folder:
 
-```text
-choose file + describe result + Make coding example
-        |
-        +--> RCC makes a tiny example with invented values
-                    |
-                    +--> off-site coding agent writes general code
-                                      |
-                                      +--> code returns to RCC
-                                                   |
-                                                   +--> real analysis runs in RCC
-```
+| File | Contents |
+|---|---|
+| `QUESTION.md` | The table, plot or report you want |
+| `example.csv` | A few fully invented rows with safe column names and data types |
+| `EXPECTED_OUTPUT.md` | What a correct result should contain |
+| `PROMPT.txt` | The bounded request used for the coding agent |
 
-The coding agent needs to see the **shape of the problem**, not the real people or
-measurements.
-
-## 1. What the button creates
-
-The user should not have to assemble the bundle manually. **Make coding example**
-creates:
-
-```text
-CODING_AGENT_REQUEST/
-├── QUESTION.md
-├── example.csv
-└── EXPECTED_OUTPUT.md
-```
-
-The downloadable [example bundle](../classes/examples/coding-agent-sample/README.md)
-shows what the proposed service produces. Until the service exists, the same
-small bundle can be created manually without copying any real row.
+Create the example without copying any real row. If free text, genomic
+records, images or another complex format cannot be represented without
+revealing protected detail, continue inside RCC instead.
 
 ### QUESTION.md
 
@@ -110,9 +89,9 @@ These shortcuts are not a safe export:
 - pasting the first ten real rows and asking the coding agent to ignore them.
 
 Such data may still describe identifiable people. Pseudonymised data that can
-be linked back to a person remains personal data. **Make coding example** avoids
-these shortcuts. If it cannot safely create a fixture, choose **Use inside RCC**
-and continue without exporting the data.
+be linked back to a person remains personal data. Build the fixture from
+invented values, or continue in the authorized RCC session when a safe example
+does not fit the task.
 
 ## 3. Give the off-site coding agent a bounded request
 
@@ -170,15 +149,14 @@ instead.
 
 You have completed the course when:
 
-- you shared only the bundle created by **Make coding example**;
+- you shared only the question, prompt and fully invented example files;
 - the returned code passed on that example inside RCC; and
 - the real data and real analysis outputs stayed inside RCC.
-
-RCC performs the detailed fixture checks automatically. The user sees a clear
-green result or the **Use inside RCC** alternative, not a long approval form.
 
 This workflow helps with writing code. It is not a claim that a dataset has
 been legally anonymised, and it does not replace project-specific approval.
 
-For the legal and operational boundary, read [off-site coding agents must not
-receive RCC research data](../concepts/how-rcc-works.md).
+For the legal and operational boundary, read
+[Before sharing data with a coding agent](../data/privacy-and-agents.md).
+For explicit RCC expert advice and the difference between model and tool
+locations, continue with [Coding agents and MCP](../concepts/agents-and-mcp.md).

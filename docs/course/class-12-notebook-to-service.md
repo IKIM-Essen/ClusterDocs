@@ -1,9 +1,5 @@
 # Class 12: From notebooks to governed project services
 
-> **Service status:** RCC workers and Slurm workflows are **ready now**.
-> Project vhosts are **not yet released**; this class prepares an architecture
-> and review package for the future service.
-
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 2 min video</p>
   <h2>Watch the class first</h2>
@@ -34,12 +30,17 @@ After this class, you can:
 
 | Need | Best pattern |
 |---|---|
-| Explore data and make notes | Notebook in a Slurm allocation |
-| Repeat an analysis reliably | Slurm batch job or Snakemake workflow |
-| Let a small team adjust parameters interactively | For now, a bounded tunnelled development session; later, an app behind the vhost gateway |
-| Publish static instructions or reports | Future static information vhost — not yet released |
-| Provide a dashboard against approved data | Future active read-only vhost — not yet released |
-| Process large uploads | Future upload vhost plus a ready RCC-worker/Slurm workflow |
+| Explore data and make notes | **Analysis → Notebook** |
+| Repeat an analysis reliably | **Analysis → Workflow**, or an authored Snakemake/Nextflow workflow |
+| Let a small team adjust parameters interactively | A reviewed application behind the project-vhost gateway |
+| Share static instructions or reports | An approved result-sharing or publication route; the `/apps/` service does not host static directories |
+| Provide a dashboard against approved data | An active read-only vhost with curated inputs |
+| Process large uploads | An upload-capable vhost plus a reviewed Slurm workflow |
+
+A notebook method often needs only a repeatable workflow. Use
+[notebook-to-workflow preparation](../analysis/external-notebooks.md#turn-a-notebook-into-a-workflow)
+when the team needs reliable reruns. Choose a service when users need a
+maintained interface, with an owner, access rules and a support lifecycle.
 
 ## Service boundary
 
@@ -53,13 +54,15 @@ A good pattern is:
 4. The app displays completed results.
 5. Logs and receipts keep the action attributable to a named user.
 
-## Preparing for future vhost review
+## Prepare the project-vhost request
 
 Before asking for a vhost, prepare:
 
 - project name and project lead;
 - who may access the application;
-- whether it is static, read-only, standard, or upload-capable;
+- whether it is read-only, uses forms/writes, or accepts uploads;
+- its browser interaction requirements and whether the shared-origin sandbox
+  fits them;
 - the deployment source and version;
 - data sources and whether they contain sensitive content;
 - resource expectations;
@@ -69,7 +72,8 @@ Before asking for a vhost, prepare:
 
 Use the vhost request checklist from Class 8 and add one architectural sentence:
 
-> Heavy computation for this service will run through Slurm, while the web app only handles authentication, parameter collection, status display, and curated result access.
+> Heavy computation runs through Slurm. The web app only handles authentication,
+> parameter collection, status display and curated result access.
 
 If that sentence is false, redesign the application before requesting a vhost.
 

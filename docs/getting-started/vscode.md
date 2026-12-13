@@ -1,8 +1,8 @@
 # Use VS Code with RCC
 
-VS Code with Microsoft's **Remote - SSH** extension is the recommended
-day-to-day interface for most RCC users. It gives you an editor, terminal, Git
-tools, and a small remote file view in one window.
+VS Code with Microsoft's **Remote - SSH** extension gives you an editor,
+terminal, Git tools and a remote file view in one window. Use it when you want
+to work directly with the code in an RCC project.
 
 VS Code is the interface. It does not create a compute allocation. Use it to
 prepare and inspect work on the shell host; submit computation through Slurm.
@@ -27,6 +27,12 @@ host. The editor cannot repair an incorrect SSH setup.
 3. Install Microsoft's **Remote - SSH** extension.
 4. Do not install a large extension collection at first. Add only what the
    project needs after reviewing its publisher and permissions.
+
+Apply the [client defaults](client-setup.md) for your site to fill missing
+editor preferences while preserving personal settings. The profile includes
+search and file-watcher defaults and recommends downloading the Remote SSH
+server through your local computer when the extension connects. Reopen VS
+Code after applying it.
 
 On a managed workstation, use the institution's approved software route when
 one is provided. Do not disable Gatekeeper, SmartScreen, antivirus, or other
@@ -89,6 +95,10 @@ Adjust this list to the repository. Do not exclude workflow definitions,
 configuration, tests, logs needed for diagnosis, or other source that the team
 expects to review.
 
+These exclusions reduce background work. They are not access controls and do
+not prevent a coding extension from reading a file it is otherwise allowed to
+access.
+
 ## 5. Use the integrated terminal correctly
 
 Good shell-host activities in the VS Code terminal include:
@@ -136,6 +146,19 @@ Use the [script-to-workflow guide](../paths/from-shell-scripts.md) when the
 starting point is shell history or a command collection. Keep large inputs,
 outputs, installed Conda environments, container caches, and workflow work
 directories outside Git and outside editor-wide search.
+
+## Coding assistance in a remote window
+
+Check an extension's model provider and request destination before giving it
+project context. A remote VS Code window does not, by itself, place the
+extension's model in RCC. Files, terminal output, diagnostics and notebook
+cells can all become model context when a client sends them.
+
+Use the authorized RCC project route for protected data. For local public-code
+work, the [OpenCode and T3 guide](../analysis/local-and-rcc-ai.md) covers a small
+local model and explicit RCC expert advice. Read
+[the data boundary](../data/privacy-and-agents.md) before adding another
+provider to your editor.
 
 ## Common failures
 

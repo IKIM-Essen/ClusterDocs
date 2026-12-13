@@ -15,6 +15,19 @@
   </video>
 </section>
 
+## Start from a browser workflow
+
+For a prepared method, use **Files → Analysis → Workflow**: select the project
+inputs, review the workflow revision and scientific settings, run the analysis,
+and open its results in Files. [RCC Analysis](../analysis/rcc-analysis.md)
+records the run and provides the ordinary route for the team.
+
+This class develops the underlying method and reproducibility record. Use
+**Add a workflow** for a published pipeline, commands or notebook, and retain
+the reviewable source. An interactive notebook can use a
+[registered scientific environment](../analysis/external-notebooks.md) before
+its method is made repeatable.
+
 ## Learning objectives
 
 You will create a project that separates raw data, workflow definitions,
@@ -38,17 +51,17 @@ project/
 
 Git should contain workflow logic, text configuration and documentation. It should not contain credentials, private keys, patient identifiers, raw research data or large generated outputs.
 
-VS Code with Remote - SSH is the suggested project interface for most users.
-Open this repository directory rather than the project-storage root, review Git
-changes before committing, and exclude `data/`, `results/`, environments, and
-workflow caches from search and file watching.
+Workflow authors can use VS Code with Remote - SSH to edit a repository.
+Open its code directory, review Git changes before committing, and exclude
+`data/`, `results/`, environments and workflow caches from search and file
+watching. Browser users work through Files and Analysis.
 
 ## Good cluster pattern
 
 Use a workflow engine to describe dependencies and submit scientific work
 through Slurm. Do not keep a large workflow running as ordinary processes on
-an SSH gateway. Class 6 teaches the ready-now managed Snakemake path; Class 7
-teaches the ready-now managed Nextflow path.
+an SSH gateway. Class 6 teaches managed Snakemake; Class 7 teaches managed
+Nextflow. These command-line paths remain useful for workflow authors.
 
 The first safe question is always a non-mutating dry run. For Snakemake:
 
@@ -59,12 +72,14 @@ snakemake --dry-run --printshellcmds
 Then continue with [Class 6: Snakemake on RCC](class-06-snakemake.md). If a
 reviewed project uses Nextflow or nf-core, read [Class 7](class-07-nextflow.md)
 for the managed controller, Slurm, shared-work, scratch, Apptainer, and
-`-resume` boundary. **Managed Nextflow support is validating** (pilot; acceptance not yet complete).
+`-resume` boundary.
 
 ## Software environments inside jobs
 
-Keep the environment declaration in Git and create it inside an allocated
-worker. In a non-interactive Slurm script, load the shell hook before activation:
+Keep environment declarations and locks in Git. For command-line work, prepare
+the environment through the approved software route and use it in an allocated
+worker. For browser notebooks, select its registered kernel; package downloads
+do not run inside the network-isolated session. In a non-interactive Slurm script, load the shell hook before activation:
 
 ```bash
 eval "$(conda shell.bash hook)"

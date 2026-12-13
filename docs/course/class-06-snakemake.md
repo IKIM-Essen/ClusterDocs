@@ -1,8 +1,10 @@
 # Class 6: Snakemake on RCC
 
-Snakemake support is **ready now** on RCC. This class turns the workflow ideas
-from Class 2 and the Slurm resource model from Class 5 into a complete,
-copyable execution pattern.
+Use a registered Snakemake workflow through
+[RCC Analysis](../analysis/rcc-analysis.md) when you want to select data and
+scientific parameters in the browser. This class teaches the managed
+command-line path for users who write, maintain or troubleshoot workflows.
+It connects Class 2's reproducibility principles with Class 5's Slurm resources.
 
 <section class="course-video-hero" id="watch-first">
   <p class="course-video-kicker">Recommended starting point · 6 min video</p>

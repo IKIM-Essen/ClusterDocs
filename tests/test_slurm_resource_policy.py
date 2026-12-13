@@ -35,7 +35,10 @@ class SlurmResourcePolicyTests(unittest.TestCase):
         )
 
     def test_plain_language_summary_precedes_technical_details(self):
-        self.assertIn("Most users do not need to choose", self.text)
+        text = " ".join(self.text.split())
+        self.assertIn("RCC Analysis", text)
+        self.assertIn("RCC selects the reviewed resource plan", text)
+        self.assertIn("Ordinary jobs do not need a special sharing option", text)
         self.assertIn("If you are unsure, use the normal shared partition", self.text)
         self.assertLess(
             self.text.index("## What this means for you"),
@@ -62,16 +65,20 @@ class SlurmResourcePolicyTests(unittest.TestCase):
         self.assertIn("reference/opportunistic-capacity.md", nav)
         self.assertIn("reference/opportunistic-capacity.md", custom_nav)
 
-    def test_opportunistic_policy_is_automatic_bounded_and_staged(self):
+    def test_opportunistic_policy_is_automatic_bounded_and_restartable(self):
         text = (ROOT / "docs/reference/opportunistic-capacity.md").read_text(encoding="utf-8")
         for phrase in (
-            "not yet active",
+            "requests no GPU",
+            "Users do not select hidden partitions",
+            "Requeueing starts the batch job again",
             "at most two hours",
             "No special RCC partition",
             "`--no-requeue`",
             "atomically move",
         ):
             self.assertIn(phrase, text)
+        self.assertNotIn("not yet active", text)
+        self.assertNotIn("activation pending", text)
 
 
 if __name__ == "__main__":

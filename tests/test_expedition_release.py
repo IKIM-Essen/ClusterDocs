@@ -20,16 +20,12 @@ class ExpeditionReleaseTests(unittest.TestCase):
 
     def test_public_site_uses_the_current_production_origin(self):
         self.assertIn(
-            "site_url: https://ikim-essen.github.io/ClusterDocs/",
+            "site_url: https://rcc.ikim.uk-essen.de/docs/",
             (ROOT / "mkdocs.yml").read_text(),
         )
         self.assertIn(
-            "site_url: https://ikim-essen.github.io/ClusterDocs/",
+            "site_url: https://rcc.ikim.uk-essen.de/docs/",
             (ROOT / "config/public.yml").read_text(),
-        )
-        self.assertIn(
-            "[RCC Expedition](rcc-expedition.md)",
-            (ROOT / "docs/index.md").read_text(),
         )
         self.assertIn(
             "assets/downloads/RCC-Expedition-USB-v1.0.1.zip",
@@ -37,11 +33,15 @@ class ExpeditionReleaseTests(unittest.TestCase):
         )
 
     def test_overview_promotes_both_supported_starting_paths(self):
-        overview = (ROOT / "docs/index.md").read_text(encoding="utf-8")[:1_200]
-        self.assertIn("browser-first research", overview)
-        self.assertIn("advanced command-line/developer access", overview)
-        self.assertIn("[RCC Expedition Light](getting-started/index.md)", overview)
-        self.assertIn("[RCC Expedition](rcc-expedition.md)", overview)
+        overview = " ".join(
+            (ROOT / "docs/index.md").read_text(encoding="utf-8").split()
+        )
+        self.assertIn("use Files and Analysis without installing SSH or an editor", overview)
+        self.assertIn('href="getting-started/index.md"', overview)
+        self.assertIn('href="paths/software-development.md"', overview)
+        self.assertIn('href="getting-started/client-setup.md"', overview)
+        self.assertRegex(overview, r'(?:href="|\()rcc-expedition\.md["\)]')
+        self.assertIn("learning progress on your own computer", overview)
 
         start = (ROOT / "docs/getting-started/index.md").read_text(encoding="utf-8")
         self.assertIn("Windows 11", start)

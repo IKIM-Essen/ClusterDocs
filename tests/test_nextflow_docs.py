@@ -13,8 +13,8 @@ class NextflowDocsTests(unittest.TestCase):
     def test_navigation_contains_nextflow_class(self):
         nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
         builder = (ROOT / "tools/build_site.py").read_text(encoding="utf-8")
-        self.assertIn("Class 7 - Nextflow on RCC: course/class-07-nextflow.md", nav)
-        self.assertIn("('Course','Class 7 · Nextflow','course/class-07-nextflow.md')", builder)
+        self.assertIn("Class 7 · Nextflow: course/class-07-nextflow.md", nav)
+        self.assertRegex(builder, r"\('Course',\s*'Class 7 · Nextflow',\s*'course/class-07-nextflow\.md'\)")
 
     def test_user_contract_keeps_controller_off_gateways(self):
         text = DOC.read_text(encoding="utf-8")
@@ -22,16 +22,18 @@ class NextflowDocsTests(unittest.TestCase):
         self.assertIn("Do not run Nextflow on `login.ikim.uk-essen.de`", text)
         self.assertNotIn("approved submission host", text)
         self.assertIn("tmux", text)
-        self.assertIn("service status — validating", text.lower())
-        self.assertNotIn("service status — ready now", text.lower())
+        self.assertIn("RCC Analysis", text)
+        self.assertIn("command-line route for workflow", text)
+        self.assertNotIn("service status", text.lower())
+        self.assertNotIn("not yet complete", text.lower())
         self.assertIn("one active Nextflow controller", text)
         self.assertNotIn("once released", text.lower())
         self.assertNotIn("after release", text.lower())
 
-    def test_all_public_nextflow_summaries_name_the_interactive_shellhost(self):
+    def test_command_guides_name_the_managed_controller_route(self):
         paths = (
-            ROOT / "README.md",
-            ROOT / "docs/tldr.md",
+            DOC,
+            ROOT / "docs/reference/software-workflows.md",
             ROOT / "docs/classes/examples/nextflow-rcc/README.md",
             ROOT / "source/part2.md",
         )
@@ -39,7 +41,26 @@ class NextflowDocsTests(unittest.TestCase):
             with self.subTest(path=path):
                 text = " ".join(path.read_text(encoding="utf-8").lower().split())
                 self.assertIn("shellhost", text)
+                self.assertIn("rcc-nextflow", text)
                 self.assertNotIn("interactive node (a `shellhost`)", text)
+
+    def test_launch_and_resume_guides_keep_resume_syntax(self):
+        for path in (
+            DOC,
+            ROOT / "docs/reference/software-workflows.md",
+            ROOT / "docs/classes/examples/nextflow-rcc/README.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("-resume", path.read_text(encoding="utf-8"))
+
+    def test_brief_summary_links_to_analysis_and_workflow_details(self):
+        summary = ROOT / "docs/tldr.md"
+        text = summary.read_text(encoding="utf-8")
+        for target in ("analysis/rcc-analysis.md", "reference/software-workflows.md"):
+            with self.subTest(target=target):
+                self.assertIn(f"]({target})", text)
+                self.assertTrue((summary.parent / target).is_file())
+        self.assertIn("Nextflow", text)
 
     def test_work_state_and_scratch_are_distinct(self):
         text = DOC.read_text(encoding="utf-8")

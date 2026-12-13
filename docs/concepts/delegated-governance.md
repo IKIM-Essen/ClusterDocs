@@ -18,18 +18,21 @@ Selected proxies can receive named project capabilities such as:
 A proxy does not thereby receive general LDAP, Slurm, storage, or root
 administration.
 
-## Guarded route
+## Use your delegated role
 
-```text
-institutional lead
-  -> delegates named capability
-      -> proxy requests action
-          -> RCC policy check
-              -> constrained executor
-```
+Use My RCC to select the project and the action assigned to your role. Confirm
+the affected people, data, service, or retention request before submitting it.
+RCC checks the request against the delegation and any additional approval
+requirements.
 
-Delegation should be scoped by project or organization and may include validity
-periods, limits, and additional approvals.
+Delegation is scoped to a project or organization and can include a validity
+period, limits, and additional approvals. If an expected action is absent or
+refused, check the project, scope, and expiry with the lead. Do not borrow the
+lead's credentials or perform the change through a broader access route.
+
+Keep the request reference and check its final result. Submission, approval,
+and successful completion are different states; tell affected users only what
+the recorded outcome confirms.
 
 ## Guardian route
 
@@ -45,5 +48,7 @@ lead or proxy
 
 Automation does not create new authority.
 
-Provenance should preserve accountable principal, proxy/requesting agent,
-capability, policy decision, and execution result.
+The action record identifies the accountable lead, requesting person or
+agent, requested capability, approval decision, and execution result. When a
+proxy changes role or leaves, the lead reviews or removes that delegation
+separately from ordinary project membership.

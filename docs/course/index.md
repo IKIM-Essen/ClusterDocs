@@ -1,90 +1,83 @@
-# Eighteen-class RCC learning path
+# Learn to work with RCC
 
-The classes are sequential for new users, but experienced users can take the readiness gates and skip material they already know.
+Choose lessons that match your task. Browser users can start with the
+[first 15 minutes](../getting-started/index.md),
+[short workspace lessons](../learning/current-workspace.md) and
+[RCC Analysis](../analysis/rcc-analysis.md). You do not need to complete
+command-line classes before using Files or a catalogue workflow.
 
-> **Availability note:** RCC workers/Slurm, Snakemake, and SSH access are
-> **ready now**. Existing instrument Samba shares are **in service** and new
-> shares are set up on request. Managed Nextflow-to-Slurm support is
-> **validating**. The RCC Admin and RCC Files browser services are **not yet
-> released**. Project vhosts, Ardia
-> integration, and RCC-to-Coscine transfer are **not yet released**. The
-> Class 8 (project vhosts), Class 17 (RCC-to-Coscine), and
-> the Ardia parts of Class 16 are preparation for those future services.
+## Choose a learning route
 
-## Prefer to learn by video?
+| Your starting point | Useful sequence |
+|---|---|
+| New to RCC | Account and project access → Files → one small Analysis run → inspect and save the result |
+| Bringing an existing notebook | [External notebooks](../analysis/external-notebooks.md) → Python or R → environment and kernel checks → save a reproducible result |
+| Developing a recurring analysis | Workflows → Snakemake or Nextflow → resource measurement → provenance and reuse |
+| Working with environmental and isolate data | [seqdata](../analysis/seqdata.md) → data admission → metadata and missingness → workflows → evidence review |
+| Using AI to help with code or analysis | [Local AI and the RCC expert](../analysis/local-and-rcc-ai.md) → review tool permissions → synthetic example → bounded project run |
+| Operating a laboratory data flow | Instrument handoff → project storage → analysis → archive verification |
 
-Start with the [current workspace short lessons](../learning/current-workspace.md)
-for the client setup preview and the path from a research question to a
-reproducible result. The [video update page](../learning/videos.md) records
-which recordings are awaiting narration, review or publication. Pair these
-lessons with the [official remote classes and tutorials](../learning/remote-classes.md).
+## Eighteen practical classes
 
-The existing seventeen video lessons are listed below. Their written lessons
-and exercises are available now. Players remain disabled until a working media
-location has been verified; the cards do not imply that recordings are live.
+The durations below are learning estimates. Each exercise uses a small,
+reviewable example. Complete the practical checks before scaling up; these
+are learning outcomes, not an extra permission system.
 
-<div class="video-course-grid">
-  <a class="video-course-card" href="class-01-safe-access.md#watch-first"><img src="../assets/video-posters/part1.png" alt="Class 1 video title: Your first day on the RCC cluster"><span><strong>Class 1 · Safe access</strong><small>8 min video</small></span></a>
-  <a class="video-course-card" href="class-02-workflows.md#watch-first"><img src="../assets/video-posters/part2.png" alt="Class 2 video title: Reproducible scientific workflows"><span><strong>Class 2 · Workflows</strong><small>9 min video</small></span></a>
-  <a class="video-course-card" href="class-03-performance.md#watch-first"><img src="../assets/video-posters/part3.png" alt="Class 3 video title: Performance and efficient I/O"><span><strong>Class 3 · Performance</strong><small>11 min video</small></span></a>
-  <a class="video-course-card" href="class-04-containers.md#watch-first"><img src="../assets/video-posters/part4.png" alt="Class 4 video title: Containers with Apptainer"><span><strong>Class 4 · Containers</strong><small>10 min video</small></span></a>
-  <a class="video-course-card" href="class-05-slurm.md#watch-first"><img src="../assets/video-posters/class5.png" alt="Class 5 video title: Slurm acceptance patterns"><span><strong>Class 5 · Slurm</strong><small>3 min video</small></span></a>
-  <a class="video-course-card" href="class-06-snakemake.md#watch-first"><img src="../assets/video-posters/class6.png" alt="Class 6 video title: Snakemake on RCC"><span><strong>Class 6 · Snakemake</strong><small>6 min video</small></span></a>
-  <a class="video-course-card" href="class-07-nextflow.md#watch-first"><img src="../assets/video-posters/class7.png" alt="Class 7 video title: Nextflow on RCC"><span><strong>Class 7 · Nextflow</strong><small>7 min video</small></span></a>
-  <a class="video-course-card" href="class-08-vhosts.md#watch-first"><img src="../assets/video-posters/class8.png" alt="Class 8 video title: Protected project websites"><span><strong>Class 8 · Websites</strong><small>3 min video</small></span></a>
-  <a class="video-course-card" href="class-09-python-notebooks.md#watch-first"><img src="../assets/video-posters/class9.png" alt="Class 9 video title: Python notebooks for large datasets"><span><strong>Class 9 · Python</strong><small>4 min video</small></span></a>
-  <a class="video-course-card" href="class-10-r-analysis.md#watch-first"><img src="../assets/video-posters/class10.png" alt="Class 10 video title: R notebooks and large-data analysis"><span><strong>Class 10 · R</strong><small>2 min video</small></span></a>
-  <a class="video-course-card" href="class-11-shiny.md#watch-first"><img src="../assets/video-posters/class11.png" alt="Class 11 video title: Shiny applications on RCC"><span><strong>Class 11 · Shiny</strong><small>2 min video</small></span></a>
-  <a class="video-course-card" href="class-12-notebook-to-service.md#watch-first"><img src="../assets/video-posters/class12.png" alt="Class 12 video title: From notebooks to governed services"><span><strong>Class 12 · Services</strong><small>2 min video</small></span></a>
-  <a class="video-course-card" href="class-13-biomedical-data-privacy.md#watch-first"><img src="../assets/video-posters/class13.png" alt="Class 13 video title: Biomedical data protection"><span><strong>Class 13 · Data protection</strong><small>7 min video</small></span></a>
-  <a class="video-course-card" href="class-14-efficient-io.md#watch-first"><img src="../assets/video-posters/class14.png" alt="Class 14 video title: Efficient local I/O"><span><strong>Class 14 · Efficient I/O</strong><small>6 min video</small></span></a>
-  <a class="video-course-card" href="class-15-storage-architecture.md#watch-first"><img src="../assets/video-posters/class15.png" alt="Class 15 video title: RCC storage architecture"><span><strong>Class 15 · Storage</strong><small>5 min video</small></span></a>
-  <a class="video-course-card" href="class-16-wet-lab-data-workflows.md#watch-first"><img src="../assets/video-posters/class16.png" alt="Class 16 video title: Instrument to analysis"><span><strong>Class 16 · Wet lab</strong><small>5 min video</small></span></a>
-  <a class="video-course-card" href="class-17-data-lifecycle.md#watch-first"><img src="../assets/video-posters/class17.png" alt="Class 17 video title: Research data lifecycle"><span><strong>Class 17 · Data lifecycle</strong><small>6 min video</small></span></a>
-</div>
-
-| Class | Main outcome | Typical time | Gate |
+| Class | Main outcome | Typical time | Practical check |
 |---|---|---:|---|
-| 1 | Connect safely using SSH and VS Code | 45-60 min | Local tools and one bounded SSH test |
-| 2 | Organise a reproducible project and understand workflow dependencies | 45-60 min | Reviewed project layout and deterministic synthetic output |
-| 3 | Choose CPU, RAM, GPU and I/O patterns | 45-60 min | Diagnose a synthetic bottleneck |
-| 4 | Run a pinned Apptainer image | 45-60 min | Immutable image and clean environment |
-| 5 | Submit three small Slurm acceptance jobs and choose an appropriate GPU request | 60-90 min | Byte-for-byte expected output and a justified GPU choice |
-| 6 | Build and run a managed Snakemake workflow through Slurm | 75-100 min | Dry run, bounded `IKIM`-profile run, reuse, and provenance explanation |
-| 7 | Prepare a bounded Nextflow/nf-core workflow for the planned RCC service | 75-100 min | Architecture and provenance gate now; synthetic `-resume` gate after release |
-| 8 | Plan an appropriately scoped protected project website (vhosts not yet released) | 75-100 min | Local tests, scope decision and future vhost checklist |
-| 9 | Use Python notebooks for large-data inspection, data science, and responsible AI exploration | 75-100 min | Loopback-only Jupyter job and example validation |
-| 10 | Use R notebooks and batch scripts for statistical and larger tabular analysis | 75-100 min | R example job and reproducibility explanation |
-| 11 | Develop Shiny apps safely and plan for a future vhost | 60-90 min | Tunnelled development session and future-vhost readiness decision |
-| 12 | Convert notebooks into governed services or Slurm workflows | 60-90 min | Architecture statement and review checklist |
-| 13 | Use biomedical data lawfully and safely in the RCC research enclave | 60-75 min | Scenario-based knowledge check and project-governance confirmation |
-| 14 | Stage I/O-intensive work to job-local scratch and publish results safely | 60-90 min | Direct-versus-local synthetic comparison and justified storage choice |
-| 15 | Trace RCC metadata, object-storage, network, and cache behavior | 45-60 min | Storage-path diagnosis and measurement plan |
-| 16 | Move wet-lab instrument data into an approved RCC workflow | 60-90 min | Verified synthetic handoff plan with ownership and retention |
-| 17 | Plan movement from project storage to Coscine (transfer not yet released) | 60-75 min | Synthetic instrument-to-Coscine lifecycle plan with verified acceptance criteria |
-| 18 | Use an off-site coding agent without sharing real research data | 45-60 min | Invented task bundle, reviewed code, synthetic test, and bounded RCC run plan |
+| [1 · Safe access](class-01-safe-access.md) | Sign in, find a project and use optional SSH or VS Code safely | 45–60 min | Browser access; one bounded SSH check if you need that route |
+| [2 · Workflows](class-02-workflows.md) | Organise a reproducible project and its dependencies | 45–60 min | Deterministic output from a synthetic example |
+| [3 · Performance](class-03-performance.md) | Choose CPU, RAM, GPU and I/O patterns | 45–60 min | Diagnose a small bottleneck |
+| [4 · Containers](class-04-containers.md) | Run a pinned rootless Apptainer image | 45–60 min | Known image, clean environment and appropriate file mounts |
+| [5 · Practical Slurm jobs](class-05-slurm.md) | Submit, monitor and stop bounded jobs | 60–90 min | Expected output and a justified resource request |
+| [6 · Snakemake](class-06-snakemake.md) | Run a repeatable workflow through Slurm | 75–100 min | Dry run, small run, reuse and recorded provenance |
+| [7 · Nextflow](class-07-nextflow.md) | Use Nextflow and nf-core with RCC task settings | 75–100 min | Bounded synthetic run, trace and successful resume |
+| [8 · Project applications](class-08-vhosts.md) | Prepare a protected application with a named owner | 75–100 min | Scope, access, health, runtime and service handoff |
+| [9 · Python notebooks](class-09-python-notebooks.md) | Explore and visualise data in a managed notebook | 75–100 min | Correct kernel, saved notebook and inspectable result |
+| [10 · R analysis](class-10-r-analysis.md) | Use R interactively and in reproducible batch analysis | 75–100 min | Recorded environment and repeatable output |
+| [11 · Shiny](class-11-shiny.md) | Develop an interactive analysis application | 60–90 min | Bounded development session and appropriate publication requirements |
+| [12 · Notebook to service](class-12-notebook-to-service.md) | Separate exploration, workflow execution and a durable interface | 60–90 min | Reviewable architecture and recorded run |
+| [13 · Biomedical data](class-13-biomedical-data-privacy.md) | Apply project governance before transfer and analysis | 60–75 min | Data-admission decision using a synthetic scenario |
+| [14 · Efficient I/O](class-14-efficient-io.md) | Stage suitable work locally and collect durable results | 60–90 min | Measured comparison and justified storage choice |
+| [15 · Storage architecture](class-15-storage-architecture.md) | Understand file, object, network and cache behaviour | 45–60 min | Storage-path diagnosis and measurement plan |
+| [16 · Instrument data](class-16-wet-lab-data-workflows.md) | Move an instrument run into an approved project | 60–90 min | Complete, verified handoff with ownership and retention |
+| [17 · Data lifecycle](class-17-data-lifecycle.md) | Select and verify a research archive | 60–75 min | Provenance, checksums, destination acceptance and separate cleanup decision |
+| [18 · Coding agents](class-18-coding-agents.md) | Use a synthetic task to obtain and evaluate generated code | 45–60 min | Invented input, reviewed code, local test and bounded RCC run |
 
-## Course rules
+## Tutorials, videos and reference material
 
-1. Never paste passwords, private keys, passkey exports, tokens, patient identifiers, or restricted sample sheets into exercises.
-2. Run computation through Slurm rather than on the login host.
-3. Use one small test at a time. Do not create job arrays, retry loops, connection loops, or host scans.
-4. Store durable project data under the approved project area and use node-local temporary storage for high-I/O intermediate work.
-5. Treat generated output as reproducible, not as a reason to bypass version control and provenance.
-6. Ask for project membership rather than sharing another person's account.
-7. Keep notebooks and web apps small enough that another person can review what they do.
-8. Use `cpu_short` for jobs up to two hours, keep interactive work attended,
-   and move long runners into bounded, restartable Slurm batch jobs on regular
-   compute.
-9. Keep direct identifiers and re-identification keys outside RCC; process genomic, imaging, and other biomedical research data only under the project governance that covers RCC.
+Use [official remote classes and tutorials](../learning/remote-classes.md) for
+Jupyter, Python, R, workflow engines and genomics. The
+[videos and written lessons](../learning/videos.md) page helps you find the
+appropriate format. Written instructions and downloadable exercises are the
+reference for RCC-specific behaviour.
 
-## Progress bookkeeping
+Keep [the day-to-day reference](../reference/index.md) nearby. It covers
+storage, sharing, SSH, scheduling, environments and common failures without
+requiring you to repeat a class.
 
-Progress is stored locally on the learner's computer; no central tracking is required:
+## Good practice throughout the course
+
+1. Work with synthetic examples before introducing approved research data.
+2. Use your own identity and the correct project; request membership when needed.
+3. Run substantial computation through the scheduler, including interactive work.
+4. Begin with a small, bounded task and inspect its output before scaling up.
+5. Keep durable inputs, code and results in project storage; use temporary local
+   storage for suitable intermediate work and collect the results.
+6. Record code, input, reference and software versions, parameters and quality
+   checks. Technical completion does not prove a scientific conclusion.
+7. Keep credentials, direct patient identifiers and re-identification keys out
+   of exercises, screenshots, support requests and coding-agent prompts.
+8. Stop notebook or development sessions when you finish.
+
+## Optional local progress record
+
+Learners using the source course bundle can keep a local completion record:
 
 ```bash
 python3 tools/coursectl.py status
 python3 tools/coursectl.py mark 1 ssh-ready
 ```
 
-The progress file contains only class and gate names. It never records credentials, host keys, filenames, project names, or research data.
+This records class and exercise names on your own computer. It is not required
+for browser access and does not send learning progress to a central service.

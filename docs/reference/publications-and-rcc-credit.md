@@ -29,11 +29,10 @@ EMCP is the published architectural precursor to RCC. This paper remains the req
 
 ## Current RCC publication archive
 
-The RCC website will carry the current reviewed list under [Publications](https://rcc.ikim.uk-essen.de/#rcc-publications); the public RCC website is **not yet released**, so the link may not resolve until RCC announces it.
-
-The initial historical seed contains **32 Folker Meyer scholarly outputs from 2020 through 2026**. The seed uses the exact Folker Meyer scholarly identity for discovery and was explicitly approved as a bounded historical import. Thirty entries are published; two very recent August 2026 Frontiers papers already have DOI records but are labelled **accepted** until final publication. Correction notices stay attached to the parent paper rather than being counted as additional publications.
-
-This seed is not a rule that every paper by an RCC user automatically belongs in the RCC archive. New publications follow the ordinary project-attribution and review workflow below.
+Find the reviewed publication list under [Publications](https://rcc.ikim.uk-essen.de/#rcc-publications).
+A publication belongs in RCC impact reporting when its contribution and
+project attribution have been reviewed. The list is not a census of every
+paper written by people who hold an RCC account.
 
 ## After your paper is published
 
@@ -64,6 +63,9 @@ This model prevents the reporting system from guessing project ownership later a
 
 Acknowledge each contributing facility according to its own policy. For example, an IMCES-assisted study may need both the RCC acknowledgement and the appropriate IMCES/instrument funding acknowledgement. These describe different contributions and should not be collapsed into one generic infrastructure sentence.
 
-## What changes later?
+## Submit a publication record
 
-A future My RCC publication-reporting workflow may let users submit DOI/PMID and project attribution directly. Until that workflow is implemented and enabled, this documentation deliberately does not claim that a publication-submission form exists.
+Provide the DOI or PMID, the RCC project and a short description of RCC's
+contribution through your normal project contact or the publication-reporting
+option offered by My RCC. Keep the publication status accurate: accepted,
+preprint and published records are different states.

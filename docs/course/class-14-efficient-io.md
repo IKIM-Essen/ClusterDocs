@@ -15,6 +15,12 @@
 > compute node's local scratch space, run the computation there, validate the
 > output, and copy the final result back.
 
+For a prepared browser workflow, select the data and scientific settings in
+[RCC Analysis](../analysis/rcc-analysis.md); its reviewed execution plan owns
+staging and result collection. Notebook users should save durable work in the
+project and use bounded subsets for exploration. The following implementation
+pattern is for authors of custom jobs and workflows.
+
 This class teaches a practical RCC workflow pattern:
 
 1. submit the work through Slurm;
@@ -380,7 +386,7 @@ an immutable identity such as:
 Use a stable cache directory separate from job-specific scratch:
 
 ```bash
-readonly CACHE_ROOT="/local/apptainercache/${USER}"
+readonly CACHE_ROOT="/local/work/${USER}/apptainercache"
 readonly JOB_WORK="${SLURM_TMPDIR:-/local/work/${USER}/slurm-job-${SLURM_JOB_ID}}"
 readonly IMAGE_SRC="/projects/containers/tool-2.4.1.sif"
 readonly IMAGE_SHA256="EXPECTED_SHA256"
@@ -399,8 +405,11 @@ apptainer exec "${IMAGE_CACHE}" tool ...
 ```
 
 The temporary file plus atomic rename prevents concurrent jobs from seeing a
-partially populated cache entry. For heavily shared nodes, administrators may
-provide a managed read-only cache instead of per-user caches.
+partially populated cache entry. Several of your jobs on the same node may
+reuse this cache. Keep `CACHE_ROOT` out of a per-job cleanup trap; clean only
+that job's scratch directory. The cache is temporary and must remain
+rebuildable after node-local cleanup. For heavily shared nodes, administrators
+may provide a managed read-only cache instead of per-user caches.
 
 ### What should not be cached blindly
 

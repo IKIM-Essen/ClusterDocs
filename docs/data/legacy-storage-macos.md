@@ -1,13 +1,19 @@
 # macOS: recognize an existing SSHFS setup
 
-> **Service status:** existing instrument Samba shares are **in service**; RCC
-> sets up each new share on request. Ardia integration is **not yet released**. This historical SSHFS page is not a setup guide for
-> either service.
+This optional historical reference helps you recognize or replace an existing
+SSHFS setup. The saved commands and screenshots below describe that older
+mounting method.
 
-> **Setting up access now? Skip this page.** Follow
-> [Account access, SSH, and VS Code](../reference/access-ssh-vscode.md) and use
-> the RCC connection settings you were given. This page is only for people who
-> already have an SSHFS setup on their Mac and need to identify or replace it.
+For current project access, use [RCC Files](../concepts/rcc-files.md) in the
+browser or the supported methods in
+[Storage and transfer](../reference/storage-transfer.md). For Finder access to
+Home and Groups and an optional encrypted Time Machine destination, follow
+[Remote Files and Mac backup](macos-rcc-backup.md).
+
+For terminal and editor access, use the
+[macOS setup checklist](../getting-started/macos.md). Instrument Samba shares
+and Ardia exports have their own project and device setup; follow
+[Instrument-data transfer paths](instrument-data-options.md).
 
 This type of setup used macFUSE, SSHFS, a jump-host SSH configuration, a local
 mount directory, and optionally ConnectMeNow.
@@ -37,19 +43,19 @@ the current RCC configuration and key policy.
 
 ## Mount command you may find
 
-Test SSH:
+An existing setup may include this SSH test:
 
 ```bash
 ssh shellhost
 ```
 
-Create a mount point:
+Its mount-point command:
 
 ```bash
 mkdir -p "$HOME/remote"
 ```
 
-Mount the home path shown in the saved setup:
+Its saved home-path mount:
 
 ```bash
 sshfs <RCC-USERNAME>@shellhost:/homes/<RCC-USERNAME> \
@@ -57,7 +63,7 @@ sshfs <RCC-USERNAME>@shellhost:/homes/<RCC-USERNAME> \
   -odefer_permissions,volname=HOMES-DIR
 ```
 
-Unmount:
+Its unmount commands:
 
 ```bash
 diskutil unmount force "$HOME/remote"
@@ -120,5 +126,6 @@ private keys, passwords, or patient-related filenames in support requests.
 Return to [Choosing an instrument-data transfer path](instrument-data-options.md)
 before selecting a current transfer method.
 
-For the planned native SMB service and backup recovery path, see
-[Mac files and encrypted RCC backups](macos-rcc-backup.md). It is not yet released.
+For the native SMB service and backup recovery path, use
+[Remote Files and Mac backup](macos-rcc-backup.md). Those services have their
+own enrollment, credential and recovery instructions.

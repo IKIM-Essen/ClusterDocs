@@ -1,12 +1,11 @@
 # How shared compute works
 
-Most users do not need to choose a special resource-sharing option. Submit work
-to the normal CPU, GPU, short, or interactive partition described in the
-[Slurm reference](slurm.md), and Slurm will find suitable capacity.
-
-> **Status:** owner partitions, `group_borrow`, contributed pools, and
-> opportunistic placement are staged and **not yet enabled** on RCC. Today all
-> users submit to the normal shared partitions.
+For browser work, choose your data and method in
+[RCC Analysis](../analysis/rcc-analysis.md); RCC selects the reviewed resource
+plan. Command-line users submit to the normal CPU, GPU, short or interactive
+partition described in the [Slurm reference](slurm.md). Slurm finds suitable
+capacity. Ordinary jobs do not need a special sharing option or manually
+selected fair-share account.
 
 Some compute resources were contributed by individual research groups. RCC
 protects those groups' access while allowing other researchers to use spare
@@ -22,13 +21,13 @@ capacity for suitable restartable work.
 - **Your job is short and safe to restart?** You may use spare group-owned
   capacity when the borrowing option is shown for your account.
 - **Working interactively?** Use a bounded interactive allocation. RCC may use
-  otherwise idle interactive capacity for restartable batch work without
-  allowing that work to delay a real interactive request.
+  otherwise idle interactive capacity for short batch work while retaining
+  CPU and memory headroom for attended sessions.
 
 Short CPU-only jobs with an explicit time limit of at most two hours may also
 be placed automatically on accepted spare interactive or GPU capacity. Users
 never select the hidden partitions or protected QOS names. See
-[Opportunistic capacity](opportunistic-capacity.md) for the rollout status and
+[Opportunistic capacity](opportunistic-capacity.md) for eligibility and the
 restart-safe job pattern.
 
 Borrowed work can be stopped and returned to the queue when the owner needs the
@@ -41,9 +40,9 @@ that interruption.
 | What are you doing? | Use | What to expect |
 |---|---|---|
 | Normal CPU or GPU analysis | Shared CPU or GPU partition | Normal queue priority and fair-share |
-| Work for a group that contributed hardware | Owner path supplied for the account (not yet enabled) | Priority on that group's contributed capacity |
-| Short, restartable batch work | `group_borrow` (not yet enabled) | The job may be requeued |
-| Any job with an explicit limit of two hours or less | Nothing extra; Slurm may place it on an idle contributed pool (not yet enabled) | Runs to completion; not preempted |
+| Work for a group that contributed hardware | Owner path supplied for the account | Priority on that group's contributed capacity |
+| Short, restartable batch work | `group_borrow`, when available to the account | The job may be requeued |
+| Eligible job with an explicit limit of two hours or less | Normal submission; Slurm may use an idle contributed pool | Not preempted for later owner demand |
 | Shell, notebook, or debugging session | `interactive` | Stay present and release it when finished |
 
 If you are unsure, use the normal shared partition. Choose borrowed capacity
@@ -131,8 +130,7 @@ the same capacity.
 
 ### Contributed pools
 
-Contributed pools are a second, separately staged way to share group-funded
-hardware. Nobody selects a partition, account, or QOS for them: Slurm routes
+Contributed pools provide a separate way to share group-funded hardware. Nobody selects a partition, account, or QOS for them: Slurm routes
 eligible jobs automatically, and it rejects a request that names one of the
 generated pool partitions.
 
@@ -164,7 +162,7 @@ salloc \
   --time=02:00:00
 ```
 
-Where opportunistic interactive capacity is active, selected interactive nodes
+Selected interactive nodes
 may run short batch work with reduced advertised CPU and RAM and low contention
 weight. The two-hour bound and retained headroom protect interactive use; this
 path itself is non-preemptive.
@@ -204,7 +202,8 @@ resource utilization are accounted separately so the policy can be reviewed.
 ### User responsibilities
 
 - Request realistic CPU, memory, GPU, and time limits.
-- Use `--requeue` for opportunistic jobs.
+- Keep jobs eligible for reclaimable capacity requeue-enabled; an explicit
+  `--no-requeue` excludes automatic reclaimable GPU placement.
 - Keep borrowed and backfill jobs restartable.
 - Use checkpointing for long calculations.
 - Do not run heavy computation outside a Slurm allocation.
@@ -212,6 +211,6 @@ resource utilization are accounted separately so the policy can be reviewed.
 - Contact RCC support when a workflow cannot tolerate interruption; do not hide
   that limitation in a borrowed job.
 
-The policy minimizes idle resources while preserving predictable access for
-contributing groups and responsive interactive work for the wider RCC
-community.
+For a retained analysis, record the resource and runtime evidence relevant
+to the method. Requeue preserves scheduler intent, not application memory:
+keep restart-critical state in durable storage and verify outputs before reuse.

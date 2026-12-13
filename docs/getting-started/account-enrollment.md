@@ -1,97 +1,89 @@
 # Request and activate an RCC account
 
-> **Service status — not yet released:** self-service enrollment through
-> RCC Admin and My RCC is not currently available. The earlier internal pilot
-> was withdrawn on 3 October 2026 and RCC is re-establishing it in a restricted
-> rollout. Until RCC announces enrollment, accounts are created on request:
-> contact the team in the **IKIM Cluster channel on Mattermost** or through your
-> project coordinator, as described in
-> [Account access, SSH, and VS Code](../reference/access-ssh-vscode.md#request-an-rcc-account).
-> This page describes the planned enrollment flow.
+Every RCC account belongs to one person. Start with your institutional email
+address and your organizational **primary group**: the clinic, institute, or
+working group where you belong. Project membership is a separate decision.
 
-## Before you begin
+Browser work in Files and RCC Analysis does not require an SSH key. Add one
+later if you need a terminal, VS Code Remote SSH, or command-line transfers.
 
-Ask the approver for your organizational **primary group** for a personal RCC
-enrollment link. The signed link is valid for seven days and fixes both the
-primary group and sponsor. Do not edit or forward it. If either value is wrong,
-ask the sender for a new link.
+## Request an account
 
-Your primary group records where you belong. It is not a research project and
-does not grant access to project data. Project membership is requested
-separately after activation.
+1. Open the [RCC home page](https://rcc.ikim.uk-essen.de/) and choose
+   **Request an account**.
+2. Enter your institutional email address and follow the confirmation link
+   RCC sends you.
+3. Name your clinic or institute and choose your working group. If it is not
+   listed, use **My group is not listed** and give the requested group and lead
+   details. An RCC administrator resolves the group before you continue.
+4. Complete the request with your name, affiliation, contact reference, and a
+   short description of what you will use RCC for.
+5. Submit once. Keep the receipt or request reference so your approver can
+   find the request if you need help.
 
-The short request asks for:
+You do not choose a username, upload an SSH key, or request a project in this
+form. RCC proposes your username. If you already have an RCC account, recover
+or activate that account instead of requesting a second one.
 
-- your first and last name;
-- institutional email address;
-- organization or department;
-- telephone or internal contact reference; and
-- a short description of your intended RCC use.
+**Invited by an approver?** Open your personal invitation link and check the
+primary group and sponsor shown. If either is wrong, ask the sender to correct
+it. Do not edit or forward an invitation or activation link.
 
-You do **not** choose an RCC username, upload an SSH key, or request a project
-in this form. RCC proposes a collision-checked username. Each person receives
-one account; shared accounts and shared human credentials are not supported.
+An approver for your group reviews the request. Submitting the form does not
+activate an account or grant access to project data. If a request is delayed,
+contact the approver using the route on your receipt; do not submit duplicates.
 
-## Submit the request
+## Set up your sign-in
 
-1. Open the signed link supplied by the approver.
-2. Confirm that the displayed primary group and sponsor are correct.
-3. Enter the requested identity and contact information.
-4. Submit once and retain the displayed request reference.
+After approval, follow the personal sign-in setup instructions supplied by RCC.
+Use the link or activation slip for your own account, then complete the
+credential and authenticator setup offered by the RCC sign-in page.
 
-The request enters the authenticated RCC Admin queue. It is not approval and
-does not create an LDAP account, project membership, home directory, or
-credential.
+The sign-in options shown by RCC are authoritative. For example, a passkey may
+use a security key, Touch ID, Face ID, or Windows Hello. Do not follow an old
+password or passkey recipe when the current page offers a different setup.
+If recovery codes are supplied, store them securely away from the device they
+protect.
 
-Do not submit a second request. If the request has not been acknowledged within
-two working days, contact the support route named on the receipt and include the
-reference. Never include a password, activation code, recovery code, private SSH
-key, or patient information.
+A setup link or activation code can expire and may work only once. If it fails,
+ask your approver for a replacement for the **same account**. Never send an
+activation code, private key, authenticator seed, or recovery code in a support
+conversation.
 
-## Approval and activation
+## Open My RCC and check your account
 
-The approver checks your identity, institutional email, affiliation, primary
-group, sponsor, and intended use outside the form. Approval creates the RCC
-identity in exactly one primary group and produces a single-use activation
-slip.
+After signing in, use **My RCC** to:
 
-The activation slip is handed to you through the approved direct channel. RCC
-does not email activation secrets.
+- check your name, affiliation, and contact details;
+- review the sign-in and recovery options available for your account;
+- add a second supported recovery method or device where offered; and
+- register your **public** SSH key only if you need command-line access.
 
-Use the slip at the RCC activation page to:
+Follow any extra authentication prompt when accessing RCC from a new device or
+confirming a sensitive change. Different services can use different
+credentials; a Remote Files SMB password is separate from browser sign-in.
+See [How RCC authentication fits together](../reference/authentication-lifecycle.md).
 
-1. set your initial RCC password;
-2. enroll the required authenticator;
-3. save the recovery codes; and
-4. complete the first login.
+## Join a project and get your first result
 
-If the slip expires, ask the same approver for a replacement. Do not ask anyone
-to send a replacement code through ordinary email or chat.
+Ask the project owner or authorized approver to add you to the project that
+owns your research. Keep your correct primary group; changing it is not a way
+to share project data.
 
-## After activation
-
-Use **My RCC** for personal security settings, recovery factors, notification
-preferences, and optional SSH public keys. Only add an SSH key if you need
-terminal, VS Code, or command-line transfer access.
-
-Project access remains a separate governed decision. Ask the project owner or
-primary-group approver for membership in the appropriate project; do not change
-your primary group merely to share research data.
-
-Continue with [Expedition Light](index.md) when your account and approved RCC
-connection configuration are available.
+When the project is available, continue with
+[Your first 15 minutes](index.md): choose the project, upload or select a small
+approved input in Files, open a notebook or workflow in RCC Analysis, and find
+the saved result in the project.
 
 ## If something goes wrong
 
-Stop and contact RCC support when:
+Contact your RCC approver or the RCC team when the invitation shows the wrong
+affiliation, you may already have an account, activation fails, or the expected
+project is missing. Include the request reference, the step that failed, and
+the error text after removing private information.
 
-- the invitation shows the wrong sponsor or primary group;
-- the form says enrollment is closed or the invitation is invalid;
-- you may already have an RCC identity;
-- approval or activation leaves you unsure what to do next;
-- first login or authenticator enrollment fails; or
-- an SSH host-identity warning appears.
-
-A failed or delayed email never changes the authoritative state. RCC Admin is
-the source of truth for the request and account; notification email is advisory
-only.
+Notification email does not itself approve or activate an account. Check the
+state shown in RCC or ask your approver if a notification and the page disagree.
+If you lose a sign-in device, use your enrolled recovery method or the approved
+identity-verification process. Recover your existing account rather than
+borrowing another person's account.

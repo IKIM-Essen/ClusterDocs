@@ -1,4 +1,6 @@
 import unittest
+import yaml
+from tools.build_site import NAV
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,8 +9,11 @@ class GpuSelectionDocsTests(unittest.TestCase):
     def test_gpu_selection_is_part_of_class_five_navigation(self):
         nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
         builder = (ROOT / "tools/build_site.py").read_text(encoding="utf-8")
-        self.assertIn("Class 5 - Slurm acceptance patterns: course/class-05-slurm.md", nav)
-        self.assertIn("('Course','Class 5 · Slurm','course/class-05-slurm.md')", builder)
+        entries = [entry for entry in NAV if entry[2] == "course/class-05-slurm.md"]
+        self.assertEqual(1, len(entries))
+        self.assertEqual("Course", entries[0][0])
+        self.assertIn("Slurm", entries[0][1])
+        self.assertIn("course/class-05-slurm.md", str(yaml.safe_load(nav)["nav"]))
         self.assertNotIn("classes/gpu-selection.md", nav)
         self.assertNotIn("classes/gpu-selection.md", builder)
 
